@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>الإشعارات — Notifications</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: IBM Plex Sans Arabic & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F5F2E9',
+            cardBg: '#F9F7F1',
+            forest: '#1B3B2B',
+            oliveBorder: '#8E8A74',
+            sageBadge: '#E3ECE7',
+            goldBadge: '#F5E7C6',
+            goldIcon: '#7E5A14',
+            mutedText: '#6E7570'
+          },
+          fontFamily: {
+            arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            english: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth font switching based on document direction */
+    html[dir="rtl"] body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Subtle accordion transition for expanded notification details */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      opacity: 0;
+    }
+    .notification-card.expanded .accordion-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Toast animation */
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="bg-[#E8E4D8] min-h-screen flex items-center justify-center p-0 sm:p-6 md:p-8 text-forest antialiased selection:bg-forest/15">
+
+  <!-- Mobile App Frame Container -->
+  <main
+    id="mobile-frame"
+    class="w-full max-w-[430px] min-h-screen sm:min-h-[780px] bg-cream sm:rounded-[34px] shadow-2xl sm:border border-oliveBorder/25 flex flex-col justify-between relative overflow-hidden transition-all duration-300"
+  >
+    <!-- Top Section: Header & Notification List -->
+    <div class="px-5 sm:px-6 pt-6 sm:pt-7 pb-6 flex-1">
+      <!-- Top Bar: Language Toggle Pill & Back Chevron Button -->
+      <header class="flex items-center justify-between mb-6">
+        <!-- Language Toggle Button (English in Arabic mode / العربية in English mode) -->
+        <button
+          id="lang-toggle-btn"
+          type="button"
+          aria-label="Switch Language"
+          class="h-10 px-4 rounded-full border border-oliveBorder/70 bg-transparent hover:bg-forest/5 active:scale-[0.97] transition-all duration-200 flex items-center justify-center text-[13.5px] font-semibold text-forest tracking-tight cursor-pointer select-none"
+        >
+          <span id="lang-toggle-label">English</span>
+        </button>
+
+        <!-- Back Chevron Button -->
+        <button
+          id="back-btn"
+          type="button"
+          aria-label="Back"
+          class="w-11 h-11 rounded-full border border-oliveBorder/65 bg-transparent hover:bg-forest/5 active:scale-[0.95] transition-all duration-200 flex items-center justify-center text-forest cursor-pointer select-none"
+        >
+          <!-- Chevron icon flips cleanly between RTL (points right/back) and LTR (points left/back) -->
+          <svg
+            id="back-chevron-svg"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="w-5 h-5 transition-transform duration-200"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Page Title ("الإشعارات" / "Notifications") -->
+      <div class="flex items-baseline justify-between mb-5">
+        <h1
+          id="page-title"
+          class="text-[34px] sm:text-[36px] font-bold leading-tight tracking-tight text-forest"
+        >
+          الإشعارات
+        </h1>
+        <span
+          id="unread-pill"
+          class="text-xs font-medium text-mutedText px-2.5 py-1 rounded-full bg-cardBg border border-oliveBorder/25 transition-opacity duration-200"
+        ></span>
+      </div>
+
+      <!-- Notification Cards Container -->
+      <section
+        id="notifications-list"
+        aria-label="Notifications List"
+        class="space-y-3.5"
+      >
+        <!-- Cards are dynamically rendered via JavaScript for seamless RTL/LTR & interactive state management -->
+      </section>
+    </div>
+
+    <!-- Subtle Bottom Action Bar inside frame for quick read/reset feedback -->
+    <footer class="px-5 sm:px-6 pb-5 pt-2 flex items-center justify-between text-xs text-mutedText">
+      <button
+        id="mark-all-read-btn"
+        type="button"
+        class="py-2 px-3 rounded-xl hover:bg-forest/5 hover:text-forest transition-colors font-medium cursor-pointer"
+      >
+        <span id="mark-all-text">تحديد الكل كمقروء</span>
+      </button>
+      <span id="status-hint" class="text-[11.5px] opacity-80">اضغط على أي إشعار للتفاصيل</span>
+    </footer>
+
+    <!-- Floating Toast Notification (No alert() used) -->
+    <div
+      id="toast-banner"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed sm:absolute bottom-5 inset-x-4 z-50 flex justify-center transition-all duration-300 toast-exit"
+    >
+      <div
+        class="bg-forest text-cream px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-[13px] font-medium flex items-center gap-2 max-w-[360px]"
+      >
+        <svg class="w-4 h-4 shrink-0 text-[#A7D3BE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span id="toast-message"></span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Application State
+      const state = {
+        lang: 'ar', // 'ar' (default RTL) or 'en' (LTR)
+        expandedId: null,
+        readIds: new Set(),
+        toastTimer: null
+      };
+
+      // Notification Data matching the screenshot & bilingual requirements
+      const notifications = [
+        {
+          id: 'booking-confirmed',
+          badgeType: 'sage',
+          icon: 'check',
+          timestamp: {
+            ar: 'الآن',
+            en: 'Now'
+          },
+          title: {
+            ar: 'تم تأكيد حجزك',
+            en: 'Booking Confirmed'
+          },
+          subtitle: {
+            ar: 'BT-20418 مع نظافة الخليج',
+            en: 'BT-20418 with Gulf Cleaning'
+          },
+          details: {
+            ar: 'رقم الحجز: #BT-20418 • مزود الخدمة: نظافة الخليج • تم تأكيد الموعد وجدولة فريق العمل.',
+            en: 'Booking Ref: #BT-20418 • Provider: Gulf Cleaning • Your appointment is confirmed and crew assigned.'
+          },
+          actionLabel: {
+            ar: 'عرض تفاصيل الحجز',
+            en: 'View Booking Details'
+          }
+        },
+        {
+          id: 'provider-message',
+          badgeType: 'sage',
+          icon: 'chat',
+          timestamp: {
+            ar: '10:02',
+            en: '10:02'
+          },
+          title: {
+            ar: 'رسالة جديدة من المزود',
+            en: 'New Message from Provider'
+          },
+          subtitle: {
+            ar: 'وصلنا إلى البناية.',
+            en: 'We have arrived at the building.'
+          },
+          details: {
+            ar: 'المزود متواجد عند المدخل الرئيسي للبناية بانتظار الإذن بالدخول أو رقم الشقة.',
+            en: 'The service provider is at the main building entrance ready to proceed.'
+          },
+          actionLabel: {
+            ar: 'الرد على الرسالة',
+            en: 'Reply to Message'
+          }
+        },
+        {
+          id: 'provider-on-way',
+          badgeType: 'gold',
+          icon: 'clock',
+          timestamp: {
+            ar: '9:45',
+            en: '9:45'
+          },
+          title: {
+            ar: 'المزود في الطريق',
+            en: 'Provider on the Way'
+          },
+          subtitle: {
+            ar: 'يصل خلال 15 دقيقة.',
+            en: 'Arriving in 15 minutes.'
+          },
+          details: {
+            ar: 'تم بدء الرحلة نحو موقعك. الوقت المتوقع للوصول محدث تلقائياً حسب حركة المرور.',
+            en: 'Trip to your location is underway. Estimated arrival time updates with live traffic.'
+          },
+          actionLabel: {
+            ar: 'تتبع الموقع المباشر',
+            en: 'Track Live Arrival'
+          }
+        },
+        {
+          id: 'warranty-started',
+          badgeType: 'sage',
+          icon: 'shield',
+          timestamp: {
+            ar: 'أمس',
+            en: 'Yesterday'
+          },
+          title: {
+            ar: 'بدأ ضمان خدمتك',
+            en: 'Your Service Warranty Started'
+          },
+          subtitle: {
+            ar: 'الصيانة: 7 أيام من تأكيدك.',
+            en: 'Maintenance: 7 days from your confirmation.'
+          },
+          details: {
+            ar: 'يشمل الضمان المتابعة وإعادة الخدمة مجاناً خلال 7 أيام من تاريخ تأكيد إتمام العمل.',
+            en: 'Covers free follow-up and service re-check within 7 days of your completion confirmation.'
+          },
+          actionLabel: {
+            ar: 'شروط الضمان',
+            en: 'Warranty Terms'
+          }
+        }
+      ];
+
+      // UI Copy Dictionary
+      const uiCopy = {
+        ar: {
+          pageTitle: 'الإشعارات',
+          toggleBtn: 'English',
+          markAllRead: 'تحديد الكل كمقروء',
+          allReadToast: 'تم تحديد جميع الإشعارات كمقروءة',
+          backToast: 'العودة إلى الشاشة السابقة',
+          statusHint: 'اضغط على أي إشعار للتفاصيل',
+          unreadBadge: (count) => `${count} غير مقروءة`,
+          allReadBadge: 'الكل مقروء',
+          readTag: 'مقروء'
+        },
+        en: {
+          pageTitle: 'Notifications',
+          toggleBtn: 'العربية',
+          markAllRead: 'Mark all as read',
+          allReadToast: 'All notifications marked as read',
+          backToast: 'Navigating back to previous screen',
+          statusHint: 'Tap any card for details',
+          unreadBadge: (count) => `${count} unread`,
+          allReadBadge: 'All read',
+          readTag: 'Read'
+        }
+      };
+
+      // DOM References
+      const htmlEl = document.documentElement;
+      const langToggleBtn = document.getElementById('lang-toggle-btn');
+      const langToggleLabel = document.getElementById('lang-toggle-label');
+      const backBtn = document.getElementById('back-btn');
+      const backChevronSvg = document.getElementById('back-chevron-svg');
+      const pageTitleEl = document.getElementById('page-title');
+      const unreadPillEl = document.getElementById('unread-pill');
+      const listContainer = document.getElementById('notifications-list');
+      const markAllReadBtn = document.getElementById('mark-all-read-btn');
+      const markAllTextEl = document.getElementById('mark-all-text');
+      const statusHintEl = document.getElementById('status-hint');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessageEl = document.getElementById('toast-message');
+
+      /**
+       * Returns crisp inline SVG markup for each notification icon
+       */
+      function getIconSvg(iconName) {
+        switch (iconName) {
+          case 'check':
+            return `
+              <svg class="w-5 h-5 text-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            `;
+          case 'chat':
+            return `
+              <svg class="w-[19px] h-[19px] text-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            `;
+          case 'clock':
+            return `
+              <svg class="w-5 h-5 text-goldIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+            `;
+          case 'shield':
+            return `
+              <svg class="w-[19px] h-[19px] text-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            `;
+          default:
+            return '';
+        }
+      }
+
+      /**
+       * Shows a temporary non-blocking toast message
+       */
+      function showToast(message) {
+        toastMessageEl.textContent = message;
+        toastBanner.classList.remove('toast-exit');
+        toastBanner.classList.add('toast-enter');
+
+        if (state.toastTimer) {
+          clearTimeout(state.toastTimer);
+        }
+        state.toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('toast-enter');
+          toastBanner.classList.add('toast-exit');
+        }, 2400);
+      }
+
+      /**
+       * Updates document direction (RTL/LTR), header controls, and badges
+       */
+      function applyLanguageDirection() {
+        const isArabic = state.lang === 'ar';
+        htmlEl.lang = isArabic ? 'ar' : 'en';
+        htmlEl.dir = isArabic ? 'rtl' : 'ltr';
+
+        const copy = uiCopy[state.lang];
+        pageTitleEl.textContent = copy.pageTitle;
+        langToggleLabel.textContent = copy.toggleBtn;
+        markAllTextEl.textContent = copy.markAllRead;
+        statusHintEl.textContent = copy.statusHint;
+
+        // In RTL, chevron points right (back in Arabic flow); in LTR, rotate 180deg to point left
+        backChevronSvg.style.transform = isArabic ? 'rotate(0deg)' : 'rotate(180deg)';
+
+        const unreadCount = notifications.length - state.readIds.size;
+        if (unreadCount > 0) {
+          unreadPillEl.textContent = copy.unreadBadge(unreadCount);
+          unreadPillEl.classList.remove('opacity-60');
+        } else {
+          unreadPillEl.textContent = copy.allReadBadge;
+          unreadPillEl.classList.add('opacity-60');
+        }
+      }
+
+      /**
+       * Renders all four notification cards while maintaining clean default appearance
+       * and interactive expansion / read state.
+       */
+      function renderNotifications() {
+        applyLanguageDirection();
+
+        const lang = state.lang;
+        const copy = uiCopy[lang];
+
+        listContainer.innerHTML = '';
+
+        notifications.forEach((item) => {
+          const isExpanded = state.expandedId === item.id;
+          const isRead = state.readIds.has(item.id);
+          const badgeClasses =
+            item.badgeType === 'gold'
+              ? 'bg-goldBadge'
+              : 'bg-sageBadge';
+
+          const card = document.createElement('article');
+          card.className = [
+            'notification-card',
+            isExpanded ? 'expanded' : '',
+            'bg-cardBg',
+            'rounded-[22px]',
+            'border',
+            isExpanded ? 'border-oliveBorder/70 shadow-sm' : 'border-oliveBorder/25 hover:border-oliveBorder/45',
+            'transition-all duration-200 overflow-hidden'
+          ].join(' ');
+
+          // Main clickable row inside card:
+          // Visually mirrors screenshot:
+          // In RTL: [Timestamp on left]  [Title & Subtitle in middle-right]  [Icon badge on right]
+          // In LTR: [Icon badge on left] [Title & Subtitle in middle-left]   [Timestamp on right]
+          card.innerHTML = `
+            <button
+              type="button"
+              data-id="${item.id}"
+              aria-expanded="${isExpanded}"
+              class="card-trigger w-full px-4 py-4 flex items-center justify-between gap-3 text-start cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/30 rounded-[22px]"
+            >
+              <!-- Timestamp Column (Start side in flex row; in RTL flex row start is right, so order controls visual placement) -->
+              <div class="shrink-0 self-start pt-0.5 flex flex-col items-center gap-1 ${lang === 'ar' ? 'order-1' : 'order-3'}">
+                <span class="text-[12.5px] font-medium text-mutedText tabular-nums">
+                  ${item.timestamp[lang]}
+                </span>
+                ${
+                  isRead
+                    ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-forest/8 text-forest/70 font-medium">${copy.readTag}</span>`
+                    : `<span class="w-1.5 h-1.5 rounded-full bg-forest/65 mt-0.5" title="${lang === 'ar' ? 'غير مقروء' : 'Unread'}"></span>`
+                }
+              </div>
+
+              <!-- Title & Subtitle Column -->
+              <div class="flex-1 min-w-0 order-2 ${lang === 'ar' ? 'text-right' : 'text-left'}">
+                <h2 class="text-[15.5px] sm:text-[16px] font-bold text-forest leading-snug ${isRead ? 'opacity-85' : ''}">
+                  ${item.title[lang]}
+                </h2>
+                <p class="text-[13.5px] sm:text-[14px] text-mutedText leading-snug mt-1 ${lang === 'ar' ? 'text-right' : 'text-left'}">
+                  ${item.subtitle[lang]}
+                </p>
+              </div>
+
+              <!-- Square-ish Rounded Icon Badge -->
+              <div class="w-11 h-11 rounded-[13px] ${badgeClasses} shrink-0 flex items-center justify-center transition-transform duration-200 ${isExpanded ? 'scale-105' : ''} ${lang === 'ar' ? 'order-3' : 'order-1'}">
+                ${getIconSvg(item.icon)}
+              </div>
+            </button>
+
+            <!-- Expandable Details Drawer -->
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-4 pb-4 pt-1 border-t border-oliveBorder/15 mx-4 flex flex-col gap-2.5">
+                  <p class="text-[12.5px] text-forest/85 leading-relaxed pt-2">
+                    ${item.details[lang]}
+                  </p>
+                  <div class="flex items-center justify-between pt-0.5">
+                    <button
+                      type="button"
+                      data-action-id="${item.id}"
+                      class="card-action-btn text-xs font-semibold text-forest underline underline-offset-4 hover:opacity-75 transition-opacity cursor-pointer"
+                    >
+                      ${item.actionLabel[lang]}
+                    </button>
+                    <span class="text-[11px] text-mutedText">
+                      ${lang === 'ar' ? 'اضغط للإغلاق' : 'Tap to collapse'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          listContainer.appendChild(card);
+        });
+
+        // Attach click listeners to card triggers
+        listContainer.querySelectorAll('.card-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            state.readIds.add(id);
+            state.expandedId = state.expandedId === id ? null : id;
+            renderNotifications();
+          });
+        });
+
+        // Attach click listeners to quick action links inside expanded cards
+        listContainer.querySelectorAll('.card-action-btn').forEach((actionBtn) => {
+          actionBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = actionBtn.getAttribute('data-action-id');
+            const found = notifications.find((n) => n.id === id);
+            if (found) {
+              showToast(`${found.actionLabel[state.lang]} — ${found.title[state.lang]}`);
+            }
+          });
+        });
+      }
+
+      // Toggle Language between Arabic (RTL) and English (LTR)
+      langToggleBtn.addEventListener('click', () => {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        renderNotifications();
+      });
+
+      // Back Button Handler with toast feedback
+      backBtn.addEventListener('click', () => {
+        showToast(uiCopy[state.lang].backToast);
+      });
+
+      // Mark All as Read Handler
+      markAllReadBtn.addEventListener('click', () => {
+        notifications.forEach((n) => state.readIds.add(n.id));
+        renderNotifications();
+        showToast(uiCopy[state.lang].allReadToast);
+      });
+
+      // Initial Render
+      renderNotifications();
+    })();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

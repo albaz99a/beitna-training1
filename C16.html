@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>كيف كانت تجربتك؟ — Interactive Feedback Screen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creamBg: '#f4efe4',
+            creamSurface: '#faf8f3',
+            creamLater: '#f8f6f0',
+            forestInk: '#162820',
+            mutedTaupe: '#7a766d',
+            oliveBorder: '#8b8269',
+            oliveSubtle: '#9c9379',
+            inputBorder: '#b7b09d',
+            amberStar: '#f3ad2b',
+            amberBtn: '#eea825',
+            amberBtnHover: '#e09b16',
+            inactiveStar: '#7f7968',
+            outerBackdrop: '#e9e4d8',
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            latin: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            pill: '9999px',
+            cardBox: '16px',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base typography and smooth RTL/LTR transitions */
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #e9e4d8;
+      background-image: radial-gradient(circle at 50% 15%, rgba(255, 252, 244, 0.75), rgba(233, 228, 216, 0.95));
+      margin: 0;
+      min-height: 100dvh;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    /* Star interactive transition & pop */
+    .star-btn {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.13);
+    }
+
+    .star-btn:active {
+      transform: scale(0.95);
+    }
+
+    .star-svg path {
+      transition: fill 0.16s ease, stroke 0.16s ease;
+    }
+
+    /* Toast / notification banner animation */
+    @keyframes fadeSlideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .toast-enter {
+      animation: fadeSlideDown 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar for textarea */
+    textarea::-webkit-scrollbar {
+      width: 6px;
+    }
+    textarea::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    textarea::-webkit-scrollbar-thumb {
+      background-color: rgba(139, 130, 105, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-2 sm:p-6 text-forestInk antialiased selection:bg-amberStar/30">
+
+  <!-- Outer Mobile Frame Container (~390px portrait width on desktop/tablet, fluid on narrow screens) -->
+  <main
+    id="mobileScreen"
+    class="relative w-full max-w-[390px] min-h-[760px] sm:min-h-[812px] bg-creamBg rounded-[28px] sm:rounded-[34px] border border-[#e3dccb] shadow-[0_24px_60px_-15px_rgba(22,40,32,0.16),0_4px_16px_-4px_rgba(139,130,105,0.12)] flex flex-col justify-between px-5 pt-6 pb-6 sm:px-6 sm:pt-7 sm:pb-7 overflow-hidden transition-all duration-300"
+  >
+    <!-- Floating Toast / Status Notification inside Mobile Screen -->
+    <div
+      id="toastBanner"
+      role="status"
+      aria-live="polite"
+      class="hidden toast-enter absolute top-[74px] inset-x-5 z-30 rounded-2xl bg-forestInk text-creamSurface px-4 py-3 text-xs sm:text-sm font-medium shadow-lg border border-oliveSubtle/30 flex items-center justify-between gap-3"
+    >
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="toastDot" class="w-2 h-2 rounded-full bg-amberStar shrink-0"></span>
+        <span id="toastMessage" class="truncate"></span>
+      </div>
+      <button
+        type="button"
+        id="toastCloseBtn"
+        aria-label="Close notification"
+        class="text-creamSurface/70 hover:text-white p-1 rounded-full transition-colors shrink-0"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Top Section: Header + Question + Stars + Comment -->
+    <div class="flex flex-col">
+      <!-- Top Bar: Language Toggle (start in RTL = left) & Circular Back Chevron (end in RTL = right) -->
+      <header class="flex items-center justify-between gap-3 mb-7">
+        <!-- Language Toggle Pill -->
+        <button
+          type="button"
+          id="langToggleBtn"
+          class="h-[38px] px-5 rounded-pill border border-oliveBorder bg-creamBg hover:bg-[#ece5d5] active:scale-[0.98] text-forestInk text-[14px] font-semibold leading-none transition-all duration-150 flex items-center justify-center cursor-pointer select-none"
+        >
+          <span id="langToggleLabel">English</span>
+        </button>
+
+        <!-- Circular Back / Next Chevron Button -->
+        <button
+          type="button"
+          id="backBtn"
+          aria-label="Back"
+          class="w-[42px] h-[42px] rounded-full border border-oliveBorder bg-creamBg hover:bg-[#ece5d5] active:scale-[0.95] text-forestInk flex items-center justify-center transition-all duration-150 cursor-pointer shrink-0"
+        >
+          <!-- Chevron icon flips smoothly between RTL (pointing right >) and LTR (pointing left <) -->
+          <svg
+            id="backChevronIcon"
+            class="w-5 h-5 transition-transform duration-200"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Main Heading & Subtitle -->
+      <section class="mb-6 text-start">
+        <h1
+          id="mainHeading"
+          class="text-[27px] sm:text-[29px] font-extrabold text-forestInk leading-[1.3] tracking-[-0.01em] mb-1.5"
+        >
+          كيف كانت تجربتك؟
+        </h1>
+        <p
+          id="subHeading"
+          class="text-[14px] sm:text-[15px] font-normal text-mutedTaupe leading-[1.5]"
+        >
+          قيّم المزود والخدمة.
+        </p>
+      </section>
+
+      <!-- 5-Star Rating Row (4 active golden stars + 1 muted gray star by default) -->
+      <section class="mb-8" aria-label="Rating selector">
+        <div
+          id="starsContainer"
+          class="flex items-center justify-between sm:justify-start sm:gap-5 px-1 sm:px-0"
+          role="radiogroup"
+          aria-labelledby="mainHeading"
+        >
+          <!-- Stars 1 to 5 are rendered cleanly and kept interactive -->
+        </div>
+        <!-- Subtle live rating label helper for accessibility & clarity -->
+        <div class="mt-2.5 flex items-center justify-between text-[12px] text-mutedTaupe/90 px-1 sm:px-0">
+          <span id="ratingStatusText">4 من 5 نجوم</span>
+          <span id="ratingMoodLabel" class="font-medium text-oliveBorder">جيدة جداً</span>
+        </div>
+      </section>
+
+      <!-- Comment Input Section -->
+      <section class="flex flex-col">
+        <label
+          for="commentTextarea"
+          id="commentLabel"
+          class="text-[14px] font-bold text-forestInk mb-2.5 text-start cursor-pointer"
+        >
+          تعليقك
+        </label>
+        <div class="relative">
+          <textarea
+            id="commentTextarea"
+            rows="5"
+            placeholder="اختياري"
+            class="w-full h-[126px] rounded-cardBox bg-creamSurface border border-inputBorder focus:border-oliveBorder focus:ring-2 focus:ring-amberStar/25 focus:outline-none px-4 py-3.5 text-[14px] text-forestInk placeholder:text-[#8c877c] leading-relaxed resize-none transition-all duration-150"
+          ></textarea>
+          <span
+            id="charCounter"
+            class="absolute bottom-2.5 end-3.5 text-[11px] text-mutedTaupe/75 pointer-events-none select-none"
+          >
+            0/300
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Submission Confirmation Card (Shown after clicking Submit or Later) -->
+    <div
+      id="confirmationPanel"
+      class="hidden my-4 rounded-2xl bg-creamSurface border border-inputBorder/90 p-4 text-start shadow-sm transition-all duration-200"
+    >
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-amberBtn/20 text-forestInk flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-amberBtnHover" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+          </span>
+          <h2 id="confirmTitle" class="text-[15px] font-bold text-forestInk"></h2>
+        </div>
+        <button
+          type="button"
+          id="editFeedbackBtn"
+          class="text-[12px] font-semibold text-oliveBorder hover:text-forestInk underline underline-offset-2 cursor-pointer"
+        >
+          تعديل
+        </button>
+      </div>
+      <p id="confirmBody" class="text-[13px] text-mutedTaupe leading-relaxed mb-2"></p>
+      <div id="confirmCommentPreview" class="hidden text-[12px] bg-creamBg/90 border border-inputBorder/60 rounded-xl px-3 py-2 text-forestInk/90 break-words"></div>
+    </div>
+
+    <!-- Bottom Stacked Action Buttons -->
+    <footer class="flex flex-col gap-3 pt-6 mt-auto">
+      <!-- Primary Submit Pill Button -->
+      <button
+        type="button"
+        id="submitBtn"
+        class="w-full h-[50px] rounded-pill bg-amberBtn hover:bg-amberBtnHover active:scale-[0.99] text-forestInk text-[15px] font-bold tracking-[-0.01em] shadow-[0_2px_8px_rgba(238,168,37,0.28)] transition-all duration-150 flex items-center justify-center cursor-pointer select-none"
+      >
+        إرسال التقييم
+      </button>
+
+      <!-- Secondary Later Pill Button -->
+      <button
+        type="button"
+        id="laterBtn"
+        class="w-full h-[50px] rounded-pill bg-creamLater hover:bg-[#efece2] active:scale-[0.99] border border-oliveSubtle text-forestInk text-[15px] font-bold tracking-[-0.01em] transition-all duration-150 flex items-center justify-center cursor-pointer select-none"
+      >
+        لاحقاً
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * Application state & bilingual dictionary for Arabic (RTL) and English (LTR).
+     * Default rating is 4 out of 5 stars to match the reference screenshot.
+     */
+    const state = {
+      lang: 'ar',         // 'ar' (RTL) | 'en' (LTR)
+      rating: 4,          // 1 to 5 selected stars
+      hoverRating: 0,     // 0 when not hovering, 1..5 during hover preview
+      comment: '',
+      submittedMode: null // null | 'submitted' | 'later'
+    };
+
+    const MAX_COMMENT_LENGTH = 300;
+    let toastTimer = null;
+
+    const i18n = {
+      ar: {
+        htmlLang: 'ar',
+        dir: 'rtl',
+        langToggle: 'English',
+        backAria: 'رجوع',
+        heading: 'كيف كانت تجربتك؟',
+        subtitle: 'قيّم المزود والخدمة.',
+        commentLabel: 'تعليقك',
+        placeholder: 'اختياري',
+        submit: 'إرسال التقييم',
+        later: 'لاحقاً',
+        edit: 'تعديل',
+        ratingOutOf: (n) => `${n} من 5 نجوم`,
+        moods: {
+          1: 'سيئة جداً',
+          2: 'مقبولة',
+          3: 'جيدة',
+          4: 'جيدة جداً',
+          5: 'ممتازة'
+        },
+        starAria: (n) => `تقييم ${n} من 5 نجوم`,
+        backToast: 'تم الضغط على زر الرجوع',
+        selectStarToast: 'يرجى اختيار تقييم بالنجوم أولاً',
+        submittedToast: 'تم إرسال تقييمك بنجاح، شكراً لك!',
+        submittedTitle: 'شكراً لمشاركتنا رأيك',
+        submittedBody: (stars) => `تم تسجيل تقييمك بـ ${stars} ${stars === 1 ? 'نجمة' : stars === 2 ? 'نجمتين' : stars <= 4 ? 'نجوم' : 'نجوم'} من أصل 5.`,
+        commentPrefix: 'تعليقك:',
+        laterToast: 'حسناً، سنذكّرك بالتقييم لاحقاً',
+        laterTitle: 'تم التأجيل إلى وقت لاحق',
+        laterBody: 'يمكنك العودة لإضافة تقييمك وتعليقك في أي وقت.'
+      },
+      en: {
+        htmlLang: 'en',
+        dir: 'ltr',
+        langToggle: 'العربية',
+        backAria: 'Back',
+        heading: 'How was your experience?',
+        subtitle: 'Rate the provider and service.',
+        commentLabel: 'Your comment',
+        placeholder: 'Optional',
+        submit: 'Submit Rating',
+        later: 'Later',
+        edit: 'Edit',
+        ratingOutOf: (n) => `${n} out of 5 stars`,
+        moods: {
+          1: 'Poor',
+          2: 'Fair',
+          3: 'Good',
+          4: 'Very Good',
+          5: 'Excellent'
+        },
+        starAria: (n) => `Rate ${n} out of 5 stars`,
+        backToast: 'Back navigation button clicked',
+        selectStarToast: 'Please select a star rating first',
+        submittedToast: 'Your rating has been submitted. Thank you!',
+        submittedTitle: 'Thank you for your feedback',
+        submittedBody: (stars) => `You rated this experience ${stars} out of 5 ${stars === 1 ? 'star' : 'stars'}.`,
+        commentPrefix: 'Comment:',
+        laterToast: 'No problem, we will remind you later',
+        laterTitle: 'Saved for later',
+        laterBody: 'You can come back and share your rating whenever you are ready.'
+      }
+    };
+
+    // Cached DOM references
+    const dom = {
+      langToggleBtn: document.getElementById('langToggleBtn'),
+      langToggleLabel: document.getElementById('langToggleLabel'),
+      backBtn: document.getElementById('backBtn'),
+      backChevronIcon: document.getElementById('backChevronIcon'),
+      mainHeading: document.getElementById('mainHeading'),
+      subHeading: document.getElementById('subHeading'),
+      starsContainer: document.getElementById('starsContainer'),
+      ratingStatusText: document.getElementById('ratingStatusText'),
+      ratingMoodLabel: document.getElementById('ratingMoodLabel'),
+      commentLabel: document.getElementById('commentLabel'),
+      commentTextarea: document.getElementById('commentTextarea'),
+      charCounter: document.getElementById('charCounter'),
+      submitBtn: document.getElementById('submitBtn'),
+      laterBtn: document.getElementById('laterBtn'),
+      toastBanner: document.getElementById('toastBanner'),
+      toastMessage: document.getElementById('toastMessage'),
+      toastDot: document.getElementById('toastDot'),
+      toastCloseBtn: document.getElementById('toastCloseBtn'),
+      confirmationPanel: document.getElementById('confirmationPanel'),
+      confirmTitle: document.getElementById('confirmTitle'),
+      confirmBody: document.getElementById('confirmBody'),
+      confirmCommentPreview: document.getElementById('confirmCommentPreview'),
+      editFeedbackBtn: document.getElementById('editFeedbackBtn')
+    };
+
+    /**
+     * Generates a crisp 5-point star SVG with smooth corners matching the reference style.
+     */
+    function createStarSVG(isActive) {
+      const fillColor = isActive ? '#f3ad2b' : '#7f7968';
+      return `
+        <svg class="star-svg w-[42px] h-[42px] sm:w-[44px] sm:h-[44px]" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="${fillColor}"
+            stroke="${fillColor}"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+            d="M12 2.4l2.92 6.08 6.68.92-4.86 4.66 1.18 6.64L12 17.52 6.08 20.7l1.18-6.64L2.4 9.4l6.68-.92L12 2.4z"
+          />
+        </svg>
+      `;
+    }
+
+    /**
+     * Renders the 5 interactive star buttons and updates rating status labels.
+     * In RTL, flex items flow right-to-left automatically so index 0 is rightmost and index 4 is leftmost.
+     */
+    function renderStars() {
+      const t = i18n[state.lang];
+      const activeThreshold = state.hoverRating > 0 ? state.hoverRating : state.rating;
+
+      dom.starsContainer.innerHTML = '';
+
+      for (let i = 1; i <= 5; i++) {
+        const isActive = i <= activeThreshold;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'star-btn p-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-amberBtn cursor-pointer';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(i === state.rating));
+        btn.setAttribute('aria-label', t.starAria(i));
+        btn.innerHTML = createStarSVG(isActive);
+
+        btn.addEventListener('mouseenter', () => {
+          state.hoverRating = i;
+          renderStars();
+        });
+
+        btn.addEventListener('click', () => {
+          state.rating = i;
+          state.hoverRating = 0;
+          renderStars();
+          if (state.submittedMode === 'submitted') {
+            renderConfirmationPanel();
+          }
+        });
+
+        dom.starsContainer.appendChild(btn);
+      }
+
+      const displayScore = activeThreshold > 0 ? activeThreshold : 0;
+      dom.ratingStatusText.textContent = t.ratingOutOf(displayScore);
+      dom.ratingMoodLabel.textContent = displayScore > 0 ? t.moods[displayScore] : '';
+    }
+
+    /**
+     * Applies language and text direction (RTL for Arabic, LTR for English) across the entire UI.
+     */
+    function applyLanguage() {
+      const t = i18n[state.lang];
+      document.documentElement.lang = t.htmlLang;
+      document.documentElement.dir = t.dir;
+
+      dom.langToggleLabel.textContent = t.langToggle;
+      dom.backBtn.setAttribute('aria-label', t.backAria);
+      dom.mainHeading.textContent = t.heading;
+      dom.subHeading.textContent = t.subtitle;
+      dom.commentLabel.textContent = t.commentLabel;
+      dom.commentTextarea.placeholder = t.placeholder;
+      dom.submitBtn.textContent = t.submit;
+      dom.laterBtn.textContent = t.later;
+      dom.editFeedbackBtn.textContent = t.edit;
+
+      // Flip chevron direction smoothly: pointing right (>) in RTL, left (<) in LTR
+      if (state.lang === 'rtl' || t.dir === 'rtl') {
+        dom.backChevronIcon.style.transform = 'rotate(0deg)';
+      } else {
+        dom.backChevronIcon.style.transform = 'rotate(180deg)';
+      }
+
+      renderStars();
+      updateCharCounter();
+      if (state.submittedMode) {
+        renderConfirmationPanel();
+      }
+    }
+
+    /**
+     * Updates the subtle character counter on the comment box.
+     */
+    function updateCharCounter() {
+      const len = dom.commentTextarea.value.length;
+      dom.charCounter.textContent = `${len}/${MAX_COMMENT_LENGTH}`;
+    }
+
+    /**
+     * Shows a temporary toast banner inside the mobile frame.
+     */
+    function showToast(message, isWarning = false) {
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+      }
+
+      dom.toastMessage.textContent = message;
+      dom.toastDot.className = isWarning
+        ? 'w-2 h-2 rounded-full bg-red-400 shrink-0'
+        : 'w-2 h-2 rounded-full bg-amberStar shrink-0';
+
+      dom.toastBanner.classList.remove('hidden');
+      // Re-trigger entrance animation cleanly
+      dom.toastBanner.classList.remove('toast-enter');
+      void dom.toastBanner.offsetWidth;
+      dom.toastBanner.classList.add('toast-enter');
+
+      toastTimer = setTimeout(() => {
+        hideToast();
+      }, 3200);
+    }
+
+    function hideToast() {
+      dom.toastBanner.classList.add('hidden');
+    }
+
+    /**
+     * Renders the confirmation card summarizing the submitted feedback or "Later" action.
+     */
+    function renderConfirmationPanel() {
+      const t = i18n[state.lang];
+      if (!state.submittedMode) {
+        dom.confirmationPanel.classList.add('hidden');
+        return;
+      }
+
+      dom.confirmationPanel.classList.remove('hidden');
+
+      if (state.submittedMode === 'submitted') {
+        dom.confirmTitle.textContent = t.submittedTitle;
+        dom.confirmBody.textContent = t.submittedBody(state.rating);
+
+        const trimmed = state.comment.trim();
+        if (trimmed) {
+          dom.confirmCommentPreview.classList.remove('hidden');
+          dom.confirmCommentPreview.textContent = `${t.commentPrefix} "${trimmed}"`;
+        } else {
+          dom.confirmCommentPreview.classList.add('hidden');
+          dom.confirmCommentPreview.textContent = '';
+        }
+      } else if (state.submittedMode === 'later') {
+        dom.confirmTitle.textContent = t.laterTitle;
+        dom.confirmBody.textContent = t.laterBody;
+        dom.confirmCommentPreview.classList.add('hidden');
+      }
+    }
+
+    // Event Listeners
+    dom.langToggleBtn.addEventListener('click', () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      applyLanguage();
+    });
+
+    dom.backBtn.addEventListener('click', () => {
+      showToast(i18n[state.lang].backToast);
+    });
+
+    dom.toastCloseBtn.addEventListener('click', hideToast);
+
+    dom.starsContainer.addEventListener('mouseleave', () => {
+      state.hoverRating = 0;
+      renderStars();
+    });
+
+    dom.commentTextarea.addEventListener('input', (e) => {
+      if (e.target.value.length > MAX_COMMENT_LENGTH) {
+        e.target.value = e.target.value.slice(0, MAX_COMMENT_LENGTH);
+      }
+      state.comment = e.target.value;
+      updateCharCounter();
+      if (state.submittedMode === 'submitted') {
+        renderConfirmationPanel();
+      }
+    });
+
+    dom.submitBtn.addEventListener('click', () => {
+      const t = i18n[state.lang];
+      if (state.rating < 1) {
+        showToast(t.selectStarToast, true);
+        return;
+      }
+      state.comment = dom.commentTextarea.value;
+      state.submittedMode = 'submitted';
+      renderConfirmationPanel();
+      showToast(t.submittedToast);
+    });
+
+    dom.laterBtn.addEventListener('click', () => {
+      const t = i18n[state.lang];
+      state.submittedMode = 'later';
+      renderConfirmationPanel();
+      showToast(t.laterToast);
+    });
+
+    dom.editFeedbackBtn.addEventListener('click', () => {
+      state.submittedMode = null;
+      renderConfirmationPanel();
+      dom.commentTextarea.focus();
+    });
+
+    // Initial render
+    applyLanguage();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

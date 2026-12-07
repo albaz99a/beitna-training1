@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>الخطوة 2/5 — اختر مزودك</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sandBg: '#F3EFE4',
+            creamBg: '#FAF5EB',
+            cardSurface: '#F8F5EE',
+            pillSurface: '#FCFBF8',
+            metricSurface: '#F2ECE0',
+            trackSand: '#E8E0CE',
+            borderSand: '#CFC6B4',
+            borderSoft: '#E3DCCB',
+            sageBadge: '#DCEAE5',
+            emeraldBrand: '#145342',
+            inkForest: '#132A24',
+            inkMuted: '#7A7463',
+            starGold: '#EAB308',
+            goldCta: '#E5A124',
+            goldHover: '#D49118'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+            jakarta: ['Plus Jakarta Sans', 'Tajawal', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       Design Tokens & Typography
+    ========================================================================= */
+    :root {
+      --bg-sand: #F3EFE4;
+      --bg-cream: #FAF5EB;
+      --surface-card: #F8F5EE;
+      --surface-pill: #FCFBF8;
+      --surface-metric: #F2ECE0;
+      --track-sand: #E8E0CE;
+      --border-sand: #CFC6B4;
+      --border-soft: #E3DCCB;
+      --sage-badge: #DCEAE5;
+      --emerald-brand: #145342;
+      --ink-forest: #132A24;
+      --ink-muted: #7A7463;
+      --gold-cta: #E5A124;
+      --gold-hover: #D49118;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-sand);
+      color: var(--ink-forest);
+      font-family: 'Tajawal', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.en-ui {
+      font-family: 'Plus Jakarta Sans', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .heading-ar {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .heading-en {
+      font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: cardEnter 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full flex justify-center items-stretch sm:py-6">
+
+  <!-- Centered 430px Mobile Viewport Frame -->
+  <div
+    id="mobileViewport"
+    class="w-full max-w-[430px] min-h-screen sm:min-h-[860px] bg-[#FAF5EB] sm:rounded-[34px] sm:border sm:border-[#E3DCCB] sm:shadow-[0_18px_46px_rgba(19,42,36,0.12)] px-5 pt-5 pb-8 flex flex-col justify-between relative overflow-x-hidden"
+  >
+    <div>
+      <!-- Top Bar: Circular Back Button on Start Side, Centered Step Counter, Pill Language Switcher -->
+      <header class="flex items-center justify-between gap-2 mb-6">
+        <button
+          id="backBtn"
+          type="button"
+          aria-label="رجوع"
+          class="w-[44px] h-[44px] rounded-full bg-[#F8F5EE] border border-[#CFC6B4] flex items-center justify-center text-[#132A24] hover:bg-[#EFE9DA] active:scale-95 transition cursor-pointer shrink-0"
+        >
+          <svg
+            id="backChevron"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <span
+          id="stepIndicator"
+          class="text-[14px] font-bold text-[#7A7463] tracking-tight select-none"
+        >
+          الخطوة 2/5
+        </span>
+
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="h-10 px-5 rounded-full bg-[#F8F5EE] border border-[#CFC6B4] text-[#132A24] text-[14px] font-bold hover:bg-[#EFE9DA] active:scale-95 transition cursor-pointer shrink-0"
+        >
+          English
+        </button>
+      </header>
+
+      <!-- Display Title & Subtitle -->
+      <div class="mb-5">
+        <h1 id="pageTitle" class="heading-ar text-[32px] leading-[1.2] text-[#132A24] mb-1.5">
+          اختر مزودك
+        </h1>
+        <p id="pageSubtitle" class="text-[14.5px] leading-[1.55] text-[#7A7463] font-medium">
+          كل مزود يحدد سعره ويتحمل مسؤولية التنفيذ.
+        </p>
+      </div>
+
+      <!-- Segmented Mode Switcher: "عادي" (Regular) & "مستعجل" (Urgent) -->
+      <div class="mb-5">
+        <div
+          role="tablist"
+          aria-label="وضع الحجز"
+          class="grid grid-cols-2 gap-1.5 p-1.5 rounded-[20px] bg-[#E8E0CE]"
+        >
+          <button
+            id="modeRegularBtn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="h-11 rounded-[15px] bg-[#FCFBF8] text-[#132A24] font-extrabold text-[14.5px] shadow-xs flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span id="modeRegularLabel">عادي</span>
+          </button>
+
+          <button
+            id="modeUrgentBtn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="h-11 rounded-[15px] bg-transparent text-[#7A7463] hover:text-[#132A24] font-bold text-[14.5px] flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span id="modeUrgentLabel">مستعجل</span>
+          </button>
+        </div>
+
+        <!-- Subtle Mode Status Strip -->
+        <div class="mt-2 px-1 flex items-center justify-between gap-2 text-[12px] font-semibold">
+          <span id="modeHintText" class="text-[#7A7463]">
+            أسعار قياسية وجدولة مرنة حسب الموعد المتاح.
+          </span>
+          <span id="modeAvailabilityTag" class="px-2.5 py-0.5 rounded-full bg-[#DCEAE5] text-[#145342] font-extrabold shrink-0">
+            4 مزودين متاحين
+          </span>
+        </div>
+      </div>
+
+      <!-- Selected Provider Summary Card (Shown Once a Provider is Chosen) -->
+      <div
+        id="selectionSummaryCard"
+        class="hidden rounded-[22px] bg-[#F8F5EE] border-2 border-[#145342] p-4 mb-4 shadow-sm animate-card"
+      >
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span
+              id="summaryBadgeLabel"
+              class="inline-block px-2.5 py-0.5 rounded-full bg-[#DCEAE5] text-[#145342] text-[11.5px] font-extrabold mb-1"
+            >
+              المزود المختار
+            </span>
+            <h2 id="summaryProviderName" class="heading-ar text-[18px] text-[#132A24]"></h2>
+            <p id="summaryMetaLine" class="text-[12.5px] text-[#7A7463] font-semibold mt-0.5"></p>
+          </div>
+          <div class="text-end shrink-0">
+            <p id="summaryPriceText" class="text-[18px] font-extrabold text-[#145342]"></p>
+            <p id="summaryEtaText" class="text-[12px] font-bold text-[#7A7463]"></p>
+          </div>
+        </div>
+
+        <div class="mt-3.5 pt-3 border-t border-[#E3DCCB] flex items-center gap-2.5">
+          <button
+            id="continueStepBtn"
+            type="button"
+            class="flex-1 h-11 rounded-[15px] bg-[#E5A124] hover:bg-[#D49118] text-[#132A24] text-[14px] font-extrabold transition cursor-pointer"
+          >
+            متابعة إلى الخطوة 3/5
+          </button>
+          <button
+            id="changeSelectionBtn"
+            type="button"
+            class="h-11 px-4 rounded-[15px] bg-[#FCFBF8] border border-[#CFC6B4] hover:bg-[#EFE9DA] text-[#132A24] text-[13px] font-bold transition cursor-pointer shrink-0"
+          >
+            تغيير المزود
+          </button>
+        </div>
+      </div>
+
+      <!-- Provider Cards Container -->
+      <div id="providersContainer" class="space-y-4"></div>
+    </div>
+
+    <!-- Non-Blocking Toast Banner -->
+    <div
+      id="toastBanner"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[88%] max-w-[380px] bg-[#132A24] text-[#FAF5EB] text-[13px] font-semibold px-4 py-2.5 rounded-2xl shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200 z-50 text-center"
+    ></div>
+  </div>
+
+  <script>
+    /**
+     * Providers dataset with standard ("عادي") and urgent ("مستعجل") pricing,
+     * response windows, order counts, and stylized initial monograms.
+     */
+    const PROVIDERS = [
+      {
+        id: 'gulf-cleaning',
+        monogramAr: 'ن',
+        monogramEn: 'GC',
+        nameAr: 'نظافة الخليج',
+        nameEn: 'Gulf Cleaning',
+        rating: '4.9',
+        ordersCount: 320,
+        licensed: true,
+        regularPrice: 180,
+        urgentPrice: 245,
+        regularEtaAr: 'خلال 24 ساعة',
+        regularEtaEn: 'Within 24 hours',
+        urgentEtaAr: 'خلال 2–4 ساعات',
+        urgentEtaEn: 'Within 2–4 hours'
+      },
+      {
+        id: 'home-touch',
+        monogramAr: 'ل',
+        monogramEn: 'HT',
+        nameAr: 'لمسة المنزل',
+        nameEn: 'Home Touch',
+        rating: '4.8',
+        ordersCount: 210,
+        licensed: true,
+        regularPrice: 165,
+        urgentPrice: 225,
+        regularEtaAr: 'خلال 12 ساعة',
+        regularEtaEn: 'Within 12 hours',
+        urgentEtaAr: 'خلال 2–4 ساعات',
+        urgentEtaEn: 'Within 2–4 hours'
+      },
+      {
+        id: 'emirates-shine',
+        monogramAr: 'ب',
+        monogramEn: 'ES',
+        nameAr: 'بريق الإمارات',
+        nameEn: 'Emirates Shine',
+        rating: '4.7',
+        ordersCount: 145,
+        licensed: true,
+        regularPrice: 150,
+        urgentPrice: 210,
+        regularEtaAr: 'خلال 48 ساعة',
+        regularEtaEn: 'Within 48 hours',
+        urgentEtaAr: 'خلال 3–4 ساعات',
+        urgentEtaEn: 'Within 3–4 hours'
+      },
+      {
+        id: 'oasis-care',
+        monogramAr: 'و',
+        monogramEn: 'OC',
+        nameAr: 'واحة العناية المنزلية',
+        nameEn: 'Oasis Home Care',
+        rating: '4.9',
+        ordersCount: 275,
+        licensed: true,
+        regularPrice: 190,
+        urgentPrice: 255,
+        regularEtaAr: 'خلال 18 ساعة',
+        regularEtaEn: 'Within 18 hours',
+        urgentEtaAr: 'خلال 2–3 ساعات',
+        urgentEtaEn: 'Within 2–3 hours'
+      }
+    ];
+
+    const COPY = {
+      ar: {
+        lang: 'ar',
+        dir: 'rtl',
+        docTitle: 'الخطوة 2/5 — اختر مزودك',
+        backAria: 'رجوع',
+        stepLabel: 'الخطوة 2/5',
+        toggleBtn: 'English',
+        pageTitle: 'اختر مزودك',
+        pageSubtitle: 'كل مزود يحدد سعره ويتحمل مسؤولية التنفيذ.',
+        modeRegular: 'عادي',
+        modeUrgent: 'مستعجل',
+        regularHint: 'أسعار قياسية وجدولة مرنة حسب الموعد المتاح.',
+        urgentHint: 'أولوية قصوى للوصول خلال ساعات بسعر مستعجل.',
+        availableSuffix: ' مزودين متاحين',
+        licensedBadge: 'مرخّص',
+        priceLabel: 'السعر',
+        responseLabel: 'زمن الاستجابة',
+        currency: 'د.إ',
+        selectBtn: 'اختيار',
+        selectedBtn: 'مختار',
+        ordersFormatter: (count) => `${count} طلباً`,
+        summaryBadge: 'المزود المختار',
+        continueBtn: 'متابعة إلى الخطوة 3/5',
+        changeBtn: 'تغيير المزود',
+        backToast: 'العودة إلى الخطوة 1/5 (اختيار الخدمة).',
+        selectedToast: (name, modeLabel, price, cur) =>
+          `تم اختيار «${name}» بنظام ${modeLabel} (${price} ${cur}).`,
+        clearedToast: 'تم إلغاء الاختيار، يمكنك اختيار مزود آخر.',
+        nextStepToast: (name, stepText) => `تم تثبيت «${name}» — جاهز لـ ${stepText}.`
+      },
+      en: {
+        lang: 'en',
+        dir: 'ltr',
+        docTitle: 'Step 2/5 — Choose Your Provider',
+        backAria: 'Back',
+        stepLabel: 'Step 2/5',
+        toggleBtn: 'العربية',
+        pageTitle: 'Choose your provider',
+        pageSubtitle: 'Each provider sets their own price and takes responsibility for execution.',
+        modeRegular: 'Regular',
+        modeUrgent: 'Urgent',
+        regularHint: 'Standard rates with flexible scheduling based on availability.',
+        urgentHint: 'Priority arrival within hours at an express rate.',
+        availableSuffix: ' providers available',
+        licensedBadge: 'Licensed',
+        priceLabel: 'Price',
+        responseLabel: 'Response Time',
+        currency: 'AED',
+        selectBtn: 'Select',
+        selectedBtn: 'Selected',
+        ordersFormatter: (count) => `${count} orders`,
+        summaryBadge: 'Selected Provider',
+        continueBtn: 'Continue to Step 3/5',
+        changeBtn: 'Change Provider',
+        backToast: 'Returning to Step 1/5 (Service Details).',
+        selectedToast: (name, modeLabel, price, cur) =>
+          `Selected "${name}" (${modeLabel} • ${price} ${cur}).`,
+        clearedToast: 'Selection cleared. Choose another provider.',
+        nextStepToast: (name, stepText) => `"${name}" locked in — ready for ${stepText}.`
+      }
+    };
+
+    const state = {
+      lang: 'ar',
+      mode: 'regular', // 'regular' | 'urgent'
+      selectedProviderId: null
+    };
+
+    const dom = {
+      body: document.body,
+      backBtn: document.getElementById('backBtn'),
+      backChevron: document.getElementById('backChevron'),
+      stepIndicator: document.getElementById('stepIndicator'),
+      langToggleBtn: document.getElementById('langToggleBtn'),
+      pageTitle: document.getElementById('pageTitle'),
+      pageSubtitle: document.getElementById('pageSubtitle'),
+      modeRegularBtn: document.getElementById('modeRegularBtn'),
+      modeUrgentBtn: document.getElementById('modeUrgentBtn'),
+      modeRegularLabel: document.getElementById('modeRegularLabel'),
+      modeUrgentLabel: document.getElementById('modeUrgentLabel'),
+      modeHintText: document.getElementById('modeHintText'),
+      modeAvailabilityTag: document.getElementById('modeAvailabilityTag'),
+      selectionSummaryCard: document.getElementById('selectionSummaryCard'),
+      summaryBadgeLabel: document.getElementById('summaryBadgeLabel'),
+      summaryProviderName: document.getElementById('summaryProviderName'),
+      summaryMetaLine: document.getElementById('summaryMetaLine'),
+      summaryPriceText: document.getElementById('summaryPriceText'),
+      summaryEtaText: document.getElementById('summaryEtaText'),
+      continueStepBtn: document.getElementById('continueStepBtn'),
+      changeSelectionBtn: document.getElementById('changeSelectionBtn'),
+      providersContainer: document.getElementById('providersContainer'),
+      toastBanner: document.getElementById('toastBanner')
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      dom.toastBanner.textContent = msg;
+      dom.toastBanner.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      dom.toastBanner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        dom.toastBanner.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getProviderPrice(prov) {
+      return state.mode === 'urgent' ? prov.urgentPrice : prov.regularPrice;
+    }
+
+    function getProviderEta(prov) {
+      if (state.mode === 'urgent') {
+        return state.lang === 'ar' ? prov.urgentEtaAr : prov.urgentEtaEn;
+      }
+      return state.lang === 'ar' ? prov.regularEtaAr : prov.regularEtaEn;
+    }
+
+    function syncModeTabs() {
+      const c = COPY[state.lang];
+      const isUrgent = state.mode === 'urgent';
+
+      dom.modeRegularBtn.setAttribute('aria-selected', String(!isUrgent));
+      dom.modeUrgentBtn.setAttribute('aria-selected', String(isUrgent));
+
+      if (!isUrgent) {
+        dom.modeRegularBtn.className = 'h-11 rounded-[15px] bg-[#FCFBF8] text-[#132A24] font-extrabold text-[14.5px] shadow-xs flex items-center justify-center gap-2 transition cursor-pointer';
+        dom.modeUrgentBtn.className = 'h-11 rounded-[15px] bg-transparent text-[#7A7463] hover:text-[#132A24] font-bold text-[14.5px] flex items-center justify-center gap-2 transition cursor-pointer';
+        dom.modeHintText.textContent = c.regularHint;
+        dom.modeAvailabilityTag.className = 'px-2.5 py-0.5 rounded-full bg-[#DCEAE5] text-[#145342] font-extrabold shrink-0';
+      } else {
+        dom.modeUrgentBtn.className = 'h-11 rounded-[15px] bg-[#FCFBF8] text-[#132A24] font-extrabold text-[14.5px] shadow-xs flex items-center justify-center gap-2 transition cursor-pointer';
+        dom.modeRegularBtn.className = 'h-11 rounded-[15px] bg-transparent text-[#7A7463] hover:text-[#132A24] font-bold text-[14.5px] flex items-center justify-center gap-2 transition cursor-pointer';
+        dom.modeHintText.textContent = c.urgentHint;
+        dom.modeAvailabilityTag.className = 'px-2.5 py-0.5 rounded-full bg-[#E5A124]/25 text-[#132A24] font-extrabold shrink-0';
+      }
+
+      dom.modeAvailabilityTag.textContent = `${PROVIDERS.length}${c.availableSuffix}`;
+    }
+
+    function renderSelectionSummary() {
+      const c = COPY[state.lang];
+      const selected = PROVIDERS.find((p) => p.id === state.selectedProviderId);
+
+      if (!selected) {
+        dom.selectionSummaryCard.classList.add('hidden');
+        return;
+      }
+
+      const name = state.lang === 'ar' ? selected.nameAr : selected.nameEn;
+      const price = getProviderPrice(selected);
+      const eta = getProviderEta(selected);
+      const headingClass = state.lang === 'en' ? 'heading-en' : 'heading-ar';
+
+      dom.summaryBadgeLabel.textContent = c.summaryBadge;
+      dom.summaryProviderName.className = `${headingClass} text-[18px] text-[#132A24]`;
+      dom.summaryProviderName.textContent = name;
+      dom.summaryMetaLine.textContent = `★ ${selected.rating} · ${c.ordersFormatter(selected.ordersCount)} · ${c.licensedBadge}`;
+      dom.summaryPriceText.textContent = `${price} ${c.currency}`;
+      dom.summaryEtaText.textContent = eta;
+      dom.continueStepBtn.textContent = c.continueBtn;
+      dom.changeSelectionBtn.textContent = c.changeBtn;
+
+      dom.selectionSummaryCard.classList.remove('hidden');
+    }
+
+    function renderProviders() {
+      const c = COPY[state.lang];
+      const headingClass = state.lang === 'en' ? 'heading-en' : 'heading-ar';
+
+      dom.providersContainer.innerHTML = PROVIDERS.map((prov) => {
+        const isSelected = prov.id === state.selectedProviderId;
+        const name = state.lang === 'ar' ? prov.nameAr : prov.nameEn;
+        const monogram = state.lang === 'ar' ? prov.monogramAr : prov.monogramEn;
+        const price = getProviderPrice(prov);
+        const eta = getProviderEta(prov);
+
+        const cardBorderClass = isSelected
+          ? 'border-2 border-[#145342] bg-[#F8F5EE] shadow-sm'
+          : 'border border-[#E3DCCB] bg-[#F8F5EE]';
+
+        const selectBtnClass = isSelected
+          ? 'bg-[#E5A124] border-[#E5A124] text-[#132A24] font-extrabold'
+          : 'bg-[#FCFBF8] border-[#CFC6B4] text-[#132A24] hover:bg-[#EFE9DA] font-bold';
+
+        const selectLabel = isSelected ? `✓ ${c.selectedBtn}` : c.selectBtn;
+
+        return `
+          <article class="rounded-[24px] ${cardBorderClass} p-4 transition animate-card">
+            <!-- Top Row: Soft-Sage Avatar + Provider Name/Rating + "مرخّص" / "Licensed" Pill -->
+            <div class="flex items-start justify-between gap-2.5 mb-3.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-full bg-[#DCEAE5] text-[#145342] flex items-center justify-center shrink-0 select-none">
+                  <span class="${headingClass} text-[19px] leading-none">${escapeHtml(monogram)}</span>
+                </div>
+                <div class="min-w-0">
+                  <h2 class="${headingClass} text-[18px] leading-snug text-[#132A24] truncate">
+                    ${escapeHtml(name)}
+                  </h2>
+                  <div class="flex items-center gap-1.5 text-[13px] text-[#7A7463] font-semibold mt-0.5">
+                    <span class="text-[#EAB308] leading-none" aria-hidden="true">★</span>
+                    <span class="font-bold text-[#132A24]">${escapeHtml(prov.rating)}</span>
+                    <span>·</span>
+                    <span>${escapeHtml(c.ordersFormatter(prov.ordersCount))}</span>
+                  </div>
+                </div>
+              </div>
+
+              ${
+                prov.licensed
+                  ? `<span class="px-3 py-1 rounded-full bg-[#DCEAE5] text-[#145342] text-[12px] font-bold shrink-0">${c.licensedBadge}</span>`
+                  : ''
+              }
+            </div>
+
+            <!-- Middle Row: Two Side-by-Side Metric Boxes ("السعر" & "زمن الاستجابة") -->
+            <div class="grid grid-cols-2 gap-2.5 mb-3.5">
+              <div class="rounded-[16px] bg-[#F2ECE0] px-3.5 py-2.5">
+                <p class="text-[11.5px] font-semibold text-[#7A7463] mb-0.5">${c.priceLabel}</p>
+                <p class="${headingClass} text-[18px] leading-tight text-[#132A24]">
+                  ${price} <span class="text-[14px] font-extrabold">${c.currency}</span>
+                </p>
+              </div>
+
+              <div class="rounded-[16px] bg-[#F2ECE0] px-3.5 py-2.5">
+                <p class="text-[11.5px] font-semibold text-[#7A7463] mb-0.5">${c.responseLabel}</p>
+                <p class="text-[15.5px] font-extrabold leading-tight text-[#132A24]">
+                  ${escapeHtml(eta)}
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Full-Width "اختيار" / "Select" Button -->
+            <button
+              type="button"
+              data-provider-id="${escapeHtml(prov.id)}"
+              class="provider-select-btn w-full h-11 rounded-[16px] border ${selectBtnClass} text-[14.5px] flex items-center justify-center transition cursor-pointer"
+            >
+              ${selectLabel}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      dom.providersContainer.querySelectorAll('.provider-select-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-provider-id');
+          state.selectedProviderId = id;
+          const prov = PROVIDERS.find((p) => p.id === id);
+          if (prov) {
+            const pName = state.lang === 'ar' ? prov.nameAr : prov.nameEn;
+            const mLabel = state.mode === 'urgent' ? c.modeUrgent : c.modeRegular;
+            showToast(c.selectedToast(pName, mLabel, getProviderPrice(prov), c.currency));
+          }
+          renderSelectionSummary();
+          renderProviders();
+        });
+      });
+    }
+
+    function applyLanguage(langCode) {
+      state.lang = langCode === 'en' ? 'en' : 'ar';
+      const c = COPY[state.lang];
+
+      document.documentElement.lang = c.lang;
+      document.documentElement.dir = c.dir;
+      document.title = c.docTitle;
+      dom.body.classList.toggle('en-ui', state.lang === 'en');
+
+      const headingClass = state.lang === 'en' ? 'heading-en' : 'heading-ar';
+      dom.pageTitle.className = `${headingClass} text-[32px] leading-[1.2] text-[#132A24] mb-1.5`;
+
+      // RTL chevron points right (>); LTR chevron points left (<)
+      dom.backChevron.innerHTML = state.lang === 'en'
+        ? '<polyline points="15 18 9 12 15 6"></polyline>'
+        : '<polyline points="9 18 15 12 9 6"></polyline>';
+
+      dom.backBtn.setAttribute('aria-label', c.backAria);
+      dom.stepIndicator.textContent = c.stepLabel;
+      dom.langToggleBtn.textContent = c.toggleBtn;
+      dom.pageTitle.textContent = c.pageTitle;
+      dom.pageSubtitle.textContent = c.pageSubtitle;
+      dom.modeRegularLabel.textContent = c.modeRegular;
+      dom.modeUrgentLabel.textContent = c.modeUrgent;
+
+      syncModeTabs();
+      renderSelectionSummary();
+      renderProviders();
+    }
+
+    // Event Listeners
+    dom.langToggleBtn.addEventListener('click', () => {
+      applyLanguage(state.lang === 'ar' ? 'en' : 'ar');
+    });
+
+    dom.modeRegularBtn.addEventListener('click', () => {
+      state.mode = 'regular';
+      syncModeTabs();
+      renderSelectionSummary();
+      renderProviders();
+    });
+
+    dom.modeUrgentBtn.addEventListener('click', () => {
+      state.mode = 'urgent';
+      syncModeTabs();
+      renderSelectionSummary();
+      renderProviders();
+    });
+
+    dom.backBtn.addEventListener('click', () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    dom.changeSelectionBtn.addEventListener('click', () => {
+      state.selectedProviderId = null;
+      renderSelectionSummary();
+      renderProviders();
+      showToast(COPY[state.lang].clearedToast);
+    });
+
+    dom.continueStepBtn.addEventListener('click', () => {
+      const c = COPY[state.lang];
+      const prov = PROVIDERS.find((p) => p.id === state.selectedProviderId);
+      if (prov) {
+        const pName = state.lang === 'ar' ? prov.nameAr : prov.nameEn;
+        const stepLabel = state.lang === 'ar' ? 'الخطوة 3/5' : 'Step 3/5';
+        showToast(c.nextStepToast(pName, stepLabel));
+      }
+    });
+
+    // Initialize in Arabic RTL with "عادي" active
+    applyLanguage('ar');
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

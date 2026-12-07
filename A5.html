@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>واحة الإمارات — مراجعة الرخصة | بيتنا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Provider License Review Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-canvas: #e5e0d5;
+      --bg-screen: #f5efe2;
+      --bg-card: #fbf8f1;
+      --bg-doc-box: #fbf9f4;
+      --border-soft: #dfd6c3;
+      --border-divider: #ece5d6;
+      --amber-primary: #e69b22;
+      --amber-hover: #d48912;
+      --amber-banner-bg: #f7e7c6;
+      --shield-brown: #8b5a2b;
+      --ink-dark: #18201c;
+      --ink-muted: #6c736e;
+      --emerald-deep: #0e3d2d;
+      --emerald-soft: #e2efe8;
+      --danger-soft: #fae4e4;
+      --danger-text: #a82b24;
+      --screen-shadow: 0 22px 54px rgba(24, 32, 28, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 28px;
+    }
+
+    /* =========================================================================
+       Standalone Mobile Screen Container
+    ========================================================================= */
+    .license-screen {
+      width: 100%;
+      max-width: 390px;
+      min-height: 820px;
+      background-color: var(--bg-screen);
+      border-radius: 28px;
+      padding: 20px 16px 24px;
+      box-shadow: var(--screen-shadow);
+      border: 1px solid rgba(24, 32, 28, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* =========================================================================
+       Top Bar:
+       Left side: "English" pill button
+       Right side: bold title "واحة الإمارات" + circular "<" back button on far right
+    ========================================================================= */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      direction: ltr; /* Lock exact left/right positions from reference image */
+      margin-bottom: 2px;
+    }
+
+    .lang-pill {
+      background-color: var(--bg-card);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-pill:hover {
+      background-color: #f3ede0;
+      border-color: #cbbd9f;
+    }
+
+    .header-right-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .provider-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.25;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .back-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: #f3ede0;
+      border-color: #cbbd9f;
+    }
+
+    /* =========================================================================
+       Uploaded License Preview Card
+    ========================================================================= */
+    .doc-preview-card {
+      width: 100%;
+      background-color: var(--bg-doc-box);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 34px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .doc-preview-card:hover {
+      background-color: #fdfbf6;
+      border-color: #cbbd9f;
+      transform: translateY(-1px);
+    }
+
+    .doc-preview-card:active {
+      transform: scale(0.99);
+    }
+
+    .doc-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--ink-muted);
+    }
+
+    .doc-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       License Details Card (6 Rows with Dividers)
+    ========================================================================= */
+    .details-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 2px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-divider);
+      direction: ltr; /* Keep label on right and bold value on left in RTL */
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    /* Interactive IBAN row controls */
+    .iban-row-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .iban-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .iban-value-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+
+    .iban-code {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      letter-spacing: 0.4px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      word-break: break-all;
+    }
+
+    .iban-mini-btn {
+      background-color: var(--screen-surface);
+      color: var(--ink-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .iban-mini-btn:hover {
+      background-color: #f1ead9;
+      border-color: #cbbd9f;
+    }
+
+    .iban-edit-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background-color: var(--bg-doc-box);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 10px;
+      direction: ltr;
+    }
+
+    .iban-edit-box.is-open {
+      display: flex;
+    }
+
+    .iban-input {
+      width: 100%;
+      background-color: #ffffff;
+      color: var(--ink-dark);
+      border: 1.2px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      direction: ltr;
+      text-align: left;
+      outline: none;
+    }
+
+    .iban-input:focus {
+      border-color: var(--emerald-deep);
+    }
+
+    .iban-edit-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .iban-save-btn {
+      background-color: var(--emerald-deep);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .iban-feedback {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .iban-feedback.ok {
+      color: var(--emerald-deep);
+    }
+
+    .iban-feedback.err {
+      color: var(--danger-text);
+    }
+
+    /* =========================================================================
+       Warning / Note Banner
+    ========================================================================= */
+    .warning-banner {
+      background-color: var(--amber-banner-bg);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      direction: ltr; /* Shield icon on left, text on right as in screenshot */
+    }
+
+    .warning-text {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.45;
+      text-align: right;
+      flex: 1;
+    }
+
+    .shield-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--shield-brown);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       Notes Section
+    ========================================================================= */
+    .notes-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .notes-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      text-align: right;
+      line-height: 1.35;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+      background-color: var(--bg-doc-box);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.55;
+      text-align: right;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .notes-textarea::placeholder {
+      color: #9b9f9b;
+      font-weight: 500;
+    }
+
+    .notes-textarea:focus {
+      border-color: var(--emerald-deep);
+      box-shadow: 0 0 0 3px rgba(14, 61, 45, 0.08);
+    }
+
+    /* Status Feedback Banner */
+    .action-feedback {
+      display: none;
+      border-radius: 13px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: right;
+    }
+
+    .action-feedback.is-visible {
+      display: block;
+    }
+
+    .action-feedback.is-approved {
+      background-color: var(--emerald-soft);
+      color: var(--emerald-deep);
+      border: 1px solid rgba(14, 61, 45, 0.2);
+    }
+
+    .action-feedback.is-rejected {
+      background-color: var(--danger-soft);
+      color: var(--danger-text);
+      border: 1px solid rgba(168, 43, 36, 0.2);
+    }
+
+    /* =========================================================================
+       Primary & Secondary Action Buttons
+    ========================================================================= */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .approve-btn {
+      width: 100%;
+      background-color: var(--amber-primary);
+      color: var(--ink-dark);
+      border: none;
+      border-radius: 15px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .approve-btn:hover {
+      background-color: var(--amber-hover);
+    }
+
+    .approve-btn:active {
+      transform: scale(0.99);
+    }
+
+    .reject-btn {
+      width: 100%;
+      background-color: var(--bg-card);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .reject-btn:hover {
+      background-color: #f3ede0;
+      border-color: #cbbd9f;
+    }
+
+    .reject-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Interactive Preview & Back Modal
+    ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 24, 19, 0.54);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+      animation: popIn 0.18s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+      text-align: right;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .doc-mock-sheet {
+      background-color: var(--bg-doc-box);
+      border: 1.5px dashed #cbbd9f;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      text-align: right;
+    }
+
+    .doc-mock-sheet strong {
+      color: var(--ink-dark);
+      font-weight: 800;
+    }
+
+    .doc-mock-sheet span {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .modal-close-btn {
+      width: 100%;
+      background-color: var(--emerald-deep);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close-btn:hover {
+      background-color: #15523d;
+    }
+  </style>
+</head>
+<body>
+  <main class="license-screen" id="licenseReviewScreen">
+    <!-- Top Header: Left "English" pill, Right "واحة الإمارات" + "<" back button -->
+    <header class="top-header">
+      <button type="button" class="lang-pill" id="langBtn">English</button>
+      <div class="header-right-cluster">
+        <h1 class="provider-heading" id="providerTitle">واحة الإمارات</h1>
+        <button type="button" class="back-circle-btn" id="backBtn" aria-label="رجوع">&lt;</button>
+      </div>
+    </header>
+
+    <!-- Uploaded License Preview Card -->
+    <button type="button" class="doc-preview-card" id="docPreviewBtn" aria-label="عرض نسخة الرخصة المرفوعة">
+      <svg class="doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="8" y1="13" x2="16" y2="13"></line>
+        <line x1="8" y1="17" x2="13" y2="17"></line>
+      </svg>
+      <span class="doc-label" id="docPreviewLabel">نسخة الرخصة المرفوعة</span>
+    </button>
+
+    <!-- License Details Card (6 Rows) -->
+    <section class="details-card" id="detailsCard" aria-label="تفاصيل الرخصة"></section>
+
+    <!-- Warning / Note Banner -->
+    <div class="warning-banner" role="note">
+      <span class="warning-text" id="warningText">تأكد أن الرخصة سارية وتغطي الفئات المختارة.</span>
+      <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+    </div>
+
+    <!-- Notes Section -->
+    <div class="notes-block">
+      <label class="notes-label" for="providerNotesInput" id="notesLabel">ملاحظات للمزود</label>
+      <textarea
+        class="notes-textarea"
+        id="providerNotesInput"
+        placeholder="سبب الرفض أو ما يحتاج تعديلاً"
+      ></textarea>
+    </div>
+
+    <!-- Interactive Action Feedback -->
+    <div class="action-feedback" id="actionFeedback" role="status" aria-live="polite"></div>
+
+    <!-- Primary & Secondary CTA Buttons -->
+    <div class="cta-stack">
+      <button type="button" class="approve-btn" id="approveProviderBtn">اعتماد المزود</button>
+      <button type="button" class="reject-btn" id="rejectProviderBtn">رفض</button>
+    </div>
+  </main>
+
+  <!-- Modal for Uploaded License Preview / Back Navigation -->
+  <div class="modal-overlay" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="infoModalTitle"></h2>
+      <p class="modal-desc" id="infoModalDesc"></p>
+      <div class="doc-mock-sheet" id="docMockSheet"></div>
+      <button type="button" class="modal-close-btn" id="infoModalCloseBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_IBAN = "AE070331234567890123456";
+
+    const SCREEN_DATA = {
+      ar: {
+        langBtn: "English",
+        providerName: "واحة الإمارات",
+        docLabel: "نسخة الرخصة المرفوعة",
+        warningText: "تأكد أن الرخصة سارية وتغطي الفئات المختارة.",
+        notesLabel: "ملاحظات للمزود",
+        notesPlaceholder: "سبب الرفض أو ما يحتاج تعديلاً",
+        approveBtn: "اعتماد المزود",
+        rejectBtn: "رفض",
+        closeBtn: "إغلاق",
+        ibanLabel: "رقم الآيبان للحساب البنكي",
+        copyBtn: "نسخ",
+        copiedBtn: "تم النسخ",
+        editBtn: "تعديل",
+        cancelEditBtn: "إلغاء",
+        saveIbanBtn: "حفظ وتدقيق",
+        ibanPlaceholder: "AE070331234567890123456",
+        ibanValidMsg: "رقم الآيبان الإماراتي صالح ومطابق للصيغة (AE + 21 خانة).",
+        ibanInvalidMsg: "صيغة الآيبان غير صحيحة؛ يجب أن يبدأ بـ AE ويتكون من 23 حرفاً/رقماً.",
+        rows: [
+          { label: "اسم الرخصة", value: "واحة الإمارات للتنظيف" },
+          { label: "رقم الرخصة", value: "784512" },
+          { label: "مدينة الإصدار", value: "الشارقة" },
+          { label: "الانتهاء", value: "14 مارس 2027" },
+          { label: "البنك", value: "الشارقة الإسلامي" },
+          { label: "الحساب باسم الرخصة", value: "نعم" }
+        ],
+        approvedMsg: (note, iban) =>
+          note
+            ? `تم اعتماد المزود «واحة الإمارات» (الآيبان: ${iban}) وإرسال ملاحظتك: «${note}»`
+            : `تم اعتماد المزود «واحة الإمارات» بنجاح (الآيبان: ${iban}).`,
+        rejectedMissingNote: "يرجى كتابة سبب الرفض أو التعديل المطلوب في حقل «ملاحظات للمزود» قبل الرفض.",
+        rejectedMsg: (note) => `تم رفض طلب المزود «واحة الإمارات» مع الملاحظة: «${note}»`,
+        docModalTitle: "نسخة الرخصة المرفوعة",
+        docModalDesc: "معاينة بيانات الرخصة التجارية والحساب البنكي المرفقة من المزود في بيتنا.",
+        docSheetItems: (iban) => [
+          { k: "المنشأة", v: "واحة الإمارات للتنظيف" },
+          { k: "رقم الرخصة", v: "784512" },
+          { k: "الآيبان البنكي", v: iban },
+          { k: "جهة الإصدار", v: "الشارقة — رخصة سارية" }
+        ],
+        backModalTitle: "العودة إلى المزودين",
+        backModalDesc: "الرجوع إلى قائمة المزودين في لوحة تحكم بيتنا."
+      },
+      en: {
+        langBtn: "العربية",
+        providerName: "Emirates Oasis",
+        docLabel: "Uploaded License Copy",
+        warningText: "Make sure the license is valid and covers the selected categories.",
+        notesLabel: "Notes for Provider",
+        notesPlaceholder: "Reason for rejection or what needs adjustment",
+        approveBtn: "Approve Provider",
+        rejectBtn: "Reject",
+        closeBtn: "Close",
+        ibanLabel: "Bank Account IBAN",
+        copyBtn: "Copy",
+        copiedBtn: "Copied",
+        editBtn: "Edit",
+        cancelEditBtn: "Cancel",
+        saveIbanBtn: "Save & Validate",
+        ibanPlaceholder: "AE070331234567890123456",
+        ibanValidMsg: "Valid UAE IBAN format (AE followed by 21 characters).",
+        ibanInvalidMsg: "Invalid IBAN format; UAE IBAN must start with AE and have 23 characters.",
+        rows: [
+          { label: "License Name", value: "Emirates Oasis Cleaning" },
+          { label: "License Number", value: "784512" },
+          { label: "Issuing City", value: "Sharjah" },
+          { label: "Expiry Date", value: "14 March 2027" },
+          { label: "Bank", value: "Sharjah Islamic Bank" },
+          { label: "Account Under License", value: "Yes" }
+        ],
+        approvedMsg: (note, iban) =>
+          note
+            ? `Approved "Emirates Oasis" (IBAN: ${iban}) and sent note: "${note}"`
+            : `Approved "Emirates Oasis" successfully (IBAN: ${iban}).`,
+        rejectedMissingNote: 'Please enter the rejection reason or required edit in "Notes for Provider" before rejecting.',
+        rejectedMsg: (note) => `Rejected "Emirates Oasis" with note: "${note}"`,
+        docModalTitle: "Uploaded License Copy",
+        docModalDesc: "Preview of the commercial license and bank IBAN submitted on Baytna.",
+        docSheetItems: (iban) => [
+          { k: "Establishment", v: "Emirates Oasis Cleaning" },
+          { k: "License No.", v: "784512" },
+          { k: "Bank IBAN", v: iban },
+          { k: "Issuing Authority", v: "Sharjah — Active License" }
+        ],
+        backModalTitle: "Back to Providers",
+        backModalDesc: "Returning to the Providers list in Baytna Admin."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      lastAction: null, // 'approved' | 'rejected' | 'missing-note' | null
+      iban: INITIAL_IBAN,
+      editingIban: false,
+      ibanFeedbackType: null, // 'ok' | 'err' | null
+      copiedRecently: false
+    };
+
+    function isValidUaeIban(value) {
+      return /^AE\d{21}$/i.test(value.replace(/\s+/g, ""));
+    }
+
+    function copyIbanToClipboard(text) {
+      try {
+        const tempInput = document.createElement("input");
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        state.copiedRecently = true;
+        renderScreen();
+        setTimeout(() => {
+          state.copiedRecently = false;
+          renderScreen();
+        }, 1600);
+      } catch (err) {
+        // Fallback silently if clipboard command is restricted
+      }
+    }
+
+    function renderScreen() {
+      const d = SCREEN_DATA[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      document.getElementById("langBtn").textContent = d.langBtn;
+      document.getElementById("providerTitle").textContent = d.providerName;
+      document.getElementById("docPreviewLabel").textContent = d.docLabel;
+      document.getElementById("warningText").textContent = d.warningText;
+      document.getElementById("notesLabel").textContent = d.notesLabel;
+      document.getElementById("providerNotesInput").placeholder = d.notesPlaceholder;
+      document.getElementById("approveProviderBtn").textContent = d.approveBtn;
+      document.getElementById("rejectProviderBtn").textContent = d.rejectBtn;
+      document.getElementById("infoModalCloseBtn").textContent = d.closeBtn;
+
+      // Render 6 license rows + interactive Bank Account IBAN row
+      const detailsCard = document.getElementById("detailsCard");
+      detailsCard.innerHTML = "";
+      d.rows.forEach((row) => {
+        const div = document.createElement("div");
+        div.className = "detail-row";
+        div.innerHTML = `
+          <span class="detail-value">${row.value}</span>
+          <span class="detail-label">${row.label}</span>
+        `;
+        detailsCard.appendChild(div);
+      });
+
+      const ibanRow = document.createElement("div");
+      ibanRow.className = "detail-row";
+      const copyText = state.copiedRecently ? d.copiedBtn : d.copyBtn;
+      const editBtnText = state.editingIban ? d.cancelEditBtn : d.editBtn;
+      const feedbackMsg =
+        state.ibanFeedbackType === "ok"
+          ? d.ibanValidMsg
+          : state.ibanFeedbackType === "err"
+            ? d.ibanInvalidMsg
+            : "";
+
+      ibanRow.innerHTML = `
+        <div class="iban-row-wrap">
+          <div class="iban-top-line">
+            <div class="iban-value-group">
+              <span class="iban-code" id="ibanDisplayCode">${state.iban}</span>
+              <button type="button" class="iban-mini-btn" id="copyIbanBtn">${copyText}</button>
+              <button type="button" class="iban-mini-btn" id="toggleEditIbanBtn">${editBtnText}</button>
+            </div>
+            <span class="detail-label">${d.ibanLabel}</span>
+          </div>
+          <div class="iban-edit-box ${state.editingIban ? "is-open" : ""}" id="ibanEditBox">
+            <input
+              type="text"
+              class="iban-input"
+              id="ibanEditInput"
+              maxlength="27"
+              value="${state.iban}"
+              placeholder="${d.ibanPlaceholder}"
+              aria-label="${d.ibanLabel}"
+            />
+            <div class="iban-edit-actions">
+              <button type="button" class="iban-save-btn" id="saveIbanBtn">${d.saveIbanBtn}</button>
+              <span class="iban-feedback ${state.ibanFeedbackType || ""}">${feedbackMsg}</span>
+            </div>
+          </div>
+          ${
+            !state.editingIban && feedbackMsg
+              ? `<div class="iban-feedback ${state.ibanFeedbackType || ""}">${feedbackMsg}</div>`
+              : ""
+          }
+        </div>
+      `;
+      detailsCard.appendChild(ibanRow);
+
+      document.getElementById("copyIbanBtn").addEventListener("click", () => {
+        copyIbanToClipboard(state.iban);
+      });
+
+      document.getElementById("toggleEditIbanBtn").addEventListener("click", () => {
+        state.editingIban = !state.editingIban;
+        renderScreen();
+        if (state.editingIban) {
+          const inp = document.getElementById("ibanEditInput");
+          if (inp) inp.focus();
+        }
+      });
+
+      document.getElementById("saveIbanBtn").addEventListener("click", () => {
+        const rawVal = document.getElementById("ibanEditInput").value.trim().toUpperCase().replace(/\s+/g, "");
+        if (isValidUaeIban(rawVal)) {
+          state.iban = rawVal;
+          state.ibanFeedbackType = "ok";
+          state.editingIban = false;
+        } else {
+          state.iban = rawVal || INITIAL_IBAN;
+          state.ibanFeedbackType = "err";
+        }
+        renderScreen();
+        refreshFeedbackBanner();
+      });
+
+      refreshFeedbackBanner();
+    }
+
+    function refreshFeedbackBanner() {
+      const d = SCREEN_DATA[state.lang];
+      const feedbackEl = document.getElementById("actionFeedback");
+      const noteValue = document.getElementById("providerNotesInput").value.trim();
+
+      feedbackEl.className = "action-feedback";
+      feedbackEl.textContent = "";
+
+      if (state.lastAction === "approved") {
+        feedbackEl.textContent = d.approvedMsg(noteValue, state.iban);
+        feedbackEl.classList.add("is-visible", "is-approved");
+      } else if (state.lastAction === "missing-note") {
+        feedbackEl.textContent = d.rejectedMissingNote;
+        feedbackEl.classList.add("is-visible", "is-rejected");
+      } else if (state.lastAction === "rejected") {
+        feedbackEl.textContent = d.rejectedMsg(noteValue);
+        feedbackEl.classList.add("is-visible", "is-rejected");
+      }
+    }
+
+    function openInfoModal({ title, desc, items = [] }) {
+      document.getElementById("infoModalTitle").textContent = title;
+      document.getElementById("infoModalDesc").textContent = desc;
+
+      const sheetEl = document.getElementById("docMockSheet");
+      sheetEl.innerHTML = "";
+      if (items.length > 0) {
+        sheetEl.style.display = "flex";
+        items.forEach((item) => {
+          const line = document.createElement("div");
+          line.innerHTML = `<span>${item.k}: </span><strong>${item.v}</strong>`;
+          sheetEl.appendChild(line);
+        });
+      } else {
+        sheetEl.style.display = "none";
+      }
+
+      document.getElementById("infoModal").classList.add("is-open");
+    }
+
+    function closeInfoModal() {
+      document.getElementById("infoModal").classList.remove("is-open");
+    }
+
+    // Event Listeners
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderScreen();
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      const d = SCREEN_DATA[state.lang];
+      openInfoModal({
+        title: d.backModalTitle,
+        desc: d.backModalDesc
+      });
+    });
+
+    document.getElementById("docPreviewBtn").addEventListener("click", () => {
+      const d = SCREEN_DATA[state.lang];
+      openInfoModal({
+        title: d.docModalTitle,
+        desc: d.docModalDesc,
+        items: d.docSheetItems(state.iban)
+      });
+    });
+
+    document.getElementById("approveProviderBtn").addEventListener("click", () => {
+      state.lastAction = "approved";
+      refreshFeedbackBanner();
+    });
+
+    document.getElementById("rejectProviderBtn").addEventListener("click", () => {
+      const noteValue = document.getElementById("providerNotesInput").value.trim();
+      state.lastAction = noteValue ? "rejected" : "missing-note";
+      refreshFeedbackBanner();
+    });
+
+    document.getElementById("infoModalCloseBtn").addEventListener("click", closeInfoModal);
+    document.getElementById("infoModal").addEventListener("click", (e) => {
+      if (e.target.id === "infoModal") {
+        closeInfoModal();
+      }
+    });
+
+    renderScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

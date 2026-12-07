@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — المزيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Admin "More" ("المزيد") Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #E8E3D8;
+      --bg-canvas: #F3EFE4;
+      --bg-card: #FBF9F4;
+      --bg-nav: #F9F6EE;
+      --bg-nav-active: #DCEAE4;
+
+      --ink-primary: #1F2924;
+      --ink-muted: #6E6D66;
+      --ink-forest: #144E3A;
+      --ink-white: #FFFFFF;
+
+      --border-control: #C5BCAA;
+      --border-card: #E6DFCE;
+      --border-divider: #ECE5D6;
+      --border-nav: #E5DEC9;
+
+      --frame-shadow: 0 22px 54px rgba(20, 78, 58, 0.13);
+      --card-shadow: 0 5px 16px rgba(31, 41, 36, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 24px;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       Centered Mobile Screen Frame (Zero Horizontal Overflow)
+    ========================================================================= */
+    .mobile-screen {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      min-height: 820px;
+      background-color: var(--bg-canvas);
+      border-radius: 28px;
+      box-shadow: var(--frame-shadow);
+      border: 1px solid var(--border-control);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-body {
+      flex: 1;
+      padding: 20px 16px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+    }
+
+    /* =========================================================================
+       Top Bar:
+       RTL: Right -> "المزيد"; Left -> Bell circle + "English" pill
+    ========================================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .page-title {
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.28;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    html[dir="ltr"] .page-title {
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .header-left-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .bell-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .bell-btn:hover {
+      background-color: #f0ebe0;
+    }
+
+    .bell-btn:active {
+      transform: scale(0.96);
+    }
+
+    .bell-badge-dot {
+      position: absolute;
+      top: 9px;
+      inset-inline-end: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--ink-forest);
+    }
+
+    .lang-toggle-btn {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .lang-toggle-btn:hover {
+      background-color: #f0ebe0;
+    }
+
+    .lang-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Grouped Menu Card (5 Rows with Thin Dividers)
+    ========================================================================= */
+    .menu-group-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-row-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-divider);
+      padding: 15px 16px;
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: start;
+      transition: background-color 0.16s ease;
+    }
+
+    .menu-row-btn:last-child {
+      border-bottom: none;
+    }
+
+    .menu-row-btn:hover {
+      background-color: rgba(20, 78, 58, 0.035);
+    }
+
+    .menu-row-btn:active {
+      background-color: rgba(20, 78, 58, 0.07);
+    }
+
+    .menu-row-start {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-row-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--ink-forest);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .menu-row-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .menu-row-chevron {
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .menu-row-btn:hover .menu-row-chevron {
+      transform: translateX(-2px);
+    }
+
+    html[dir="ltr"] .menu-row-btn:hover .menu-row-chevron {
+      transform: translateX(2px);
+    }
+
+    /* =========================================================================
+       Full-Width Outlined Logout Button ("تسجيل الخروج")
+    ========================================================================= */
+    .logout-btn {
+      width: 100%;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .logout-btn:hover {
+      background-color: #f2ece0;
+      border-color: #b7ae98;
+    }
+
+    .logout-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Bottom Navigation Bar (5 Items: RTL Right->Left:
+       الرئيسية, الطلبات, المزودون, التحويلات, المزيد [Active on far left])
+    ========================================================================= */
+    .bottom-nav {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      background-color: var(--bg-nav);
+      border-top: 1px solid var(--border-nav);
+      padding: 8px 6px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      z-index: 25;
+    }
+
+    .nav-item-btn {
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+      padding: 4px 2px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      color: var(--ink-muted);
+      transition: color 0.16s ease;
+    }
+
+    .nav-pill-wrap {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-item-btn span {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .nav-item-btn.is-active {
+      color: var(--ink-forest);
+    }
+
+    .nav-item-btn.is-active .nav-pill-wrap {
+      background-color: var(--bg-nav-active);
+      color: var(--ink-forest);
+    }
+
+    .nav-item-btn.is-active span {
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       Toast Notification Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      width: calc(100% - 32px);
+      max-width: 378px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(20, 78, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Bottom Sheet & Confirmation Modals
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 36, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 410px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(20, 78, 58, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-control);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background-color: var(--bg-nav-active);
+      color: var(--ink-forest);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .sheet-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .summary-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .summary-k {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .summary-v {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+    }
+
+    .sheet-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-forest {
+      width: 100%;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-forest:hover {
+      background-color: #0e3c2c;
+    }
+
+    .btn-outline {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background-color: #ebe4d5;
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-screen" id="adminMoreScreen">
+    <div class="screen-body">
+      <!-- Top Bar: Right -> "المزيد"; Left -> Bell icon button + "English" pill -->
+      <header class="top-bar">
+        <h1 class="page-title" id="pageTitle">المزيد</h1>
+        <div class="header-left-controls">
+          <button type="button" class="bell-btn" id="bellBtn" aria-label="التنبيهات السريعة">
+            <span class="bell-badge-dot" id="bellDot"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </button>
+          <button type="button" class="lang-toggle-btn" id="langBtn">English</button>
+        </div>
+      </header>
+
+      <!-- Grouped Menu Card (5 Rows Separated by Thin Dividers) -->
+      <section class="menu-group-card" id="menuGroupCard" aria-label="خيارات المزيد"></section>
+
+      <!-- Full-Width Outlined Logout Button -->
+      <button type="button" class="logout-btn" id="logoutBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span id="logoutBtnLabel">تسجيل الخروج</span>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation Bar (5 Items: RTL Right->Left:
+         الرئيسية, الطلبات, المزودون, التحويلات, المزيد [Active on far left]) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="شريط التنقل السفلي"></nav>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Section Preview / Notifications / Logout Modal Sheet -->
+  <div class="modal-backdrop" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitleText">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-badge-icon" id="modalBadgeIcon"></div>
+        <h2 class="sheet-title" id="modalTitleText"></h2>
+      </div>
+      <p class="sheet-desc" id="modalDescText"></p>
+      <div class="summary-box" id="modalSummaryBox"></div>
+      <div class="sheet-buttons" id="modalButtons"></div>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      catalog: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><circle cx="4" cy="6" r="1.2" fill="currentColor"></circle><circle cx="4" cy="12" r="1.2" fill="currentColor"></circle><circle cx="4" cy="18" r="1.2" fill="currentColor"></circle></svg>`,
+      completions: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>`,
+      warranty: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
+      notifications: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>`,
+      settings: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>`,
+      logout: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>`,
+      navHome: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>`,
+      navOrders: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+      navProviders: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+      navPayouts: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>`,
+      navMore: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle><circle cx="19" cy="12" r="1.5" fill="currentColor"></circle></svg>`
+    };
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        pageTitle: "المزيد",
+        logoutBtn: "تسجيل الخروج",
+        closeBtn: "إغلاق",
+        cancelBtn: "إلغاء",
+        openSectionBtn: "فتح القسم والاطلاع على التفاصيل",
+        confirmLogoutBtn: "تأكيد تسجيل الخروج",
+        returnMoreBtn: "العودة إلى «المزيد»",
+        menuRows: [
+          {
+            id: "catalog",
+            icon: "catalog",
+            label: "الكتالوج والترتيب",
+            desc: "إدارة فئات الخدمات المنزلية وتفعيلها وترتيب أولوية ظهورها في الصفحة الأولى.",
+            meta: [
+              { k: "الفئات المفعّلة", v: "6 من 7 فئات" },
+              { k: "الترتيب الحالي", v: "التنظيف ← المفروشات ← الملابس" },
+              { k: "إضافة خدمة", v: "متاح" }
+            ],
+            toast: "تم فتح معاينة «الكتالوج والترتيب»."
+          },
+          {
+            id: "completions",
+            icon: "completions",
+            label: "أوراق الإتمام",
+            desc: "مراجعة شهادات وأوراق إتمام الخدمات الميدانية واعتمادها بعد انتهاء العمل.",
+            meta: [
+              { k: "أحدث شهادة", v: "BT-20418" },
+              { k: "الحالة", v: "جاهزة للمراجعة" },
+              { k: "الاعتماد", v: "مرتبط بتأكيد العميل" }
+            ],
+            toast: "تم فتح معاينة «أوراق الإتمام»."
+          },
+          {
+            id: "warranty",
+            icon: "warranty",
+            label: "طلبات الضمان",
+            desc: "متابعة مطالبات الضمان المفتوحة والتنسيق مع المزودين لحلها.",
+            meta: [
+              { k: "الطلبات النشطة", v: "3 طلبات (BT-20405، BT-20398، BT-20390)" },
+              { k: "أقرب انتهاء", v: "متبقٍ 5 أيام" },
+              { k: "المتابعة", v: "جديد / مع المزود / تم الحل" }
+            ],
+            toast: "تم فتح معاينة «طلبات الضمان»."
+          },
+          {
+            id: "notifications",
+            icon: "notifications",
+            label: "التنبيهات",
+            desc: "عرض التنبيهات الإدارية الحديثة لاعتمادات المزودين والتحويلات والرخص.",
+            meta: [
+              { k: "تنبيهات جديدة", v: "5 تنبيهات" },
+              { k: "الأحدث", v: "مزود جديد بانتظار الاعتماد — واحة الإمارات" },
+              { k: "التحويلات المستحقة", v: "نظافة الخليج — 810 د.إ" }
+            ],
+            toast: "تم فتح معاينة «التنبيهات»."
+          },
+          {
+            id: "settings",
+            icon: "settings",
+            label: "الإعدادات",
+            desc: "ضبط عمولة بيتنا، نافذة قبول الطلب المستعجل، الإمارات المفعّلة، ومدة الضمان.",
+            meta: [
+              { k: "عمولة بيتنا", v: "25%" },
+              { k: "قبول المستعجل", v: "10 دقائق" },
+              { k: "الإمارات المفعّلة", v: "7 إمارات" }
+            ],
+            toast: "تم فتح معاينة «الإعدادات»."
+          }
+        ],
+        bellTitle: "التنبيهات السريعة",
+        bellDesc: "ملخص سريع لأحدث تنبيهات لوحة إدارة بيتنا.",
+        bellMeta: [
+          { k: "الآن", v: "مزود جديد بانتظار الاعتماد · واحة الإمارات" },
+          { k: "9:40", v: "ورقة إتمام جديدة · BT-20418" },
+          { k: "9:10", v: "طلب ضمان جديد · تكييف · BT-20405" }
+        ],
+        logoutTitle: "تأكيد تسجيل الخروج",
+        logoutDesc: "هل أنت متأكد من تسجيل الخروج من حساب إدارة بيتنا على هذا الجهاز؟",
+        logoutMeta: [
+          { k: "الحساب", v: "إدارة بيتنا (Baytna Admin)" },
+          { k: "المنطقة", v: "الإمارات العربية المتحدة" }
+        ],
+        logoutDoneToast: "تم تسجيل الخروج بنجاح من لوحة إدارة بيتنا.",
+        navItems: [
+          { id: "home", label: "الرئيسية", icon: "navHome" },
+          { id: "orders", label: "الطلبات", icon: "navOrders" },
+          { id: "providers", label: "المزودون", icon: "navProviders" },
+          { id: "payouts", label: "التحويلات", icon: "navPayouts" },
+          { id: "more", label: "المزيد", icon: "navMore" }
+        ],
+        navToast: (label) => `تم التبديل إلى «${label}» — اضغط «المزيد» للعودة إلى هذه الشاشة.`
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        pageTitle: "More",
+        logoutBtn: "Log Out",
+        closeBtn: "Close",
+        cancelBtn: "Cancel",
+        openSectionBtn: "Open Section Summary",
+        confirmLogoutBtn: "Confirm Log Out",
+        returnMoreBtn: "Back to More",
+        menuRows: [
+          {
+            id: "catalog",
+            icon: "catalog",
+            label: "Catalog & Ordering",
+            desc: "Manage home service categories, toggle visibility, and reorder home screen priority.",
+            meta: [
+              { k: "Active Categories", v: "6 of 7 active" },
+              { k: "Current Order", v: "Cleaning → Furniture → Clothing" },
+              { k: "Add Service", v: "Available" }
+            ],
+            toast: "Opened Catalog & Ordering preview."
+          },
+          {
+            id: "completions",
+            icon: "completions",
+            label: "Completion Certificates",
+            desc: "Review field service completion certificates submitted after job execution.",
+            meta: [
+              { k: "Latest Certificate", v: "BT-20418" },
+              { k: "Status", v: "Ready for review" },
+              { k: "Payout Rule", v: "Linked to client confirmation" }
+            ],
+            toast: "Opened Completion Certificates preview."
+          },
+          {
+            id: "warranty",
+            icon: "warranty",
+            label: "Warranty Requests",
+            desc: "Track active warranty claims and coordinate resolution with providers.",
+            meta: [
+              { k: "Active Claims", v: "3 claims (BT-20405, BT-20398, BT-20390)" },
+              { k: "Earliest Expiry", v: "5 days left" },
+              { k: "Workflow", v: "New / With Provider / Resolved" }
+            ],
+            toast: "Opened Warranty Requests preview."
+          },
+          {
+            id: "notifications",
+            icon: "notifications",
+            label: "Notifications",
+            desc: "View recent admin alerts for provider approvals, payouts, and licenses.",
+            meta: [
+              { k: "Recent Alerts", v: "5 alerts" },
+              { k: "Latest", v: "New provider pending approval · Oasis Emirates" },
+              { k: "Payout Due", v: "Gulf Cleaning · 810 AED" }
+            ],
+            toast: "Opened Notifications preview."
+          },
+          {
+            id: "settings",
+            icon: "settings",
+            label: "Settings",
+            desc: "Configure Baytna commission, urgent order acceptance window, active emirates, and warranty.",
+            meta: [
+              { k: "Baytna Commission", v: "25%" },
+              { k: "Urgent Window", v: "10 minutes" },
+              { k: "Enabled Emirates", v: "7 Emirates" }
+            ],
+            toast: "Opened Settings preview."
+          }
+        ],
+        bellTitle: "Quick Notifications",
+        bellDesc: "Latest highlights from Baytna Admin alerts.",
+        bellMeta: [
+          { k: "Just now", v: "New provider pending approval · Oasis Emirates" },
+          { k: "9:40", v: "New completion certificate · BT-20418" },
+          { k: "9:10", v: "New warranty claim · AC · BT-20405" }
+        ],
+        logoutTitle: "Confirm Log Out",
+        logoutDesc: "Are you sure you want to sign out of Baytna Admin on this device?",
+        logoutMeta: [
+          { k: "Account", v: "Baytna Admin" },
+          { k: "Region", v: "United Arab Emirates" }
+        ],
+        logoutDoneToast: "Signed out of Baytna Admin.",
+        navItems: [
+          { id: "home", label: "Home", icon: "navHome" },
+          { id: "orders", label: "Orders", icon: "navOrders" },
+          { id: "providers", label: "Providers", icon: "navProviders" },
+          { id: "payouts", label: "Transfers", icon: "navPayouts" },
+          { id: "more", label: "More", icon: "navMore" }
+        ],
+        navToast: (label) => `Switched to "${label}" — tap "More" to return to this screen.`
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      activeNav: "more",
+      hasUnreadBell: true
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2500);
+    }
+
+    function openModal({ iconKey, title, desc, metaRows, buttons }) {
+      const badgeEl = document.getElementById("modalBadgeIcon");
+      badgeEl.innerHTML = ICONS[iconKey] || ICONS.navMore;
+
+      document.getElementById("modalTitleText").textContent = title;
+      document.getElementById("modalDescText").textContent = desc;
+
+      const boxEl = document.getElementById("modalSummaryBox");
+      boxEl.innerHTML = "";
+      metaRows.forEach((row) => {
+        const line = document.createElement("div");
+        line.className = "summary-line";
+        line.innerHTML = `
+          <span class="summary-k">${row.k}</span>
+          <span class="summary-v">${row.v}</span>
+        `;
+        boxEl.appendChild(line);
+      });
+
+      const btnsEl = document.getElementById("modalButtons");
+      btnsEl.innerHTML = "";
+      buttons.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = b.variant === "primary" ? "btn-forest" : "btn-outline";
+        btn.textContent = b.label;
+        btn.addEventListener("click", b.onClick);
+        btnsEl.appendChild(btn);
+      });
+
+      document.getElementById("actionModal").classList.add("is-open");
+    }
+
+    function closeModal() {
+      document.getElementById("actionModal").classList.remove("is-open");
+    }
+
+    function openSectionPreview(rowData) {
+      const c = COPY[state.lang];
+      openModal({
+        iconKey: rowData.icon,
+        title: rowData.label,
+        desc: rowData.desc,
+        metaRows: rowData.meta,
+        buttons: [
+          {
+            label: c.openSectionBtn,
+            variant: "primary",
+            onClick: () => {
+              closeModal();
+              showToast(rowData.toast);
+            }
+          },
+          {
+            label: c.closeBtn,
+            variant: "secondary",
+            onClick: closeModal
+          }
+        ]
+      });
+    }
+
+    function openBellPreview() {
+      const c = COPY[state.lang];
+      state.hasUnreadBell = false;
+      renderScreen();
+
+      openModal({
+        iconKey: "notifications",
+        title: c.bellTitle,
+        desc: c.bellDesc,
+        metaRows: c.bellMeta,
+        buttons: [
+          {
+            label: c.closeBtn,
+            variant: "primary",
+            onClick: closeModal
+          }
+        ]
+      });
+    }
+
+    function openLogoutConfirm() {
+      const c = COPY[state.lang];
+      openModal({
+        iconKey: "logout",
+        title: c.logoutTitle,
+        desc: c.logoutDesc,
+        metaRows: c.logoutMeta,
+        buttons: [
+          {
+            label: c.confirmLogoutBtn,
+            variant: "primary",
+            onClick: () => {
+              closeModal();
+              showToast(c.logoutDoneToast);
+            }
+          },
+          {
+            label: c.cancelBtn,
+            variant: "secondary",
+            onClick: closeModal
+          }
+        ]
+      });
+    }
+
+    function renderScreen() {
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+
+      document.getElementById("pageTitle").textContent = c.pageTitle;
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("logoutBtnLabel").textContent = c.logoutBtn;
+      document.getElementById("bellDot").style.display = state.hasUnreadBell ? "block" : "none";
+
+      // Render 5 grouped menu rows
+      const groupEl = document.getElementById("menuGroupCard");
+      groupEl.innerHTML = "";
+      const chevronSvg = isAr
+        ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>`
+        : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+
+      c.menuRows.forEach((row) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-row-btn";
+        btn.innerHTML = `
+          <div class="menu-row-start">
+            <span class="menu-row-icon">${ICONS[row.icon]}</span>
+            <span class="menu-row-label">${row.label}</span>
+          </div>
+          <span class="menu-row-chevron">${chevronSvg}</span>
+        `;
+        btn.addEventListener("click", () => openSectionPreview(row));
+        groupEl.appendChild(btn);
+      });
+
+      // Render 5 bottom navigation items
+      const navEl = document.getElementById("bottomNav");
+      navEl.innerHTML = "";
+      c.navItems.forEach((tab) => {
+        const isActive = state.activeNav === tab.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item-btn" + (isActive ? " is-active" : "");
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        btn.innerHTML = `
+          <div class="nav-pill-wrap">${ICONS[tab.icon]}</div>
+          <span>${tab.label}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.activeNav = tab.id;
+          renderScreen();
+          if (tab.id !== "more") {
+            showToast(c.navToast(tab.label));
+          }
+        });
+        navEl.appendChild(btn);
+      });
+    }
+
+    // Event Listeners
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderScreen();
+    });
+
+    document.getElementById("bellBtn").addEventListener("click", openBellPreview);
+    document.getElementById("logoutBtn").addEventListener("click", openLogoutConfirm);
+
+    document.getElementById("actionModal").addEventListener("click", (e) => {
+      if (e.target.id === "actionModal") {
+        closeModal();
+      }
+    });
+
+    renderScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

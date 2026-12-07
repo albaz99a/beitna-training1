@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>الخطوة 1/5 — ماذا تحتاج؟</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            backdropWarm: '#E6E2D8',
+            backdropSlate: '#DDE0E2',
+            sandBg: '#F3EFE4',
+            creamBg: '#FAF5EB',
+            surfaceCard: '#F8F5EE',
+            surfaceWhite: '#FCFBF8',
+            trackSand: '#E8E0CE',
+            borderSand: '#CFC6B4',
+            borderBanner: '#E3DCCB',
+            inkForest: '#132A24',
+            inkMuted: '#7A7463',
+            tealBolt: '#1E6B52',
+            goldCta: '#E5A124',
+            goldHover: '#D49118'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+            jakarta: ['Plus Jakarta Sans', 'Tajawal', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       Design Tokens & Typography Rules
+    ========================================================================= */
+    :root {
+      --bg-backdrop: #E6E2D8;
+      --bg-sand: #F3EFE4;
+      --surface-card: #F8F5EE;
+      --surface-pill: #FCFBF8;
+      --track-sand: #E8E0CE;
+      --border-sand: #CFC6B4;
+      --border-banner: #E3DCCB;
+      --ink-forest: #132A24;
+      --ink-muted: #7A7463;
+      --teal-bolt: #1E6B52;
+      --gold-cta: #E5A124;
+      --gold-hover: #D49118;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-backdrop);
+      color: var(--ink-forest);
+      font-family: 'Tajawal', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.en-ui {
+      font-family: 'Plus Jakarta Sans', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .heading-ar {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .heading-en {
+      font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    /* Custom dropdown chevron aligned according to document direction */
+    select.custom-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23132A24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 16px center;
+      background-size: 16px;
+    }
+
+    html[dir="ltr"] select.custom-select {
+      background-position: right 16px center;
+    }
+
+    @keyframes screenFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-screen {
+      animation: screenFade 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full flex justify-center items-stretch sm:py-6">
+
+  <!-- Centered Mobile Screen Frame (max-width: 430px) -->
+  <div
+    id="mobileFrame"
+    class="w-full max-w-[430px] min-h-screen sm:min-h-[844px] bg-[#F3EFE4] sm:rounded-[34px] sm:border sm:border-[#E3DCCB] sm:shadow-[0_18px_46px_rgba(19,42,36,0.12)] px-5 pt-5 pb-7 flex flex-col justify-between relative overflow-x-hidden"
+  >
+    <div>
+      <!-- Top Header Row:
+           RTL: right-aligned 44x44 circular back button with right chevron (>),
+                centered step indicator "الخطوة 1/5", left-aligned pill button "English".
+           LTR: left-aligned 44x44 circular back button with left chevron (<),
+                centered step indicator "Step 1/5", right-aligned pill button "العربية". -->
+      <header class="flex items-center justify-between gap-2 mb-6">
+        <button
+          id="backBtn"
+          type="button"
+          aria-label="رجوع"
+          class="w-[44px] h-[44px] rounded-full bg-[#F8F5EE] border border-[#CFC6B4] flex items-center justify-center text-[#132A24] hover:bg-[#EFE9DA] active:scale-95 transition cursor-pointer shrink-0"
+        >
+          <svg
+            id="backChevron"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <span
+          id="stepIndicator"
+          class="text-[14px] font-bold text-[#7A7463] tracking-tight select-none"
+        >
+          الخطوة 1/5
+        </span>
+
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="h-10 px-5 rounded-full bg-[#F8F5EE] border border-[#CFC6B4] text-[#132A24] text-[14px] font-bold hover:bg-[#EFE9DA] active:scale-95 transition cursor-pointer shrink-0"
+        >
+          English
+        </button>
+      </header>
+
+      <!-- =====================================================================
+           STEP 1/5 VIEW: "ماذا تحتاج؟" ("What do you need?")
+      ===================================================================== -->
+      <section id="stepOneSection" class="animate-screen">
+        <!-- Display Heading & Subtitle -->
+        <div class="mb-5">
+          <h1 id="headingTitle" class="heading-ar text-[32px] leading-[1.2] text-[#132A24] mb-1.5">
+            ماذا تحتاج؟
+          </h1>
+          <p id="headingSubtitle" class="text-[14.5px] leading-[1.55] text-[#7A7463] font-medium">
+            اختر الخدمة واكتب ما يهمّ المزود معرفته.
+          </p>
+        </div>
+
+        <!-- Segmented Booking Type Tabs ("عادي" vs. "مستعجل") -->
+        <div class="mb-4">
+          <div
+            role="tablist"
+            aria-label="نوع الحجز"
+            class="grid grid-cols-2 gap-1.5 p-1.5 rounded-[20px] bg-[#E8E0CE]"
+          >
+            <button
+              id="tabRegular"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="h-11 rounded-[15px] bg-[#FCFBF8] text-[#132A24] font-extrabold text-[14.5px] shadow-xs flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span id="tabRegularLabel">عادي</span>
+            </button>
+
+            <button
+              id="tabUrgent"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="h-11 rounded-[15px] bg-transparent text-[#7A7463] hover:text-[#132A24] font-bold text-[14.5px] flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span id="tabUrgentLabel">مستعجل</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Form Controls -->
+        <div class="space-y-4">
+          <!-- Category Select ("الفئة") -->
+          <div>
+            <label for="categorySelect" id="categoryLabel" class="block text-[13.5px] font-bold text-[#132A24] mb-1.5">
+              الفئة
+            </label>
+            <select
+              id="categorySelect"
+              class="custom-select w-full h-12 px-4 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] text-[15px] font-bold text-[#132A24] focus:outline-none focus:border-[#132A24] transition cursor-pointer"
+            ></select>
+          </div>
+
+          <!-- Dependent Service Select ("الخدمة") -->
+          <div>
+            <label for="serviceSelect" id="serviceLabel" class="block text-[13.5px] font-bold text-[#132A24] mb-1.5">
+              الخدمة
+            </label>
+            <select
+              id="serviceSelect"
+              class="custom-select w-full h-12 px-4 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] text-[15px] font-bold text-[#132A24] focus:outline-none focus:border-[#132A24] transition cursor-pointer"
+            ></select>
+          </div>
+
+          <!-- Optional Request Description Textarea ("وصف الطلب (اختياري)") -->
+          <div>
+            <label for="descriptionInput" id="descriptionLabel" class="block text-[13.5px] font-bold text-[#132A24] mb-1.5">
+              <span id="descriptionMainText">وصف الطلب</span>
+              <span id="descriptionOptionalText" class="text-[#7A7463] font-semibold"> (اختياري)</span>
+            </label>
+            <textarea
+              id="descriptionInput"
+              rows="3"
+              placeholder="مثال: شقة غرفتين، 90 متراً."
+              class="w-full p-3.5 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] text-[14.5px] text-[#132A24] placeholder:text-[#7A7463] focus:outline-none focus:border-[#132A24] transition resize-none leading-relaxed"
+            ></textarea>
+          </div>
+
+          <!-- Info Banner Card Above Primary CTA -->
+          <div class="w-full rounded-[18px] bg-[#F8F5EE] border border-[#E3DCCB] px-4 py-3 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-7 h-7 rounded-full bg-[#1E6B52]/12 text-[#1E6B52] flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <p id="infoBannerText" class="text-[13px] font-medium text-[#132A24] leading-snug">
+                بعد هذه الخطوة تظهر لك قائمة المزودين وأسعارهم.
+              </p>
+            </div>
+            <span
+              id="modeBadge"
+              class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#1E6B52]/12 text-[#1E6B52] shrink-0"
+            >
+              عادي
+            </span>
+          </div>
+        </div>
+
+        <!-- Primary Full-Width Golden CTA ("عرض المزودين") -->
+        <div class="pt-6">
+          <button
+            id="viewProvidersBtn"
+            type="button"
+            class="w-full h-[54px] rounded-[18px] bg-[#E5A124] hover:bg-[#D49118] active:scale-[0.99] text-[#132A24] text-[16px] font-extrabold shadow-[0_6px_18px_rgba(229,161,36,0.25)] transition cursor-pointer"
+          >
+            عرض المزودين
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PROVIDERS PREVIEW VIEW (Inside Mobile Frame)
+      ===================================================================== -->
+      <section id="providersSection" class="hidden animate-screen space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 id="providersHeading" class="heading-ar text-[26px] leading-tight text-[#132A24]">
+              المزودون المتاحون
+            </h2>
+            <p id="providersSelectionSummary" class="text-[13px] font-semibold text-[#7A7463] mt-1"></p>
+          </div>
+          <span
+            id="providersUrgencyTag"
+            class="px-3 py-1 rounded-full text-[12px] font-extrabold bg-[#1E6B52]/12 text-[#1E6B52] shrink-0"
+          ></span>
+        </div>
+
+        <div
+          id="providersNoteBanner"
+          class="hidden rounded-[16px] bg-[#F8F5EE] border border-[#E3DCCB] px-3.5 py-2.5 text-[12.5px] text-[#132A24]"
+        ></div>
+
+        <div id="providersCardsList" class="space-y-3"></div>
+
+        <button
+          id="backToStepOneBtn"
+          type="button"
+          class="w-full h-12 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] hover:bg-[#EFE9DA] text-[#132A24] text-[14.5px] font-bold transition cursor-pointer"
+        >
+          العودة إلى الخطوة 1/5
+        </button>
+      </section>
+    </div>
+
+    <!-- Subtle Non-Blocking Toast Banner -->
+    <div
+      id="toastBanner"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[88%] max-w-[380px] bg-[#132A24] text-[#F3EFE4] text-[13px] font-semibold px-4 py-2.5 rounded-2xl shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200 z-50 text-center"
+    ></div>
+  </div>
+
+  <script>
+    /**
+     * Catalog of categories and dependent services.
+     * Defaults to "cleaning" ("التنظيف") and "deep_cleaning" ("تنظيف عميق").
+     */
+    const SERVICE_CATALOG = [
+      {
+        key: 'cleaning',
+        ar: 'التنظيف',
+        en: 'Cleaning',
+        services: [
+          { key: 'deep_cleaning', ar: 'تنظيف عميق', en: 'Deep Cleaning', price: 240 },
+          { key: 'standard_cleaning', ar: 'تنظيف منتظم', en: 'Standard Cleaning', price: 150 },
+          { key: 'move_cleaning', ar: 'تنظيف انتقال السكن', en: 'Move-In / Move-Out Cleaning', price: 290 },
+          { key: 'sofa_cleaning', ar: 'تنظيف كنب ومفروشات', en: 'Sofa & Upholstery Cleaning', price: 180 }
+        ]
+      },
+      {
+        key: 'home_maintenance',
+        ar: 'الصيانة المنزلية',
+        en: 'Home Maintenance',
+        services: [
+          { key: 'general_handyman', ar: 'إصلاحات منزلية عامة', en: 'General Handyman Repairs', price: 140 },
+          { key: 'door_lock_fix', ar: 'صيانة أبواب وأقفال', en: 'Door & Lock Adjustment', price: 125 },
+          { key: 'wall_mount', ar: 'تركيب رفوف وستائر', en: 'Shelves & Curtains Mounting', price: 115 }
+        ]
+      },
+      {
+        key: 'ac_cooling',
+        ar: 'التكييف',
+        en: 'AC & Cooling',
+        services: [
+          { key: 'ac_service', ar: 'صيانة وتنظيف مكيف', en: 'AC Servicing & Cleaning', price: 145 },
+          { key: 'ac_deep_wash', ar: 'غسيل عميق للملفات', en: 'Deep Coil Wash', price: 195 },
+          { key: 'ac_checkup', ar: 'فحص التبريد والأداء', en: 'Cooling Performance Check', price: 110 }
+        ]
+      },
+      {
+        key: 'plumbing',
+        ar: 'السباكة',
+        en: 'Plumbing',
+        services: [
+          { key: 'pipe_leak', ar: 'إصلاح تسرب المياه', en: 'Water Leak Repair', price: 120 },
+          { key: 'drain_unblock', ar: 'تسليك المجاري', en: 'Drain Unblocking', price: 150 },
+          { key: 'faucet_install', ar: 'تركيب خلاط أو حوض', en: 'Faucet or Sink Installation', price: 160 }
+        ]
+      },
+      {
+        key: 'electrical',
+        ar: 'الكهرباء',
+        en: 'Electrical',
+        services: [
+          { key: 'power_fault', ar: 'فحص انقطاع الكهرباء', en: 'Power Fault Diagnosis', price: 130 },
+          { key: 'lighting_install', ar: 'تركيب إضاءة وثريات', en: 'Lighting & Fixture Setup', price: 145 },
+          { key: 'socket_switch', ar: 'تبديل أفياش ومفاتيح', en: 'Socket & Switch Replacement', price: 115 }
+        ]
+      }
+    ];
+
+    const SAMPLE_PROVIDERS = [
+      {
+        id: 'PR-1',
+        nameAr: 'واحة النظافة والصيانة',
+        nameEn: 'Wahat Cleaning & Care',
+        rating: '4.9',
+        regularWindowAr: 'غداً • 09:00 ص - 12:00 م',
+        regularWindowEn: 'Tomorrow • 09:00 AM - 12:00 PM',
+        urgentWindowAr: 'خلال ساعتين',
+        urgentWindowEn: 'Within 2 hours',
+        multiplier: 1.0,
+        urgentSurcharge: 60
+      },
+      {
+        id: 'PR-2',
+        nameAr: 'بيت الإمارات للخدمات',
+        nameEn: 'Emirates Home Services',
+        rating: '4.8',
+        regularWindowAr: 'غداً • 01:00 م - 04:00 م',
+        regularWindowEn: 'Tomorrow • 01:00 PM - 04:00 PM',
+        urgentWindowAr: 'خلال 3 ساعات',
+        urgentWindowEn: 'Within 3 hours',
+        multiplier: 0.95,
+        urgentSurcharge: 50
+      },
+      {
+        id: 'PR-3',
+        nameAr: 'رواد العناية المنزلية',
+        nameEn: 'Ruwad Home Care',
+        rating: '4.7',
+        regularWindowAr: 'بعد غد • 10:00 ص - 01:00 م',
+        regularWindowEn: 'Day After • 10:00 AM - 01:00 PM',
+        urgentWindowAr: 'خلال 4 ساعات',
+        urgentWindowEn: 'Within 4 hours',
+        multiplier: 1.05,
+        urgentSurcharge: 65
+      }
+    ];
+
+    const COPY = {
+      ar: {
+        lang: 'ar',
+        dir: 'rtl',
+        docTitle: 'الخطوة 1/5 — ماذا تحتاج؟',
+        backAria: 'رجوع',
+        stepLabel: 'الخطوة 1/5',
+        toggleBtn: 'English',
+        headingTitle: 'ماذا تحتاج؟',
+        headingSubtitle: 'اختر الخدمة واكتب ما يهمّ المزود معرفته.',
+        tabRegular: 'عادي',
+        tabUrgent: 'مستعجل',
+        badgeRegular: 'عادي',
+        badgeUrgent: 'سعر مستعجل',
+        categoryLabel: 'الفئة',
+        serviceLabel: 'الخدمة',
+        descriptionMain: 'وصف الطلب',
+        descriptionOptional: ' (اختياري)',
+        descriptionPlaceholder: 'مثال: شقة غرفتين، 90 متراً.',
+        infoBannerRegular: 'بعد هذه الخطوة تظهر لك قائمة المزودين وأسعارهم.',
+        infoBannerUrgent: 'حجز مستعجل: وصول خلال ساعات مع إضافة تسعيرة مستعجلة للمزودين.',
+        viewProvidersBtn: 'عرض المزودين',
+        providersHeading: 'المزودون المتاحون',
+        backToStepOneBtn: 'العودة إلى الخطوة 1/5',
+        selectProviderBtn: 'اختيار المزود',
+        notePrefix: 'ملاحظاتك: ',
+        currency: 'د.إ',
+        stepOneToast: 'أنت الآن في الخطوة 1/5.',
+        providerSelectedToast: 'تم اختيار المزود: '
+      },
+      en: {
+        lang: 'en',
+        dir: 'ltr',
+        docTitle: 'Step 1/5 — What do you need?',
+        backAria: 'Back',
+        stepLabel: 'Step 1/5',
+        toggleBtn: 'العربية',
+        headingTitle: 'What do you need?',
+        headingSubtitle: 'Choose the service and note anything helpful for the provider to know.',
+        tabRegular: 'Regular',
+        tabUrgent: 'Urgent',
+        badgeRegular: 'Regular',
+        badgeUrgent: 'Express Rate',
+        categoryLabel: 'Category',
+        serviceLabel: 'Service',
+        descriptionMain: 'Request Description',
+        descriptionOptional: ' (Optional)',
+        descriptionPlaceholder: 'e.g. Two-bedroom apartment, 90 sqm.',
+        infoBannerRegular: "After this step, you'll see a list of providers and their prices.",
+        infoBannerUrgent: 'Urgent booking: arrives within hours with an express provider rate.',
+        viewProvidersBtn: 'View Providers',
+        providersHeading: 'Available Providers',
+        backToStepOneBtn: 'Back to Step 1/5',
+        selectProviderBtn: 'Select Provider',
+        notePrefix: 'Your note: ',
+        currency: 'AED',
+        stepOneToast: 'You are on Step 1/5.',
+        providerSelectedToast: 'Selected provider: '
+      }
+    };
+
+    const state = {
+      lang: 'ar',
+      bookingType: 'regular', // 'regular' | 'urgent'
+      categoryKey: 'cleaning',
+      serviceKey: 'deep_cleaning',
+      description: '',
+      currentScreen: 'step1' // 'step1' | 'providers'
+    };
+
+    const dom = {
+      body: document.body,
+      backBtn: document.getElementById('backBtn'),
+      backChevron: document.getElementById('backChevron'),
+      stepIndicator: document.getElementById('stepIndicator'),
+      langToggleBtn: document.getElementById('langToggleBtn'),
+      stepOneSection: document.getElementById('stepOneSection'),
+      headingTitle: document.getElementById('headingTitle'),
+      headingSubtitle: document.getElementById('headingSubtitle'),
+      tabRegular: document.getElementById('tabRegular'),
+      tabUrgent: document.getElementById('tabUrgent'),
+      tabRegularLabel: document.getElementById('tabRegularLabel'),
+      tabUrgentLabel: document.getElementById('tabUrgentLabel'),
+      categoryLabel: document.getElementById('categoryLabel'),
+      categorySelect: document.getElementById('categorySelect'),
+      serviceLabel: document.getElementById('serviceLabel'),
+      serviceSelect: document.getElementById('serviceSelect'),
+      descriptionMainText: document.getElementById('descriptionMainText'),
+      descriptionOptionalText: document.getElementById('descriptionOptionalText'),
+      descriptionInput: document.getElementById('descriptionInput'),
+      infoBannerText: document.getElementById('infoBannerText'),
+      modeBadge: document.getElementById('modeBadge'),
+      viewProvidersBtn: document.getElementById('viewProvidersBtn'),
+      providersSection: document.getElementById('providersSection'),
+      providersHeading: document.getElementById('providersHeading'),
+      providersSelectionSummary: document.getElementById('providersSelectionSummary'),
+      providersUrgencyTag: document.getElementById('providersUrgencyTag'),
+      providersNoteBanner: document.getElementById('providersNoteBanner'),
+      providersCardsList: document.getElementById('providersCardsList'),
+      backToStepOneBtn: document.getElementById('backToStepOneBtn'),
+      toastBanner: document.getElementById('toastBanner')
+    };
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      dom.toastBanner.textContent = message;
+      dom.toastBanner.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      dom.toastBanner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        dom.toastBanner.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function activeCategory() {
+      return SERVICE_CATALOG.find((c) => c.key === state.categoryKey) || SERVICE_CATALOG[0];
+    }
+
+    function activeService() {
+      const cat = activeCategory();
+      return cat.services.find((s) => s.key === state.serviceKey) || cat.services[0];
+    }
+
+    function populateCategories() {
+      dom.categorySelect.innerHTML = '';
+      SERVICE_CATALOG.forEach((cat) => {
+        const opt = document.createElement('option');
+        opt.value = cat.key;
+        opt.textContent = state.lang === 'ar' ? cat.ar : cat.en;
+        opt.selected = cat.key === state.categoryKey;
+        dom.categorySelect.appendChild(opt);
+      });
+    }
+
+    function populateServices() {
+      const cat = activeCategory();
+      const hasCurrent = cat.services.some((s) => s.key === state.serviceKey);
+      if (!hasCurrent) {
+        state.serviceKey = cat.services[0].key;
+      }
+
+      dom.serviceSelect.innerHTML = '';
+      cat.services.forEach((svc) => {
+        const opt = document.createElement('option');
+        opt.value = svc.key;
+        opt.textContent = state.lang === 'ar' ? svc.ar : svc.en;
+        opt.selected = svc.key === state.serviceKey;
+        dom.serviceSelect.appendChild(opt);
+      });
+    }
+
+    function renderBookingMode() {
+      const c = COPY[state.lang];
+      const isUrgent = state.bookingType === 'urgent';
+
+      dom.tabRegular.setAttribute('aria-selected', String(!isUrgent));
+      dom.tabUrgent.setAttribute('aria-selected', String(isUrgent));
+
+      if (!isUrgent) {
+        dom.tabRegular.className = 'h-11 rounded-[15px] bg-[#FCFBF8] text-[#132A24] font-extrabold text-[14.5px] shadow-xs flex items-center justify-center gap-2 transition cursor-pointer';
+        dom.tabUrgent.className = 'h-11 rounded-[15px] bg-transparent text-[#7A7463] hover:text-[#132A24] font-bold text-[14.5px] flex items-center justify-center gap-2 transition cursor-pointer';
+        dom.infoBannerText.textContent = c.infoBannerRegular;
+        dom.modeBadge.textContent = c.badgeRegular;
+        dom.modeBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#1E6B52]/12 text-[#1E6B52] shrink-0';
+      } else {
+        dom.tabUrgent.className = 'h-11 rounded-[15px] bg-[#FCFBF8] text-[#132A24] font-extrabold text-[14.5px] shadow-xs flex items-center justify-center gap-2 transition cursor-pointer';
+        dom.tabRegular.className = 'h-11 rounded-[15px] bg-transparent text-[#7A7463] hover:text-[#132A24] font-bold text-[14.5px] flex items-center justify-center gap-2 transition cursor-pointer';
+        dom.infoBannerText.textContent = c.infoBannerUrgent;
+        dom.modeBadge.textContent = c.badgeUrgent;
+        dom.modeBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#E5A124]/25 text-[#132A24] shrink-0';
+      }
+    }
+
+    function renderProvidersPreview() {
+      const c = COPY[state.lang];
+      const cat = activeCategory();
+      const svc = activeService();
+      const isUrgent = state.bookingType === 'urgent';
+
+      const catLabel = state.lang === 'ar' ? cat.ar : cat.en;
+      const svcLabel = state.lang === 'ar' ? svc.ar : svc.en;
+
+      dom.providersSelectionSummary.textContent = `${catLabel} • ${svcLabel}`;
+      dom.providersUrgencyTag.textContent = isUrgent ? c.badgeUrgent : c.badgeRegular;
+      dom.providersUrgencyTag.className = isUrgent
+        ? 'px-3 py-1 rounded-full text-[12px] font-extrabold bg-[#E5A124]/25 text-[#132A24] shrink-0'
+        : 'px-3 py-1 rounded-full text-[12px] font-extrabold bg-[#1E6B52]/12 text-[#1E6B52] shrink-0';
+
+      const cleanDesc = state.description.trim();
+      if (cleanDesc) {
+        dom.providersNoteBanner.textContent = `${c.notePrefix}${cleanDesc}`;
+        dom.providersNoteBanner.classList.remove('hidden');
+      } else {
+        dom.providersNoteBanner.classList.add('hidden');
+      }
+
+      dom.providersCardsList.innerHTML = SAMPLE_PROVIDERS.map((prov) => {
+        const baseFare = Math.round(svc.price * prov.multiplier);
+        const totalFare = isUrgent ? baseFare + prov.urgentSurcharge : baseFare;
+        const provName = state.lang === 'ar' ? prov.nameAr : prov.nameEn;
+        const windowText = isUrgent
+          ? (state.lang === 'ar' ? prov.urgentWindowAr : prov.urgentWindowEn)
+          : (state.lang === 'ar' ? prov.regularWindowAr : prov.regularWindowEn);
+
+        return `
+          <div class="rounded-[20px] bg-[#F8F5EE] border border-[#CFC6B4] p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-[15px] text-[#132A24]">${escapeHtml(provName)}</p>
+                <p class="text-[12.5px] text-[#7A7463] font-medium mt-0.5">${escapeHtml(windowText)}</p>
+              </div>
+              <div class="text-end shrink-0">
+                <p class="font-extrabold text-[16px] text-[#1E6B52]">${totalFare} ${c.currency}</p>
+                <p class="text-[11.5px] font-bold text-[#7A7463]">★ ${prov.rating}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-provider="${escapeHtml(provName)}"
+              class="select-provider-btn w-full h-10 rounded-[14px] bg-[#E5A124] hover:bg-[#D49118] text-[#132A24] text-[13.5px] font-extrabold transition cursor-pointer"
+            >
+              ${c.selectProviderBtn}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      dom.providersCardsList.querySelectorAll('.select-provider-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const provName = btn.getAttribute('data-provider') || '';
+          showToast(`${c.providerSelectedToast}${provName}`);
+        });
+      });
+    }
+
+    function setScreen(screenName) {
+      state.currentScreen = screenName;
+      const inProviders = screenName === 'providers';
+      dom.stepOneSection.classList.toggle('hidden', inProviders);
+      dom.providersSection.classList.toggle('hidden', !inProviders);
+      if (inProviders) {
+        renderProvidersPreview();
+      }
+    }
+
+    function applyLanguage(langCode) {
+      state.lang = langCode === 'en' ? 'en' : 'ar';
+      const c = COPY[state.lang];
+
+      document.documentElement.lang = c.lang;
+      document.documentElement.dir = c.dir;
+      document.title = c.docTitle;
+      dom.body.classList.toggle('en-ui', state.lang === 'en');
+
+      const headingClass = state.lang === 'en' ? 'heading-en' : 'heading-ar';
+      dom.headingTitle.className = `${headingClass} text-[32px] leading-[1.2] text-[#132A24] mb-1.5`;
+      dom.providersHeading.className = `${headingClass} text-[26px] leading-tight text-[#132A24]`;
+
+      // RTL: chevron points right (>); LTR: chevron points left (<)
+      dom.backChevron.innerHTML = state.lang === 'en'
+        ? '<polyline points="15 18 9 12 15 6"></polyline>'
+        : '<polyline points="9 18 15 12 9 6"></polyline>';
+
+      dom.backBtn.setAttribute('aria-label', c.backAria);
+      dom.stepIndicator.textContent = c.stepLabel;
+      dom.langToggleBtn.textContent = c.toggleBtn;
+      dom.headingTitle.textContent = c.headingTitle;
+      dom.headingSubtitle.textContent = c.headingSubtitle;
+      dom.tabRegularLabel.textContent = c.tabRegular;
+      dom.tabUrgentLabel.textContent = c.tabUrgent;
+      dom.categoryLabel.textContent = c.categoryLabel;
+      dom.serviceLabel.textContent = c.serviceLabel;
+      dom.descriptionMainText.textContent = c.descriptionMain;
+      dom.descriptionOptionalText.textContent = c.descriptionOptional;
+      dom.descriptionInput.placeholder = c.descriptionPlaceholder;
+      dom.viewProvidersBtn.textContent = c.viewProvidersBtn;
+      dom.providersHeading.textContent = c.providersHeading;
+      dom.backToStepOneBtn.textContent = c.backToStepOneBtn;
+
+      populateCategories();
+      populateServices();
+      renderBookingMode();
+
+      if (state.currentScreen === 'providers') {
+        renderProvidersPreview();
+      }
+    }
+
+    // Event Listeners
+    dom.langToggleBtn.addEventListener('click', () => {
+      applyLanguage(state.lang === 'ar' ? 'en' : 'ar');
+    });
+
+    dom.tabRegular.addEventListener('click', () => {
+      state.bookingType = 'regular';
+      renderBookingMode();
+      if (state.currentScreen === 'providers') renderProvidersPreview();
+    });
+
+    dom.tabUrgent.addEventListener('click', () => {
+      state.bookingType = 'urgent';
+      renderBookingMode();
+      if (state.currentScreen === 'providers') renderProvidersPreview();
+    });
+
+    dom.categorySelect.addEventListener('change', (e) => {
+      state.categoryKey = e.target.value;
+      populateServices();
+    });
+
+    dom.serviceSelect.addEventListener('change', (e) => {
+      state.serviceKey = e.target.value;
+    });
+
+    dom.descriptionInput.addEventListener('input', (e) => {
+      state.description = e.target.value;
+    });
+
+    dom.viewProvidersBtn.addEventListener('click', () => {
+      setScreen('providers');
+    });
+
+    dom.backToStepOneBtn.addEventListener('click', () => {
+      setScreen('step1');
+    });
+
+    dom.backBtn.addEventListener('click', () => {
+      if (state.currentScreen === 'providers') {
+        setScreen('step1');
+      } else {
+        showToast(COPY[state.lang].stepOneToast);
+      }
+    });
+
+    // Initialize in Arabic RTL with "عادي" active and "التنظيف" -> "تنظيف عميق"
+    applyLanguage('ar');
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

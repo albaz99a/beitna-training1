@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>الدفع - الخطوة 4/5</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load IBM Plex Sans Arabic & Inter fonts for crisp Arabic and Latin typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creamBg: '#f6efe2',
+            creamAlt: '#f4ede0',
+            surfaceLight: '#faf6ee',
+            inkDark: '#1c2721',
+            sageMuted: '#6c7066',
+            borderWarm: '#c5beae',
+            amberCta: '#eda42c',
+            amberHover: '#de951c',
+            mintBox: '#e4eeeb',
+            mintShield: '#4f7a6d',
+            dangerRed: '#b93829',
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            card: '18px',
+            input: '12px',
+            callout: '16px',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth custom focus & subtle tactile press effects */
+    body {
+      background-color: #f6efe2;
+      color: #1c2721;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .input-field {
+      border-radius: 12px;
+      border: 1px solid #c5beae;
+      background-color: #faf6ee;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #1c2721;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(28, 39, 33, 0.08);
+    }
+
+    .input-field.input-error {
+      border-color: #b93829;
+      background-color: #fff9f8;
+      box-shadow: 0 0 0 3px rgba(185, 56, 41, 0.1);
+    }
+
+    .cta-btn {
+      background-color: #eda42c;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 14px rgba(237, 164, 44, 0.28);
+    }
+
+    .cta-btn:hover:not(:disabled) {
+      background-color: #de951c;
+      box-shadow: 0 6px 18px rgba(222, 149, 28, 0.34);
+    }
+
+    .cta-btn:active:not(:disabled) {
+      transform: scale(0.988);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-creamBg text-inkDark font-sans antialiased selection:bg-amberCta/25">
+  <!-- Toast / Status Banner Container (replaces alert()) -->
+  <div
+    id="toastContainer"
+    role="status"
+    aria-live="polite"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none transition-all duration-300 opacity-0 -translate-y-2"
+  >
+    <div
+      id="toastInner"
+      class="pointer-events-auto flex items-center justify-between gap-3 rounded-2xl bg-inkDark text-surfaceLight px-4 py-3 text-sm font-medium shadow-lg border border-borderWarm/30"
+    >
+      <span id="toastMessage" class="leading-snug"></span>
+      <button
+        type="button"
+        id="toastCloseBtn"
+        aria-label="إغلاق"
+        class="text-surfaceLight/75 hover:text-white p-1 rounded-full transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Centered Mobile Container -->
+  <main class="mx-auto w-full max-w-[440px] min-h-screen bg-creamBg px-5 pt-5 pb-8 flex flex-col justify-between">
+    <div>
+      <!-- Top Navigation Bar -->
+      <header class="flex items-center justify-between gap-2 mb-6">
+        <!-- Back Button (right in RTL, left in LTR via flex ordering) -->
+        <button
+          type="button"
+          id="backBtn"
+          aria-label="العودة"
+          class="w-11 h-11 rounded-full border border-borderWarm bg-creamAlt/70 hover:bg-surfaceLight active:scale-95 flex items-center justify-center text-inkDark transition shrink-0"
+        >
+          <!-- Chevron icon flips automatically when dir is LTR -->
+          <svg
+            id="backChevron"
+            class="w-5 h-5 transition-transform duration-200"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- Step Indicator -->
+        <div
+          id="stepIndicator"
+          class="text-sm font-medium text-sageMuted tracking-normal select-none text-center"
+        >
+          الخطوة 4/5
+        </div>
+
+        <!-- Language Switcher Pill -->
+        <button
+          type="button"
+          id="langToggleBtn"
+          class="h-10 px-4 rounded-full border border-borderWarm bg-creamAlt/70 hover:bg-surfaceLight active:scale-95 text-sm font-medium text-inkDark transition shrink-0"
+        >
+          English
+        </button>
+      </header>
+
+      <!-- Checkout Form View -->
+      <section id="checkoutView" class="animate-fade-up">
+        <!-- Main Page Heading -->
+        <h1 id="pageTitle" class="text-[28px] leading-tight font-bold text-inkDark mb-5">
+          الدفع
+        </h1>
+
+        <!-- Booking Summary Card -->
+        <div
+          class="rounded-card bg-surfaceLight border border-borderWarm/75 px-4 py-4 mb-6 shadow-[0_1px_4px_rgba(28,39,33,0.03)]"
+        >
+          <dl class="space-y-3 text-[15px]">
+            <!-- Row 1: Service -->
+            <div class="flex items-center justify-between gap-4">
+              <dt id="labelService" class="text-sageMuted font-normal">الخدمة</dt>
+              <dd id="valService" class="text-inkDark font-medium text-start">تنظيف عميق</dd>
+            </div>
+
+            <!-- Row 2: Provider -->
+            <div class="flex items-center justify-between gap-4">
+              <dt id="labelProvider" class="text-sageMuted font-normal">المزود</dt>
+              <dd id="valProvider" class="text-inkDark font-medium text-start">نظافة الخليج</dd>
+            </div>
+
+            <!-- Row 3: Appointment -->
+            <div class="flex items-center justify-between gap-4">
+              <dt id="labelAppointment" class="text-sageMuted font-normal">الموعد</dt>
+              <dd id="valAppointment" class="text-inkDark font-medium text-start">الإثنين 7 - 10:00 ص</dd>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-borderWarm/60 pt-3 mt-3 flex items-center justify-between gap-4">
+              <dt id="labelTotal" class="text-inkDark font-semibold text-base">الإجمالي</dt>
+              <dd id="valTotal" class="text-inkDark font-bold text-base">180 د.إ</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Payment Form -->
+        <form id="paymentForm" novalidate class="space-y-4">
+          <!-- Card Number Field -->
+          <div>
+            <label
+              for="cardNumber"
+              id="labelCardNumber"
+              class="block text-sm font-medium text-inkDark mb-1.5"
+            >
+              رقم البطاقة
+            </label>
+            <input
+              type="text"
+              id="cardNumber"
+              name="cardNumber"
+              inputmode="numeric"
+              autocomplete="cc-number"
+              maxlength="19"
+              dir="ltr"
+              placeholder="1234 5678 9012 3456"
+              class="input-field w-full h-12 px-4 text-left text-[15px] font-medium text-inkDark placeholder:text-sageMuted/75"
+            />
+            <p id="errCardNumber" class="hidden mt-1.5 text-xs font-medium text-dangerRed"></p>
+          </div>
+
+          <!-- Expiry Date & Security Code (2 Side-by-Side Columns) -->
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Column 1 (Right in RTL): Expiry Date -->
+            <div>
+              <label
+                for="expiryDate"
+                id="labelExpiryDate"
+                class="block text-sm font-medium text-inkDark mb-1.5"
+              >
+                تاريخ الانتهاء
+              </label>
+              <input
+                type="text"
+                id="expiryDate"
+                name="expiryDate"
+                inputmode="numeric"
+                autocomplete="cc-exp"
+                maxlength="5"
+                dir="ltr"
+                placeholder="MM/YY"
+                class="input-field w-full h-12 px-4 text-left text-[15px] font-medium text-inkDark placeholder:text-sageMuted/75"
+              />
+              <p id="errExpiryDate" class="hidden mt-1.5 text-xs font-medium text-dangerRed"></p>
+            </div>
+
+            <!-- Column 2 (Left in RTL): Security Code (CVV) -->
+            <div>
+              <label
+                for="cvvCode"
+                id="labelCvvCode"
+                class="block text-sm font-medium text-inkDark mb-1.5"
+              >
+                رمز الأمان
+              </label>
+              <input
+                type="text"
+                id="cvvCode"
+                name="cvvCode"
+                inputmode="numeric"
+                autocomplete="cc-csc"
+                maxlength="4"
+                dir="ltr"
+                placeholder="123"
+                class="input-field w-full h-12 px-4 text-left text-[15px] font-medium text-inkDark placeholder:text-sageMuted/75"
+              />
+              <p id="errCvvCode" class="hidden mt-1.5 text-xs font-medium text-dangerRed"></p>
+            </div>
+          </div>
+
+          <!-- Cardholder Name Field -->
+          <div>
+            <label
+              for="cardHolder"
+              id="labelCardHolder"
+              class="block text-sm font-medium text-inkDark mb-1.5"
+            >
+              اسم حامل البطاقة
+            </label>
+            <input
+              type="text"
+              id="cardHolder"
+              name="cardHolder"
+              autocomplete="cc-name"
+              placeholder="كما هو على البطاقة"
+              class="input-field w-full h-12 px-4 text-[15px] font-medium text-inkDark placeholder:text-sageMuted/75"
+            />
+            <p id="errCardHolder" class="hidden mt-1.5 text-xs font-medium text-dangerRed"></p>
+          </div>
+
+          <!-- Escrow / Service Guarantee Callout Box -->
+          <div
+            class="rounded-callout bg-mintBox px-4 py-3.5 flex items-start gap-3 mt-4"
+          >
+            <!-- Shield Icon -->
+            <svg
+              class="w-5 h-5 text-mintShield shrink-0 mt-0.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 3l7 3.2v5.8c0 4.6-2.98 8.78-7 10.2-4.02-1.42-7-5.6-7-10.2V6.2L12 3z"
+              />
+            </svg>
+            <p
+              id="guaranteeText"
+              class="text-[13.5px] leading-[1.6] text-inkDark/90 font-normal"
+            >
+              إن كان للخدمة ضمان لا يستلم المزود مبلغه إلا بعد انتهائه، وإلا بعد تأكيدك الإتمام.
+            </p>
+          </div>
+
+          <!-- Primary CTA Button -->
+          <div class="pt-3">
+            <button
+              type="submit"
+              id="paySubmitBtn"
+              class="cta-btn w-full h-[54px] rounded-[14px] text-inkDark font-bold text-base flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <!-- Card Icon -->
+              <svg
+                class="w-5 h-5 text-inkDark shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <rect x="2" y="5" width="20" height="14" rx="2.5" />
+                <path d="M2 10h20" />
+              </svg>
+              <span id="payBtnText">ادفع 180 د.إ</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Payment Confirmation Receipt View (Hidden until payment succeeds) -->
+      <section id="receiptView" class="hidden animate-fade-up">
+        <div class="rounded-card bg-surfaceLight border border-borderWarm/80 p-5 text-center shadow-sm">
+          <div
+            class="w-14 h-14 rounded-full bg-mintBox text-mintShield mx-auto mb-3.5 flex items-center justify-center"
+          >
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <h2 id="receiptTitle" class="text-xl font-bold text-inkDark mb-1">
+            تمت عملية الدفع بنجاح
+          </h2>
+          <p id="receiptSubtitle" class="text-sm text-sageMuted mb-5">
+            المبلغ محفوظ في الضمان لحين إتمام الخدمة
+          </p>
+
+          <div class="rounded-[14px] bg-creamBg/80 border border-borderWarm/60 p-4 text-sm space-y-2.5 mb-5">
+            <div class="flex items-center justify-between">
+              <span id="rcptServiceLbl" class="text-sageMuted">الخدمة</span>
+              <span id="rcptServiceVal" class="font-semibold text-inkDark">تنظيف عميق</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span id="rcptProviderLbl" class="text-sageMuted">المزود</span>
+              <span id="rcptProviderVal" class="font-semibold text-inkDark">نظافة الخليج</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span id="rcptCardLbl" class="text-sageMuted">البطاقة</span>
+              <span id="rcptCardVal" dir="ltr" class="font-semibold text-inkDark">•••• 3456</span>
+            </div>
+            <div class="border-t border-borderWarm/60 pt-2.5 flex items-center justify-between">
+              <span id="rcptPaidLbl" class="font-semibold text-inkDark">المدفوع</span>
+              <span id="rcptPaidVal" class="font-bold text-inkDark">180 د.إ</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="resetPaymentBtn"
+            class="cta-btn w-full h-12 rounded-[14px] text-inkDark font-bold text-sm cursor-pointer"
+          >
+            العودة إلى نموذج الدفع
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Localization dictionary supporting Arabic (RTL) and English (LTR)
+     */
+    const I18N = {
+      ar: {
+        langToggleLabel: 'English',
+        stepIndicator: 'الخطوة 4/5',
+        pageTitle: 'الدفع',
+        labelService: 'الخدمة',
+        valService: 'تنظيف عميق',
+        labelProvider: 'المزود',
+        valProvider: 'نظافة الخليج',
+        labelAppointment: 'الموعد',
+        valAppointment: 'الإثنين 7 - 10:00 ص',
+        labelTotal: 'الإجمالي',
+        valTotal: '180 د.إ',
+        labelCardNumber: 'رقم البطاقة',
+        placeholderCardNumber: '1234 5678 9012 3456',
+        labelExpiryDate: 'تاريخ الانتهاء',
+        placeholderExpiryDate: 'MM/YY',
+        labelCvvCode: 'رمز الأمان',
+        placeholderCvvCode: '123',
+        labelCardHolder: 'اسم حامل البطاقة',
+        placeholderCardHolder: 'كما هو على البطاقة',
+        guaranteeText:
+          'إن كان للخدمة ضمان لا يستلم المزود مبلغه إلا بعد انتهائه، وإلا بعد تأكيدك الإتمام.',
+        payBtnText: 'ادفع 180 د.إ',
+        backToast: 'العودة إلى الخطوة السابقة (الخطوة 3/5)',
+        errCardRequired: 'يرجى إدخال رقم البطاقة',
+        errCardInvalid: 'يرجى إدخال رقم بطاقة صحيح (13 إلى 19 رقمًا)',
+        errExpiryRequired: 'يرجى إدخال تاريخ الانتهاء',
+        errExpiryInvalid: 'تاريخ غير صالح (استخدم MM/YY بشهر 01-12)',
+        errExpiryExpired: 'البطاقة منتهية الصلاحية',
+        errCvvRequired: 'يرجى إدخال رمز الأمان',
+        errCvvInvalid: 'رمز الأمان يجب أن يكون 3 أو 4 أرقام',
+        errHolderRequired: 'يرجى إدخال اسم حامل البطاقة',
+        receiptTitle: 'تمت عملية الدفع بنجاح',
+        receiptSubtitle: 'المبلغ محفوظ في الضمان لحين إتمام الخدمة',
+        rcptServiceLbl: 'الخدمة',
+        rcptProviderLbl: 'المزود',
+        rcptCardLbl: 'البطاقة',
+        rcptPaidLbl: 'المدفوع',
+        rcptPaidVal: '180 د.إ',
+        resetPaymentBtn: 'العودة إلى نموذج الدفع',
+        paymentSuccessToast: 'تم تأكيد الدفع بقيمة 180 د.إ بنجاح',
+      },
+      en: {
+        langToggleLabel: 'العربية',
+        stepIndicator: 'Step 4/5',
+        pageTitle: 'Payment',
+        labelService: 'Service',
+        valService: 'Deep Cleaning',
+        labelProvider: 'Provider',
+        valProvider: 'Gulf Clean',
+        labelAppointment: 'Schedule',
+        valAppointment: 'Mon 7 - 10:00 AM',
+        labelTotal: 'Total',
+        valTotal: '180 AED',
+        labelCardNumber: 'Card Number',
+        placeholderCardNumber: '1234 5678 9012 3456',
+        labelExpiryDate: 'Expiry Date',
+        placeholderExpiryDate: 'MM/YY',
+        labelCvvCode: 'Security Code',
+        placeholderCvvCode: '123',
+        labelCardHolder: 'Cardholder Name',
+        placeholderCardHolder: 'As shown on card',
+        guaranteeText:
+          'If the service includes a guarantee, the provider only receives payment after completion or your confirmation.',
+        payBtnText: 'Pay 180 AED',
+        backToast: 'Navigating back to previous step (Step 3/5)',
+        errCardRequired: 'Please enter a card number',
+        errCardInvalid: 'Please enter a valid card number (13–19 digits)',
+        errExpiryRequired: 'Please enter an expiry date',
+        errExpiryInvalid: 'Invalid date (use MM/YY with month 01–12)',
+        errExpiryExpired: 'This card appears to be expired',
+        errCvvRequired: 'Please enter the security code',
+        errCvvInvalid: 'Security code must be 3 or 4 digits',
+        errHolderRequired: 'Please enter the cardholder name',
+        receiptTitle: 'Payment Completed',
+        receiptSubtitle: 'Your payment is protected until service completion',
+        rcptServiceLbl: 'Service',
+        rcptProviderLbl: 'Provider',
+        rcptCardLbl: 'Card',
+        rcptPaidLbl: 'Paid Amount',
+        rcptPaidVal: '180 AED',
+        resetPaymentBtn: 'Back to Payment Form',
+        paymentSuccessToast: 'Payment of 180 AED confirmed',
+      },
+    };
+
+    // Application state
+    let currentLang = 'ar';
+    let toastTimeout = null;
+
+    // DOM References
+    const htmlEl = document.documentElement;
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    const backBtn = document.getElementById('backBtn');
+    const backChevron = document.getElementById('backChevron');
+    const paymentForm = document.getElementById('paymentForm');
+    const cardNumberInput = document.getElementById('cardNumber');
+    const expiryDateInput = document.getElementById('expiryDate');
+    const cvvCodeInput = document.getElementById('cvvCode');
+    const cardHolderInput = document.getElementById('cardHolder');
+    const paySubmitBtn = document.getElementById('paySubmitBtn');
+    const checkoutView = document.getElementById('checkoutView');
+    const receiptView = document.getElementById('receiptView');
+    const resetPaymentBtn = document.getElementById('resetPaymentBtn');
+    const toastContainer = document.getElementById('toastContainer');
+    const toastMessage = document.getElementById('toastMessage');
+    const toastCloseBtn = document.getElementById('toastCloseBtn');
+
+    /**
+     * Shows a non-blocking toast notification instead of native alert()
+     */
+    function showToast(message) {
+      try {
+        toastMessage.textContent = message;
+        toastContainer.classList.remove('opacity-0', '-translate-y-2');
+        toastContainer.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimeout) {
+          clearTimeout(toastTimeout);
+        }
+        toastTimeout = setTimeout(() => {
+          hideToast();
+        }, 3200);
+      } catch (err) {
+        console.error('Toast display error:', err);
+      }
+    }
+
+    function hideToast() {
+      toastContainer.classList.remove('opacity-100', 'translate-y-0');
+      toastContainer.classList.add('opacity-0', '-translate-y-2');
+    }
+
+    /**
+     * Updates document direction, language, and localized labels
+     */
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'ar';
+      const dict = I18N[currentLang];
+      const isRtl = currentLang === 'ar';
+
+      htmlEl.lang = currentLang;
+      htmlEl.dir = isRtl ? 'rtl' : 'ltr';
+      document.title = `${dict.pageTitle} - ${dict.stepIndicator}`;
+
+      // Rotate chevron appropriately for RTL vs LTR
+      if (isRtl) {
+        backChevron.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />';
+      } else {
+        backChevron.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />';
+      }
+
+      // Text updates
+      const textBindings = [
+        'langToggleLabel',
+        'stepIndicator',
+        'pageTitle',
+        'labelService',
+        'valService',
+        'labelProvider',
+        'valProvider',
+        'labelAppointment',
+        'valAppointment',
+        'labelTotal',
+        'valTotal',
+        'labelCardNumber',
+        'labelExpiryDate',
+        'labelCvvCode',
+        'labelCardHolder',
+        'guaranteeText',
+        'payBtnText',
+        'receiptTitle',
+        'receiptSubtitle',
+        'rcptServiceLbl',
+        'rcptProviderLbl',
+        'rcptCardLbl',
+        'rcptPaidLbl',
+        'rcptPaidVal',
+        'resetPaymentBtn',
+      ];
+
+      textBindings.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && dict[id]) {
+          if (id === 'langToggleLabel') {
+            langToggleBtn.textContent = dict[id];
+          } else {
+            el.textContent = dict[id];
+          }
+        }
+      });
+
+      // Placeholders
+      cardNumberInput.placeholder = dict.placeholderCardNumber;
+      expiryDateInput.placeholder = dict.placeholderExpiryDate;
+      cvvCodeInput.placeholder = dict.placeholderCvvCode;
+      cardHolderInput.placeholder = dict.placeholderCardHolder;
+
+      // Clear active validation messages so they don't stay in the old language
+      clearAllErrors();
+    }
+
+    /**
+     * Formats card number digits into groups of 4 separated by spaces
+     */
+    function formatCardNumber(rawValue) {
+      const digitsOnly = rawValue.replace(/\D/g, '').slice(0, 19);
+      const groups = digitsOnly.match(/.{1,4}/g);
+      return groups ? groups.join(' ') : '';
+    }
+
+    /**
+     * Formats expiry date as MM/YY
+     */
+    function formatExpiryDate(rawValue) {
+      const digitsOnly = rawValue.replace(/\D/g, '').slice(0, 4);
+      if (digitsOnly.length <= 2) {
+        return digitsOnly;
+      }
+      return `${digitsOnly.slice(0, 2)}/${digitsOnly.slice(2)}`;
+    }
+
+    /**
+     * Sets or clears inline validation error on a field
+     */
+    function setFieldError(inputEl, errorElId, message) {
+      const errEl = document.getElementById(errorElId);
+      if (!errEl) return;
+
+      if (message) {
+        inputEl.classList.add('input-error');
+        errEl.textContent = message;
+        errEl.classList.remove('hidden');
+      } else {
+        inputEl.classList.remove('input-error');
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+    }
+
+    function clearAllErrors() {
+      setFieldError(cardNumberInput, 'errCardNumber', '');
+      setFieldError(expiryDateInput, 'errExpiryDate', '');
+      setFieldError(cvvCodeInput, 'errCvvCode', '');
+      setFieldError(cardHolderInput, 'errCardHolder', '');
+    }
+
+    /**
+     * Validates all payment inputs and returns boolean validity
+     */
+    function validateForm() {
+      const dict = I18N[currentLang];
+      let isValid = true;
+
+      // 1. Card Number (13-19 digits)
+      const rawCardDigits = cardNumberInput.value.replace(/\D/g, '');
+      if (!rawCardDigits) {
+        setFieldError(cardNumberInput, 'errCardNumber', dict.errCardRequired);
+        isValid = false;
+      } else if (rawCardDigits.length < 13 || rawCardDigits.length > 19) {
+        setFieldError(cardNumberInput, 'errCardNumber', dict.errCardInvalid);
+        isValid = false;
+      } else {
+        setFieldError(cardNumberInput, 'errCardNumber', '');
+      }
+
+      // 2. Expiry Date (MM/YY, month 01-12, not expired)
+      const expiryVal = expiryDateInput.value.trim();
+      const matchExpiry = expiryVal.match(/^(\d{2})\/(\d{2})$/);
+      if (!expiryVal) {
+        setFieldError(expiryDateInput, 'errExpiryDate', dict.errExpiryRequired);
+        isValid = false;
+      } else if (!matchExpiry) {
+        setFieldError(expiryDateInput, 'errExpiryDate', dict.errExpiryInvalid);
+        isValid = false;
+      } else {
+        const month = parseInt(matchExpiry[1], 10);
+        const yearTwoDigit = parseInt(matchExpiry[2], 10);
+
+        if (month < 1 || month > 12) {
+          setFieldError(expiryDateInput, 'errExpiryDate', dict.errExpiryInvalid);
+          isValid = false;
+        } else {
+          // Compare against current year & month
+          const now = new Date();
+          const currentYearTwoDigit = now.getFullYear() % 100;
+          const currentMonth = now.getMonth() + 1;
+
+          if (
+            yearTwoDigit < currentYearTwoDigit ||
+            (yearTwoDigit === currentYearTwoDigit && month < currentMonth)
+          ) {
+            setFieldError(expiryDateInput, 'errExpiryDate', dict.errExpiryExpired);
+            isValid = false;
+          } else {
+            setFieldError(expiryDateInput, 'errExpiryDate', '');
+          }
+        }
+      }
+
+      // 3. CVV / Security Code (3-4 digits)
+      const rawCvv = cvvCodeInput.value.replace(/\D/g, '');
+      if (!rawCvv) {
+        setFieldError(cvvCodeInput, 'errCvvCode', dict.errCvvRequired);
+        isValid = false;
+      } else if (rawCvv.length < 3 || rawCvv.length > 4) {
+        setFieldError(cvvCodeInput, 'errCvvCode', dict.errCvvInvalid);
+        isValid = false;
+      } else {
+        setFieldError(cvvCodeInput, 'errCvvCode', '');
+      }
+
+      // 4. Cardholder Name
+      const holderName = cardHolderInput.value.trim();
+      if (!holderName) {
+        setFieldError(cardHolderInput, 'errCardHolder', dict.errHolderRequired);
+        isValid = false;
+      } else {
+        setFieldError(cardHolderInput, 'errCardHolder', '');
+      }
+
+      return isValid;
+    }
+
+    // Event Listeners
+    langToggleBtn.addEventListener('click', () => {
+      const nextLang = currentLang === 'ar' ? 'en' : 'ar';
+      applyLanguage(nextLang);
+    });
+
+    backBtn.addEventListener('click', () => {
+      if (!receiptView.classList.contains('hidden')) {
+        receiptView.classList.add('hidden');
+        checkoutView.classList.remove('hidden');
+        return;
+      }
+      showToast(I18N[currentLang].backToast);
+    });
+
+    toastCloseBtn.addEventListener('click', hideToast);
+
+    cardNumberInput.addEventListener('input', (e) => {
+      e.target.value = formatCardNumber(e.target.value);
+      if (e.target.classList.contains('input-error')) {
+        setFieldError(cardNumberInput, 'errCardNumber', '');
+      }
+    });
+
+    expiryDateInput.addEventListener('input', (e) => {
+      e.target.value = formatExpiryDate(e.target.value);
+      if (e.target.classList.contains('input-error')) {
+        setFieldError(expiryDateInput, 'errExpiryDate', '');
+      }
+    });
+
+    cvvCodeInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+      if (e.target.classList.contains('input-error')) {
+        setFieldError(cvvCodeInput, 'errCvvCode', '');
+      }
+    });
+
+    cardHolderInput.addEventListener('input', (e) => {
+      if (e.target.classList.contains('input-error') && e.target.value.trim()) {
+        setFieldError(cardHolderInput, 'errCardHolder', '');
+      }
+    });
+
+    paymentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      try {
+        if (!validateForm()) {
+          // Focus the first invalid input for smooth accessibility
+          const firstErrorInput = paymentForm.querySelector('.input-error');
+          if (firstErrorInput) {
+            firstErrorInput.focus();
+          }
+          return;
+        }
+
+        // Simulate smooth processing state
+        paySubmitBtn.disabled = true;
+        const originalText = document.getElementById('payBtnText').textContent;
+        document.getElementById('payBtnText').textContent =
+          currentLang === 'ar' ? 'جاري المعالجة...' : 'Processing...';
+
+        setTimeout(() => {
+          const digits = cardNumberInput.value.replace(/\D/g, '');
+          const lastFour = digits.slice(-4) || '3456';
+
+          document.getElementById('rcptServiceVal').textContent = I18N[currentLang].valService;
+          document.getElementById('rcptProviderVal').textContent = I18N[currentLang].valProvider;
+          document.getElementById('rcptCardVal').textContent = `•••• ${lastFour}`;
+
+          checkoutView.classList.add('hidden');
+          receiptView.classList.remove('hidden');
+
+          document.getElementById('payBtnText').textContent = originalText;
+          paySubmitBtn.disabled = false;
+
+          showToast(I18N[currentLang].paymentSuccessToast);
+        }, 450);
+      } catch (err) {
+        console.error('Payment submission error:', err);
+        paySubmitBtn.disabled = false;
+      }
+    });
+
+    resetPaymentBtn.addEventListener('click', () => {
+      paymentForm.reset();
+      clearAllErrors();
+      receiptView.classList.add('hidden');
+      checkoutView.classList.remove('hidden');
+      applyLanguage(currentLang);
+    });
+
+    // Initialize default Arabic RTL state
+    applyLanguage('ar');
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

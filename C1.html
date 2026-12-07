@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — أنشئ حسابك</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #DDE0E2;
+      color: #132A24;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    body.en-mode {
+      font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+    }
+    .title-ar {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 900;
+    }
+    .title-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+    }
+    select.emirate-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23132A24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 16px center;
+      background-size: 16px;
+    }
+    html[dir="ltr"] select.emirate-select {
+      background-position: right 16px center;
+    }
+    .agree-box {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border: 1.5px solid #CFC6B4;
+      border-radius: 6px;
+      background-color: #F8F5EE;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+    }
+    .agree-box:checked {
+      background-color: #132A24;
+      border-color: #132A24;
+    }
+    .agree-box:checked::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      background-color: #F3EFE4;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-5">
+  <div class="w-full max-w-[430px] min-h-screen sm:min-h-[820px] bg-[#F3EFE4] sm:rounded-[34px] sm:shadow-[0_16px_42px_rgba(19,42,36,0.10)] px-5 pt-5 pb-8 flex flex-col justify-between relative">
+    <div>
+      <header class="flex items-center justify-between mb-6">
+        <button id="backBtn" type="button" aria-label="رجوع" class="w-11 h-11 rounded-full bg-[#F8F5EE] border border-[#CFC6B4] flex items-center justify-center text-[#132A24] hover:bg-[#EFE9DA] transition cursor-pointer">
+          <svg id="backIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <button id="langBtn" type="button" class="h-10 px-5 rounded-full bg-[#F8F5EE] border border-[#CFC6B4] text-[#132A24] text-[14px] font-bold hover:bg-[#EFE9DA] transition cursor-pointer">
+          English
+        </button>
+      </header>
+
+      <section class="mb-6">
+        <h1 id="screenTitle" class="title-ar text-[32px] leading-[1.2] text-[#132A24] mb-1.5">أنشئ حسابك</h1>
+        <p id="screenSubtitle" class="text-[14.5px] leading-[1.55] text-[#7A7463] font-medium">بيانات بسيطة تكفي لوصول المزود إلى بابك.</p>
+      </section>
+
+      <form id="registerForm" novalidate class="space-y-4">
+        <div>
+          <label for="fullName" id="lblFullName" class="block text-[13.5px] font-bold text-[#132A24] mb-1.5">الاسم الكامل</label>
+          <input id="fullName" type="text" placeholder="مثال: أحمد محمد" class="w-full h-12 px-4 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] text-[16px] text-[#132A24] placeholder:text-[#7A7463] focus:outline-none focus:border-[#132A24]" />
+          <p id="errFullName" class="hidden mt-1 text-[12px] font-medium text-[#C53030]"></p>
+        </div>
+
+        <div>
+          <label for="mobile" id="lblMobile" class="block text-[13.5px] font-bold text-[#132A24] mb-1.5">رقم الجوال</label>
+          <input id="mobile" type="tel" inputmode="numeric" dir="ltr" placeholder="05X XXX XXXX" class="w-full h-12 px-4 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] text-[16px] text-[#132A24] placeholder:text-[#7A7463] text-right focus:outline-none focus:border-[#132A24]" />
+          <p id="errMobile" class="hidden mt-1 text-[12px] font-medium text-[#C53030]"></p>
+        </div>
+
+        <div>
+          <label for="email" id="lblEmail" class="block text-[13.5px] font-bold text-[#132A24] mb-1.5">البريد الإلكتروني</label>
+          <input id="email" type="email" dir="ltr" placeholder="name@example.com" class="w-full h-12 px-4 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] text-[16px] text-[#132A24] placeholder:text-[#7A7463] text-right focus:outline-none focus:border-[#132A24]" />
+          <p id="errEmail" class="hidden mt-1 text-[12px] font-medium text-[#C53030]"></p>
+        </div>
+
+        <div>
+          <label for="emirate" id="lblEmirate" class="block text-[13.5px] font-bold text-[#132A24] mb-1.5">الإمارة</label>
+          <select id="emirate" class="emirate-select w-full h-12 px-4 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] text-[16px] font-medium text-[#132A24] focus:outline-none focus:border-[#132A24] cursor-pointer"></select>
+        </div>
+
+        <div>
+          <label for="street" id="lblStreet" class="block text-[13.5px] font-bold text-[#132A24] mb-1.5">المنطقة والشارع</label>
+          <input id="street" type="text" placeholder="مثال: المرور، شارع 12" class="w-full h-12 px-4 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] text-[16px] text-[#132A24] placeholder:text-[#7A7463] focus:outline-none focus:border-[#132A24]" />
+          <p id="errStreet" class="hidden mt-1 text-[12px] font-medium text-[#C53030]"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="building" id="lblBuilding" class="block text-[13.5px] font-bold text-[#132A24] mb-1.5">رقم البناية</label>
+            <input id="building" type="text" inputmode="numeric" placeholder="12" class="w-full h-12 px-4 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] text-[16px] text-[#132A24] placeholder:text-[#7A7463] focus:outline-none focus:border-[#132A24]" />
+            <p id="errBuilding" class="hidden mt-1 text-[12px] font-medium text-[#C53030]"></p>
+          </div>
+
+          <div>
+            <label for="apartment" id="lblApartment" class="block text-[13.5px] font-bold text-[#132A24] mb-1.5">رقم الشقة</label>
+            <input id="apartment" type="text" inputmode="numeric" placeholder="304" class="w-full h-12 px-4 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] text-[16px] text-[#132A24] placeholder:text-[#7A7463] focus:outline-none focus:border-[#132A24]" />
+            <p id="errApartment" class="hidden mt-1 text-[12px] font-medium text-[#C53030]"></p>
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <div class="flex items-center gap-3">
+            <input id="agreeCheck" type="checkbox" class="agree-box" />
+            <label for="agreeCheck" class="text-[13.5px] font-medium text-[#132A24] cursor-pointer select-none">
+              <span id="agreePrefix">أوافق على </span>
+              <button id="openPolicyBtn" type="button" class="underline font-bold text-[#132A24] hover:text-[#7A7463] cursor-pointer">الشروط وسياسة الخصوصية</button>
+            </label>
+          </div>
+          <p id="errAgree" class="hidden mt-1 text-[12px] font-medium text-[#C53030]"></p>
+        </div>
+
+        <div class="pt-3 space-y-3">
+          <button id="createBtn" type="submit" class="w-full h-[54px] rounded-[18px] bg-[#E5A124] hover:bg-[#D49118] text-[#132A24] text-[16px] font-extrabold transition cursor-pointer">إنشاء الحساب</button>
+          <button id="hasAccountBtn" type="button" class="w-full h-[54px] rounded-[18px] bg-[#F8F5EE] border border-[#CFC6B4] hover:bg-[#EFE9DA] text-[#132A24] text-[15.5px] font-bold transition cursor-pointer">لدي حساب، تسجيل الدخول</button>
+        </div>
+      </form>
+
+      <section id="summaryBox" class="hidden bg-[#F8F5EE] border border-[#CFC6B4] rounded-[22px] p-5">
+        <h2 id="summaryHeading" class="text-[18px] font-extrabold text-[#132A24] mb-3">تم إنشاء حسابك بنجاح</h2>
+        <dl id="summaryItems" class="space-y-2.5 border-t border-b border-[#E3DCCB] py-3.5 text-[13.5px]"></dl>
+        <button id="backToFormBtn" type="button" class="mt-4 w-full h-11 rounded-[16px] bg-[#E5A124] hover:bg-[#D49118] text-[#132A24] text-[14.5px] font-bold transition cursor-pointer">تعديل البيانات</button>
+      </section>
+    </div>
+
+    <div id="toastMsg" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[88%] max-w-[380px] bg-[#132A24] text-[#F3EFE4] text-[13.5px] font-medium px-4 py-3 rounded-2xl shadow-lg opacity-0 pointer-events-none translate-y-3 transition-all duration-200 z-40 text-center"></div>
+  </div>
+
+  <div id="policyModal" class="fixed inset-0 bg-[#132A24]/45 hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true">
+    <div class="bg-[#F3EFE4] border border-[#CFC6B4] rounded-[24px] w-full max-w-[390px] p-5 shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="policyTitle" class="text-[17px] font-extrabold text-[#132A24]">الشروط وسياسة الخصوصية</h3>
+        <button id="closePolicyBtn" type="button" class="w-8 h-8 rounded-full bg-[#F8F5EE] border border-[#CFC6B4] text-[#132A24] cursor-pointer">✕</button>
+      </div>
+      <p id="policyText" class="text-[13.5px] leading-[1.65] text-[#132A24]/85">نستخدم بيانات العنوان ورقم الجوال لتنسيق وصول المزود إلى باب منزلك بدقة وسرعة داخل دولة الإمارات العربية المتحدة.</p>
+      <button id="confirmPolicyBtn" type="button" class="mt-4 w-full h-11 rounded-[16px] bg-[#E5A124] hover:bg-[#D49118] text-[#132A24] text-[14.5px] font-bold transition cursor-pointer">موافق</button>
+    </div>
+  </div>
+
+  <script>
+    const EMIRATE_LIST = [
+      { key: 'dubai', ar: 'دبي', en: 'Dubai' },
+      { key: 'abudhabi', ar: 'أبوظبي', en: 'Abu Dhabi' },
+      { key: 'sharjah', ar: 'الشارقة', en: 'Sharjah' },
+      { key: 'ajman', ar: 'عجمان', en: 'Ajman' },
+      { key: 'uaq', ar: 'أم القيوين', en: 'Umm Al Quwain' },
+      { key: 'rak', ar: 'رأس الخيمة', en: 'Ras Al Khaimah' },
+      { key: 'fujairah', ar: 'الفجيرة', en: 'Fujairah' }
+    ];
+
+    const TEXTS = {
+      ar: {
+        lang: 'ar', dir: 'rtl', toggle: 'English',
+        title: 'أنشئ حسابك', subtitle: 'بيانات بسيطة تكفي لوصول المزود إلى بابك.',
+        lblFullName: 'الاسم الكامل', phFullName: 'مثال: أحمد محمد',
+        lblMobile: 'رقم الجوال', phMobile: '05X XXX XXXX',
+        lblEmail: 'البريد الإلكتروني', phEmail: 'name@example.com',
+        lblEmirate: 'الإمارة',
+        lblStreet: 'المنطقة والشارع', phStreet: 'مثال: المرور، شارع 12',
+        lblBuilding: 'رقم البناية', phBuilding: '12',
+        lblApartment: 'رقم الشقة', phApartment: '304',
+        agreePrefix: 'أوافق على ', agreeLink: 'الشروط وسياسة الخصوصية',
+        createBtn: 'إنشاء الحساب', hasAccountBtn: 'لدي حساب، تسجيل الدخول',
+        summaryHeading: 'تم إنشاء حسابك بنجاح', backToFormBtn: 'تعديل البيانات',
+        policyTitle: 'الشروط وسياسة الخصوصية',
+        policyText: 'نستخدم بيانات العنوان ورقم الجوال لتنسيق وصول المزود إلى باب منزلك بدقة وسرعة داخل دولة الإمارات العربية المتحدة.',
+        confirmPolicyBtn: 'موافق',
+        backToast: 'العودة إلى الشاشة السابقة', loginToast: 'الانتقال إلى صفحة تسجيل الدخول...',
+        errRequired: 'هذا الحقل مطلوب.',
+        errMobile: 'يرجى إدخال رقم جوال إماراتي صحيح (مثال: 050 123 4567).',
+        errEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
+        errAgree: 'يرجى الموافقة على الشروط وسياسة الخصوصية.'
+      },
+      en: {
+        lang: 'en', dir: 'ltr', toggle: 'العربية',
+        title: 'Create your account', subtitle: 'Simple details so the provider can reach your door.',
+        lblFullName: 'Full Name', phFullName: 'e.g. Ahmed Mohammed',
+        lblMobile: 'Mobile Number', phMobile: '05X XXX XXXX',
+        lblEmail: 'Email Address', phEmail: 'name@example.com',
+        lblEmirate: 'Emirate',
+        lblStreet: 'Area & Street', phStreet: 'e.g. Al Muroor, Street 12',
+        lblBuilding: 'Building No.', phBuilding: '12',
+        lblApartment: 'Apartment No.', phApartment: '304',
+        agreePrefix: 'I agree to the ', agreeLink: 'Terms & Privacy Policy',
+        createBtn: 'Create Account', hasAccountBtn: 'I have an account, Sign In',
+        summaryHeading: 'Account Created Successfully', backToFormBtn: 'Edit Details',
+        policyTitle: 'Terms & Privacy Policy',
+        policyText: 'We use your address and mobile number to coordinate smooth provider arrival at your door across the UAE.',
+        confirmPolicyBtn: 'Got it',
+        backToast: 'Going back to previous screen', loginToast: 'Opening sign-in screen...',
+        errRequired: 'This field is required.',
+        errMobile: 'Please enter a valid UAE mobile number (e.g. 050 123 4567).',
+        errEmail: 'Please enter a valid email address.',
+        errAgree: 'Please accept the Terms & Privacy Policy.'
+      }
+    };
+
+    let currentLang = 'ar';
+    let selectedEmirate = 'dubai';
+    let lastSubmitted = null;
+    let toastTimer = null;
+
+    const el = {
+      langBtn: document.getElementById('langBtn'),
+      backBtn: document.getElementById('backBtn'),
+      backIcon: document.getElementById('backIcon'),
+      screenTitle: document.getElementById('screenTitle'),
+      screenSubtitle: document.getElementById('screenSubtitle'),
+      registerForm: document.getElementById('registerForm'),
+      fullName: document.getElementById('fullName'),
+      mobile: document.getElementById('mobile'),
+      email: document.getElementById('email'),
+      emirate: document.getElementById('emirate'),
+      street: document.getElementById('street'),
+      building: document.getElementById('building'),
+      apartment: document.getElementById('apartment'),
+      agreeCheck: document.getElementById('agreeCheck'),
+      agreePrefix: document.getElementById('agreePrefix'),
+      openPolicyBtn: document.getElementById('openPolicyBtn'),
+      createBtn: document.getElementById('createBtn'),
+      hasAccountBtn: document.getElementById('hasAccountBtn'),
+      summaryBox: document.getElementById('summaryBox'),
+      summaryHeading: document.getElementById('summaryHeading'),
+      summaryItems: document.getElementById('summaryItems'),
+      backToFormBtn: document.getElementById('backToFormBtn'),
+      toastMsg: document.getElementById('toastMsg'),
+      policyModal: document.getElementById('policyModal'),
+      policyTitle: document.getElementById('policyTitle'),
+      policyText: document.getElementById('policyText'),
+      closePolicyBtn: document.getElementById('closePolicyBtn'),
+      confirmPolicyBtn: document.getElementById('confirmPolicyBtn'),
+      errors: {
+        fullName: document.getElementById('errFullName'),
+        mobile: document.getElementById('errMobile'),
+        email: document.getElementById('errEmail'),
+        street: document.getElementById('errStreet'),
+        building: document.getElementById('errBuilding'),
+        apartment: document.getElementById('errApartment'),
+        agree: document.getElementById('errAgree')
+      }
+    };
+
+    function notify(msg) {
+      el.toastMsg.textContent = msg;
+      el.toastMsg.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+      el.toastMsg.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toastMsg.classList.remove('opacity-100', 'translate-y-0');
+        el.toastMsg.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+      }, 2400);
+    }
+
+    function fillEmirates() {
+      el.emirate.innerHTML = '';
+      EMIRATE_LIST.forEach((item) => {
+        const opt = document.createElement('option');
+        opt.value = item.key;
+        opt.textContent = currentLang === 'ar' ? item.ar : item.en;
+        opt.selected = item.key === selectedEmirate;
+        el.emirate.appendChild(opt);
+      });
+    }
+
+    function formatMobile(val) {
+      const d = val.replace(/\D/g, '').slice(0, 10);
+      if (d.length <= 3) return d;
+      if (d.length <= 6) return `${d.slice(0, 3)} ${d.slice(3)}`;
+      return `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`;
+    }
+
+    function setError(key, msg) {
+      const errNode = el.errors[key];
+      const fieldNode = key === 'agree' ? el.agreeCheck : el[key];
+      if (msg) {
+        errNode.textContent = msg;
+        errNode.classList.remove('hidden');
+        if (key === 'agree') {
+          fieldNode.classList.add('border-[#C53030]');
+        } else {
+          fieldNode.classList.remove('border-[#CFC6B4]');
+          fieldNode.classList.add('border-[#C53030]');
+        }
+      } else {
+        errNode.textContent = '';
+        errNode.classList.add('hidden');
+        fieldNode.classList.remove('border-[#C53030]');
+        fieldNode.classList.add('border-[#CFC6B4]');
+      }
+    }
+
+    function renderSummary(data) {
+      const t = TEXTS[currentLang];
+      const em = EMIRATE_LIST.find((x) => x.key === data.emirate) || EMIRATE_LIST[0];
+      const rows = [
+        [t.lblFullName, data.fullName],
+        [t.lblMobile, data.mobile],
+        [t.lblEmail, data.email],
+        [t.lblEmirate, currentLang === 'ar' ? em.ar : em.en],
+        [t.lblStreet, data.street],
+        [`${t.lblBuilding} / ${t.lblApartment}`, `${data.building} - ${data.apartment}`]
+      ];
+      el.summaryItems.innerHTML = rows
+        .map(([k, v]) => `<div class="flex items-center justify-between gap-3"><dt class="text-[#7A7463]">${k}</dt><dd class="font-bold text-[#132A24] text-end">${v}</dd></div>`)
+        .join('');
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const t = TEXTS[lang];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      document.body.classList.toggle('en-mode', lang === 'en');
+      el.screenTitle.className = `${lang === 'en' ? 'title-en' : 'title-ar'} text-[32px] leading-[1.2] text-[#132A24] mb-1.5`;
+      el.backIcon.innerHTML = lang === 'en'
+        ? '<polyline points="15 18 9 12 15 6"></polyline>'
+        : '<polyline points="9 18 15 12 9 6"></polyline>';
+
+      el.langBtn.textContent = t.toggle;
+      el.screenTitle.textContent = t.title;
+      el.screenSubtitle.textContent = t.subtitle;
+      document.getElementById('lblFullName').textContent = t.lblFullName;
+      el.fullName.placeholder = t.phFullName;
+      document.getElementById('lblMobile').textContent = t.lblMobile;
+      el.mobile.placeholder = t.phMobile;
+      document.getElementById('lblEmail').textContent = t.lblEmail;
+      el.email.placeholder = t.phEmail;
+      document.getElementById('lblEmirate').textContent = t.lblEmirate;
+      fillEmirates();
+      document.getElementById('lblStreet').textContent = t.lblStreet;
+      el.street.placeholder = t.phStreet;
+      document.getElementById('lblBuilding').textContent = t.lblBuilding;
+      el.building.placeholder = t.phBuilding;
+      document.getElementById('lblApartment').textContent = t.lblApartment;
+      el.apartment.placeholder = t.phApartment;
+      el.agreePrefix.textContent = t.agreePrefix;
+      el.openPolicyBtn.textContent = t.agreeLink;
+      el.createBtn.textContent = t.createBtn;
+      el.hasAccountBtn.textContent = t.hasAccountBtn;
+      el.summaryHeading.textContent = t.summaryHeading;
+      el.backToFormBtn.textContent = t.backToFormBtn;
+      el.policyTitle.textContent = t.policyTitle;
+      el.policyText.textContent = t.policyText;
+      el.confirmPolicyBtn.textContent = t.confirmPolicyBtn;
+
+      if (lastSubmitted && !el.summaryBox.classList.contains('hidden')) {
+        renderSummary(lastSubmitted);
+      }
+    }
+
+    el.langBtn.addEventListener('click', () => applyLang(currentLang === 'ar' ? 'en' : 'ar'));
+    el.emirate.addEventListener('change', (e) => { selectedEmirate = e.target.value; });
+    el.mobile.addEventListener('input', (e) => {
+      e.target.value = formatMobile(e.target.value);
+      setError('mobile', '');
+    });
+    ['fullName', 'email', 'street', 'building', 'apartment'].forEach((k) => {
+      el[k].addEventListener('input', () => setError(k, ''));
+    });
+    el.agreeCheck.addEventListener('change', () => setError('agree', ''));
+
+    el.openPolicyBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      el.policyModal.classList.remove('hidden');
+      el.policyModal.classList.add('flex');
+    });
+
+    const hidePolicy = () => {
+      el.policyModal.classList.add('hidden');
+      el.policyModal.classList.remove('flex');
+    };
+
+    el.closePolicyBtn.addEventListener('click', hidePolicy);
+    el.confirmPolicyBtn.addEventListener('click', () => {
+      el.agreeCheck.checked = true;
+      setError('agree', '');
+      hidePolicy();
+    });
+
+    el.backBtn.addEventListener('click', () => {
+      if (!el.summaryBox.classList.contains('hidden')) {
+        el.summaryBox.classList.add('hidden');
+        el.registerForm.classList.remove('hidden');
+      } else {
+        notify(TEXTS[currentLang].backToast);
+      }
+    });
+
+    el.hasAccountBtn.addEventListener('click', () => notify(TEXTS[currentLang].loginToast));
+
+    el.registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = TEXTS[currentLang];
+      let ok = true;
+
+      const fullName = el.fullName.value.trim();
+      const digits = el.mobile.value.replace(/\D/g, '');
+      const email = el.email.value.trim();
+      const street = el.street.value.trim();
+      const building = el.building.value.trim();
+      const apartment = el.apartment.value.trim();
+
+      if (!fullName) { setError('fullName', t.errRequired); ok = false; } else { setError('fullName', ''); }
+      if (!digits) { setError('mobile', t.errRequired); ok = false; }
+      else if (!/^05\d{8}$/.test(digits)) { setError('mobile', t.errMobile); ok = false; }
+      else { setError('mobile', ''); }
+      if (!email) { setError('email', t.errRequired); ok = false; }
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError('email', t.errEmail); ok = false; }
+      else { setError('email', ''); }
+      if (!street) { setError('street', t.errRequired); ok = false; } else { setError('street', ''); }
+      if (!building) { setError('building', t.errRequired); ok = false; } else { setError('building', ''); }
+      if (!apartment) { setError('apartment', t.errRequired); ok = false; } else { setError('apartment', ''); }
+      if (!el.agreeCheck.checked) { setError('agree', t.errAgree); ok = false; } else { setError('agree', ''); }
+
+      if (!ok) return;
+
+      lastSubmitted = {
+        fullName,
+        mobile: formatMobile(digits),
+        email,
+        emirate: el.emirate.value,
+        street,
+        building,
+        apartment
+      };
+
+      renderSummary(lastSubmitted);
+      el.registerForm.classList.add('hidden');
+      el.summaryBox.classList.remove('hidden');
+    });
+
+    el.backToFormBtn.addEventListener('click', () => {
+      el.summaryBox.classList.add('hidden');
+      el.registerForm.classList.remove('hidden');
+    });
+
+    applyLang('ar');
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — لم يُعتمد طلبك بعد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Provider Application Not Approved Yet Design System
+    ========================================================================= */
+    :root {
+      --bg-outer: #ECE7DC;
+      --bg-outer-alt: #E9E3D5;
+      --bg-canvas: #F3EFE4;
+      --bg-pill: #F6F2E8;
+      --bg-pill-hover: #EDE7D9;
+      --bg-rose-badge: #F4D7D4;
+      --bg-notes-card: #FBF8F1;
+      --bg-sheet: #FBF9F4;
+      --bg-chip: #DCEAE4;
+      --bg-warn-chip: #F7E7BD;
+
+      --ink-forest: #144E3A;
+      --ink-forest-deep: #133C2E;
+      --ink-charcoal: #112A22;
+      --ink-primary: #1F2924;
+      --ink-muted: #6E6A60;
+      --ink-slate: #5C574D;
+      --ink-notes-body: #5A564D;
+      --ink-crimson: #9E2A2B;
+      --ink-cta: #14261E;
+      --ink-warn: #6B4707;
+      --ink-white: #FFFFFF;
+
+      --border-pill: #B9B19F;
+      --border-card: #DDD5C4;
+      --border-frame: #DCD4C3;
+
+      --cta-amber: #EBA42B;
+      --cta-amber-hover: #DF971E;
+      --cta-amber-active: #CF8812;
+
+      --frame-shadow: 0 22px 54px rgba(20, 78, 58, 0.13);
+      --card-shadow: 0 4px 14px rgba(31, 41, 36, 0.035);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered Mobile Viewport Container
+    ========================================================================= */
+    .not-approved-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      padding: 22px 18px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (min-width: 460px) {
+      body {
+        padding: 18px 12px;
+        align-items: center;
+        background: linear-gradient(180deg, var(--bg-outer) 0%, var(--bg-outer-alt) 100%);
+      }
+
+      .not-approved-frame {
+        min-height: 820px;
+        border-radius: 28px;
+        border: 1px solid var(--border-frame);
+        box-shadow: var(--frame-shadow);
+      }
+    }
+
+    /* =========================================================================
+       Top Header Row (No Back Arrow; Top-Start Language Pill Button)
+    ========================================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-pill);
+      color: var(--ink-forest-deep);
+      border: 1px solid var(--border-pill);
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: var(--bg-pill-hover);
+      border-color: var(--ink-forest);
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Center Status Hero (118px Blush Circle + Deep Crimson X + Heading + Sub)
+    ========================================================================= */
+    .center-hero-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .rejection-badge-circle {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background-color: var(--bg-rose-badge);
+      color: var(--ink-crimson);
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      flex-shrink: 0;
+    }
+
+    .hero-headline {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--ink-charcoal);
+      line-height: 1.32;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      max-width: 320px;
+    }
+
+    /* =========================================================================
+       Lower Section: Review Notes Card + Bottom Golden-Amber CTA
+    ========================================================================= */
+    .lower-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-notes-card {
+      background-color: var(--bg-notes-card);
+      border: 1px solid var(--border-card);
+      border-radius: 19px;
+      padding: 16px 18px;
+      text-align: start;
+      box-shadow: var(--card-shadow);
+    }
+
+    .review-notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .review-notes-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .review-notes-meta-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-forest);
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .review-notes-meta-btn:hover {
+      color: var(--ink-forest-deep);
+    }
+
+    .review-notes-body {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-notes-body);
+      line-height: 1.6;
+    }
+
+    .resubmit-cta-btn {
+      width: 100%;
+      min-height: 54px;
+      background-color: var(--cta-amber);
+      color: var(--ink-cta);
+      border: none;
+      border-radius: 18px;
+      padding: 14px 20px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(235, 164, 43, 0.25);
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .resubmit-cta-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .resubmit-cta-btn:active {
+      background-color: var(--cta-amber-active);
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 94px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      width: calc(100% - 36px);
+      max-width: 394px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(20, 78, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Interactive Modal Sheets (Update Summary + Step 3/4 Quick Fix + Notes Editor)
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 42, 34, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 416px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--border-pill);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(20, 78, 58, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-pill);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-charcoal);
+    }
+
+    .badge-warn {
+      background-color: var(--bg-warn-chip);
+      color: var(--ink-warn);
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 4px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-ok {
+      background-color: var(--bg-chip);
+      color: var(--ink-forest);
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 4px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .checklist-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .fix-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background-color: var(--bg-notes-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+    }
+
+    .fix-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: start;
+      min-width: 0;
+    }
+
+    .fix-item-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .fix-item-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-slate);
+      line-height: 1.4;
+    }
+
+    .fix-jump-btn {
+      background-color: var(--bg-chip);
+      color: var(--ink-forest);
+      border: 1px solid rgba(20, 78, 58, 0.25);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .fix-jump-btn:hover {
+      background-color: #cde0d8;
+    }
+
+    .fix-jump-btn.is-done {
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-color: var(--ink-forest);
+    }
+
+    .editor-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      text-align: start;
+    }
+
+    .editor-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .editor-input,
+    .editor-textarea {
+      width: 100%;
+      background-color: var(--bg-notes-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-pill);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .editor-input:focus,
+    .editor-textarea:focus {
+      border-color: var(--ink-forest);
+      background-color: var(--ink-white);
+    }
+
+    .editor-textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sheet-secondary-btn {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-pill);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-secondary-btn:hover {
+      background-color: var(--bg-pill-hover);
+    }
+  </style>
+</head>
+<body>
+  <main class="not-approved-frame" id="providerNotApprovedScreen">
+    <!-- Top Header: No Back Arrow; Top-Start Language Toggle Pill -->
+    <header class="top-bar">
+      <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+    </header>
+
+    <!-- Center Status Hero: 118px Blush Circle + Deep Crimson X + Heading + Subtitle -->
+    <section class="center-hero-stack" aria-live="polite">
+      <div class="rejection-badge-circle" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </div>
+
+      <h1 class="hero-headline" id="heroHeadline">لم يُعتمد طلبك بعد</h1>
+      <p class="hero-subtitle" id="heroSubtitle">نحتاج تعديلاً بسيطاً على بياناتك.</p>
+    </section>
+
+    <!-- Lower Stack: Review Notes Card + Bottom Golden-Amber CTA -->
+    <div class="lower-actions-stack">
+      <section class="review-notes-card" aria-label="ملاحظات المراجعة">
+        <div class="review-notes-header">
+          <h2 class="review-notes-title" id="notesTitle">ملاحظات المراجعة</h2>
+          <button type="button" class="review-notes-meta-btn" id="customizeNotesBtn">تخصيص الملاحظات</button>
+        </div>
+        <p class="review-notes-body" id="notesBody">نسخة الرخصة غير واضحة، وحساب البنك ليس باسم الرخصة.</p>
+      </section>
+
+      <button type="button" class="resubmit-cta-btn" id="resubmitCtaBtn">تعديل البيانات وإعادة الإرسال</button>
+    </div>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Resubmit & Step 3 / Step 4 Quick Fix Modal Sheet -->
+  <div class="sheet-backdrop" id="resubmitSheet" role="dialog" aria-modal="true" aria-labelledby="resubmitSheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-header-row">
+        <h2 class="sheet-title" id="resubmitSheetTitle"></h2>
+        <span class="badge-warn" id="resubmitStatusBadge"></span>
+      </div>
+      <p class="sheet-desc" id="resubmitSheetDesc"></p>
+
+      <div class="checklist-card" id="fixChecklist"></div>
+
+      <div class="sheet-actions">
+        <button type="button" class="resubmit-cta-btn" id="confirmResubmitBtn"></button>
+        <button type="button" class="sheet-secondary-btn" id="closeResubmitSheetBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3 / Step 4 Quick Editor & Custom Review Notes Modal Sheet -->
+  <div class="sheet-backdrop" id="editorSheet" role="dialog" aria-modal="true" aria-labelledby="editorSheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-header-row">
+        <h2 class="sheet-title" id="editorSheetTitle"></h2>
+        <span class="badge-ok" id="editorSheetBadge"></span>
+      </div>
+      <p class="sheet-desc" id="editorSheetDesc"></p>
+
+      <div id="editorFormContainer"></div>
+
+      <div class="sheet-actions">
+        <button type="button" class="resubmit-cta-btn" id="saveEditorBtn"></button>
+        <button type="button" class="sheet-secondary-btn" id="cancelEditorBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        docTitle: "بيتنا — لم يُعتمد طلبك بعد",
+        langBtn: "English",
+        headline: "لم يُعتمد طلبك بعد",
+        subtitle: "نحتاج تعديلاً بسيطاً على بياناتك.",
+        notesTitle: "ملاحظات المراجعة",
+        customizeNotesBtn: "تخصيص الملاحظات",
+        defaultNotes: "نسخة الرخصة غير واضحة، وحساب البنك ليس باسم الرخصة.",
+        resubmitCta: "تعديل البيانات وإعادة الإرسال",
+        langToast: "تم التبديل إلى العربية (RTL).",
+        resubmitTitle: "تعديل البيانات وإعادة الإرسال",
+        badgePending: "بانتظار التحديث",
+        badgeReady: "جاهز لإعادة الإرسال",
+        resubmitDesc: "راجع الملاحظات المطلوبة وحدّث الخطوة 3 (الرخصة التجارية) والخطوة 4 (الحساب البنكي) ثم أعد الإرسال.",
+        step3Title: "الخطوة 3/6 — الرخصة التجارية",
+        step3Sub: "رفع نسخة واضحة ومقروءة من الرخصة التجارية",
+        step3DoneSub: "تم تجهيز نسخة رخصة واضحة ومحدثة",
+        step4Title: "الخطوة 4/6 — الحساب البنكي",
+        step4Sub: "مطابقة اسم الحساب البنكي مع اسم الرخصة التجارية",
+        step4DoneSub: "تم تحديث بيانات الحساب البنكي والآيبان",
+        jumpStepBtn: "تعديل الخطوة",
+        doneBtn: "تم التحديث ✓",
+        confirmResubmitBtn: "إعادة إرسال الطلب للمراجعة",
+        closeBtn: "إغلاق",
+        resubmitToast: "تمت إعادة إرسال طلبك للمراجعة — حالة الطلب الآن: قيد المراجعة.",
+        resubmittedBannerSub: "تمت إعادة إرسال بياناتك بنجاح؛ فريق المراجعة سيتحقق من التحديثات.",
+        editorNotesTitle: "تخصيص ملاحظات المراجعة",
+        editorNotesBadge: "محاكاة المراجعة",
+        editorNotesDesc: "عدّل نص ملاحظات المراجعة لمعاينة سيناريوهات مختلفة على الشاشة.",
+        editorNotesLabel: "نص ملاحظات المراجعة",
+        editorStep3Title: "تحديث الرخصة التجارية (الخطوة 3/6)",
+        editorStep3Badge: "الخطوة 3/6",
+        editorStep3Desc: "أدخل اسم ملف الرخصة الواضح ورقم الرخصة المحدث.",
+        editorFileLabel: "اسم ملف الرخصة الواضح (PDF / صورة)",
+        editorLicNumLabel: "رقم الرخصة التجارية",
+        editorStep4Title: "تحديث الحساب البنكي (الخطوة 4/6)",
+        editorStep4Badge: "الخطوة 4/6",
+        editorStep4Desc: "تأكد أن اسم الحساب البنكي مطابق لاسم الرخصة التجارية.",
+        editorBankNameLabel: "اسم صاحب الحساب البنكي (مطابق للرخصة)",
+        editorIbanLabel: "رقم الآيبان الإماراتي (IBAN)",
+        saveBtn: "حفظ التحديثات",
+        savedToast: "تم حفظ التحديثات بنجاح."
+      },
+      en: {
+        dir: "ltr",
+        docTitle: "Baytna — Your Application Is Not Approved Yet",
+        langBtn: "العربية",
+        headline: "Your Application Is Not Approved Yet",
+        subtitle: "We need a minor update to your details.",
+        notesTitle: "Review Notes",
+        customizeNotesBtn: "Customize Notes",
+        defaultNotes: "The license copy is unclear, and the bank account is not under the trade license name.",
+        resubmitCta: "Update Details & Resubmit",
+        langToast: "Switched to English (LTR).",
+        resubmitTitle: "Update Details & Resubmit",
+        badgePending: "Update Required",
+        badgeReady: "Ready to Resubmit",
+        resubmitDesc: "Review the requested items, update Step 3 (Commercial License) and Step 4 (Bank Account), then resubmit.",
+        step3Title: "Step 3/6 — Commercial License",
+        step3Sub: "Upload a clear, legible copy of the commercial license",
+        step3DoneSub: "Clear license copy prepared for review",
+        step4Title: "Step 4/6 — Bank Account",
+        step4Sub: "Match the bank account holder name to the trade license",
+        step4DoneSub: "Bank account & UAE IBAN updated",
+        jumpStepBtn: "Edit Step",
+        doneBtn: "Updated ✓",
+        confirmResubmitBtn: "Resubmit Application for Review",
+        closeBtn: "Close",
+        resubmitToast: "Your application has been resubmitted for review.",
+        resubmittedBannerSub: "Your updated details were resubmitted; our review team will verify them shortly.",
+        editorNotesTitle: "Customize Review Notes",
+        editorNotesBadge: "Review Sandbox",
+        editorNotesDesc: "Customize the review notes copy to preview different rejection reasons.",
+        editorNotesLabel: "Review Notes Text",
+        editorStep3Title: "Update Commercial License (Step 3/6)",
+        editorStep3Badge: "Step 3/6",
+        editorStep3Desc: "Enter a clear license document name and updated license number.",
+        editorFileLabel: "Clear License File Name (PDF / Image)",
+        editorLicNumLabel: "Commercial License Number",
+        editorStep4Title: "Update Bank Account (Step 4/6)",
+        editorStep4Badge: "Step 4/6",
+        editorStep4Desc: "Ensure the bank account name matches the trade license name.",
+        editorBankNameLabel: "Bank Account Holder Name (Matches License)",
+        editorIbanLabel: "UAE IBAN Number",
+        saveBtn: "Save Updates",
+        savedToast: "Updates saved."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      customNotesAr: "",
+      customNotesEn: "",
+      step3Updated: false,
+      step4Updated: false,
+      resubmitted: false,
+      licenseFile: "Gulf_Cleaning_Trade_License_Clear.pdf",
+      licenseNumber: "123456",
+      accountHolderName: "نظافة الخليج للخدمات",
+      ibanNumber: "AE07 0331 2345 6789 0123 456",
+      editorMode: null // "notes" | "step3" | "step4"
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2700);
+    }
+
+    function getCurrentNotesText() {
+      const c = COPY[state.lang];
+      if (state.lang === "ar") {
+        return state.customNotesAr.trim() || c.defaultNotes;
+      }
+      return state.customNotesEn.trim() || c.defaultNotes;
+    }
+
+    function renderMainScreen() {
+      const c = COPY[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+      document.title = c.docTitle;
+
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("heroHeadline").textContent = c.headline;
+      document.getElementById("heroSubtitle").textContent = state.resubmitted
+        ? c.resubmittedBannerSub
+        : c.subtitle;
+      document.getElementById("notesTitle").textContent = c.notesTitle;
+      document.getElementById("customizeNotesBtn").textContent = c.customizeNotesBtn;
+      document.getElementById("notesBody").textContent = getCurrentNotesText();
+      document.getElementById("resubmitCtaBtn").textContent = c.resubmitCta;
+    }
+
+    function renderResubmitSheet() {
+      const c = COPY[state.lang];
+      const allFixed = state.step3Updated && state.step4Updated;
+
+      document.getElementById("resubmitSheetTitle").textContent = c.resubmitTitle;
+      document.getElementById("resubmitSheetDesc").textContent = c.resubmitDesc;
+      const badge = document.getElementById("resubmitStatusBadge");
+      badge.textContent = allFixed ? c.badgeReady : c.badgePending;
+      badge.className = allFixed ? "badge-ok" : "badge-warn";
+
+      document.getElementById("confirmResubmitBtn").textContent = c.confirmResubmitBtn;
+      document.getElementById("closeResubmitSheetBtn").textContent = c.closeBtn;
+
+      const listEl = document.getElementById("fixChecklist");
+      listEl.innerHTML = "";
+
+      const items = [
+        {
+          mode: "step3",
+          title: c.step3Title,
+          sub: state.step3Updated ? `${c.step3DoneSub} (${state.licenseFile})` : c.step3Sub,
+          done: state.step3Updated
+        },
+        {
+          mode: "step4",
+          title: c.step4Title,
+          sub: state.step4Updated ? `${c.step4DoneSub} (${state.accountHolderName})` : c.step4Sub,
+          done: state.step4Updated
+        }
+      ];
+
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "fix-item-row";
+
+        const info = document.createElement("div");
+        info.className = "fix-item-info";
+        info.innerHTML = `
+          <span class="fix-item-title">${item.title}</span>
+          <span class="fix-item-sub">${item.sub}</span>
+        `;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fix-jump-btn" + (item.done ? " is-done" : "");
+        btn.textContent = item.done ? c.doneBtn : c.jumpStepBtn;
+        btn.addEventListener("click", () => {
+          closeResubmitSheet();
+          openEditorSheet(item.mode);
+        });
+
+        row.appendChild(info);
+        row.appendChild(btn);
+        listEl.appendChild(row);
+      });
+    }
+
+    function openResubmitSheet() {
+      renderResubmitSheet();
+      document.getElementById("resubmitSheet").classList.add("is-open");
+    }
+
+    function closeResubmitSheet() {
+      document.getElementById("resubmitSheet").classList.remove("is-open");
+    }
+
+    function openEditorSheet(mode) {
+      state.editorMode = mode;
+      const c = COPY[state.lang];
+      const titleEl = document.getElementById("editorSheetTitle");
+      const badgeEl = document.getElementById("editorSheetBadge");
+      const descEl = document.getElementById("editorSheetDesc");
+      const containerEl = document.getElementById("editorFormContainer");
+
+      document.getElementById("saveEditorBtn").textContent = c.saveBtn;
+      document.getElementById("cancelEditorBtn").textContent = c.closeBtn;
+
+      if (mode === "notes") {
+        titleEl.textContent = c.editorNotesTitle;
+        badgeEl.textContent = c.editorNotesBadge;
+        descEl.textContent = c.editorNotesDesc;
+        containerEl.innerHTML = `
+          <div class="editor-field">
+            <label class="editor-label" for="customNotesInput">${c.editorNotesLabel}</label>
+            <textarea class="editor-textarea" id="customNotesInput">${getCurrentNotesText()}</textarea>
+          </div>
+        `;
+      } else if (mode === "step3") {
+        titleEl.textContent = c.editorStep3Title;
+        badgeEl.textContent = c.editorStep3Badge;
+        descEl.textContent = c.editorStep3Desc;
+        containerEl.innerHTML = `
+          <div class="editor-field">
+            <label class="editor-label" for="editLicenseFileInput">${c.editorFileLabel}</label>
+            <input type="text" class="editor-input" id="editLicenseFileInput" value="${state.licenseFile}" style="direction:ltr;" />
+          </div>
+          <div class="editor-field">
+            <label class="editor-label" for="editLicenseNumInput">${c.editorLicNumLabel}</label>
+            <input type="text" class="editor-input" id="editLicenseNumInput" value="${state.licenseNumber}" style="direction:ltr;" />
+          </div>
+        `;
+      } else if (mode === "step4") {
+        titleEl.textContent = c.editorStep4Title;
+        badgeEl.textContent = c.editorStep4Badge;
+        descEl.textContent = c.editorStep4Desc;
+        containerEl.innerHTML = `
+          <div class="editor-field">
+            <label class="editor-label" for="editBankHolderInput">${c.editorBankNameLabel}</label>
+            <input type="text" class="editor-input" id="editBankHolderInput" value="${state.accountHolderName}" />
+          </div>
+          <div class="editor-field">
+            <label class="editor-label" for="editIbanInput">${c.editorIbanLabel}</label>
+            <input type="text" class="editor-input" id="editIbanInput" value="${state.ibanNumber}" style="direction:ltr;" />
+          </div>
+        `;
+      }
+
+      document.getElementById("editorSheet").classList.add("is-open");
+    }
+
+    function closeEditorSheet() {
+      state.editorMode = null;
+      document.getElementById("editorSheet").classList.remove("is-open");
+    }
+
+    function handleSaveEditor() {
+      const c = COPY[state.lang];
+      if (state.editorMode === "notes") {
+        const val = document.getElementById("customNotesInput").value.trim();
+        if (state.lang === "ar") state.customNotesAr = val;
+        else state.customNotesEn = val;
+        renderMainScreen();
+      } else if (state.editorMode === "step3") {
+        const fVal = document.getElementById("editLicenseFileInput").value.trim();
+        const nVal = document.getElementById("editLicenseNumInput").value.trim();
+        if (fVal) state.licenseFile = fVal;
+        if (nVal) state.licenseNumber = nVal;
+        state.step3Updated = true;
+      } else if (state.editorMode === "step4") {
+        const hVal = document.getElementById("editBankHolderInput").value.trim();
+        const iVal = document.getElementById("editIbanInput").value.trim();
+        if (hVal) state.accountHolderName = hVal;
+        if (iVal) state.ibanNumber = iVal;
+        state.step4Updated = true;
+      }
+
+      closeEditorSheet();
+      showToast(c.savedToast);
+
+      if (state.editorMode !== "notes") {
+        openResubmitSheet();
+      }
+    }
+
+    // Event Bindings
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderMainScreen();
+      showToast(COPY[state.lang].langToast);
+    });
+
+    document.getElementById("customizeNotesBtn").addEventListener("click", () => {
+      openEditorSheet("notes");
+    });
+
+    document.getElementById("resubmitCtaBtn").addEventListener("click", openResubmitSheet);
+    document.getElementById("closeResubmitSheetBtn").addEventListener("click", closeResubmitSheet);
+
+    document.getElementById("confirmResubmitBtn").addEventListener("click", () => {
+      state.resubmitted = true;
+      closeResubmitSheet();
+      renderMainScreen();
+      showToast(COPY[state.lang].resubmitToast);
+    });
+
+    document.getElementById("saveEditorBtn").addEventListener("click", handleSaveEditor);
+    document.getElementById("cancelEditorBtn").addEventListener("click", closeEditorSheet);
+
+    ["resubmitSheet", "editorSheet"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) {
+          if (id === "resubmitSheet") closeResubmitSheet();
+          else closeEditorSheet();
+        }
+      });
+    });
+
+    renderMainScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

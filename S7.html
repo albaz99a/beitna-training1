@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — الاتفاقية (الخطوة 6/6)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Onboarding Step 6/6 Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #E8E3D8;
+      --bg-canvas: #F3EFE4;
+      --bg-card: #FBF9F4;
+      --bg-card-hover: #F8F5ED;
+      --bg-badge: #DCEAE4;
+      --bg-error: #F9ECEA;
+
+      --ink-primary: #1F2924;
+      --ink-muted: #6E726B;
+      --ink-forest: #144E3A;
+      --ink-forest-dark: #0E4A37;
+      --ink-cta: #1B211E;
+      --ink-white: #FFFFFF;
+      --ink-error: #B33A2E;
+
+      --border-control: #C5BCAA;
+      --border-card: #DED7C8;
+      --border-error: #C95B4E;
+
+      --step-active: #144E3A;
+
+      --cta-amber: #EBA42E;
+      --cta-amber-hover: #D89422;
+
+      --frame-shadow: 0 22px 54px rgba(20, 78, 58, 0.13);
+      --card-shadow: 0 3px 10px rgba(31, 41, 36, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 28px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered Mobile Viewport Container (Zero Horizontal Overflow)
+    ========================================================================= */
+    .onboarding-step6-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 820px;
+      background-color: var(--bg-canvas);
+      border-radius: 28px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--frame-shadow);
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .step6-top-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* =========================================================================
+       Top Bar:
+       RTL: Right -> Circular back button; Center -> "الخطوة 6/6";
+            Left -> "English" pill toggle button
+    ========================================================================= */
+    .top-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--ink-forest);
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .step-counter-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--ink-forest);
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       6-Segment Step Progress Bar: All 6 Segments Active in #144E3A
+    ========================================================================= */
+    .progress-segments-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .progress-segment {
+      height: 4.5px;
+      border-radius: 999px;
+      background-color: var(--step-active);
+    }
+
+    /* =========================================================================
+       Heading & Subtitle Block ("الاتفاقية" — "أبرز ما نتفق عليه.")
+    ========================================================================= */
+    .title-header-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: start;
+      margin-bottom: 2px;
+    }
+
+    .screen-title {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .screen-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       Four Stacked Agreement Term Cards
+    ========================================================================= */
+    .agreement-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .agreement-term-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: var(--card-shadow);
+      text-align: start;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .agreement-term-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-control);
+    }
+
+    .term-icon-slot {
+      width: 22px;
+      height: 22px;
+      color: var(--ink-forest);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .term-copy-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       Agreement Checkbox Row ("أوافق على الاتفاقية")
+    ========================================================================= */
+    .agreement-checkbox-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 11px;
+      padding: 4px 2px;
+      cursor: pointer;
+      user-select: none;
+      text-align: start;
+      background: transparent;
+      border: none;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .checkbox-square {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-control);
+      background-color: var(--bg-card);
+      color: var(--ink-white);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .agreement-checkbox-row.is-checked .checkbox-square {
+      background-color: var(--ink-forest);
+      border-color: var(--ink-forest);
+    }
+
+    .agreement-checkbox-row.is-invalid .checkbox-square {
+      border-color: var(--border-error);
+      box-shadow: 0 0 0 3px rgba(179, 58, 46, 0.1);
+    }
+
+    .checkbox-label-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    /* Inline Error Notice When Submitting Without Agreement Checked */
+    .inline-alert-box {
+      background-color: var(--bg-error);
+      border: 1px solid rgba(201, 91, 78, 0.45);
+      color: var(--ink-error);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      display: none;
+      text-align: start;
+    }
+
+    .inline-alert-box.is-visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       Bottom Full-Width Golden-Amber CTA ("إرسال للمراجعة" in #EBA42E)
+    ========================================================================= */
+    .bottom-submit-area {
+      position: sticky;
+      bottom: 8px;
+      padding-top: 8px;
+      z-index: 15;
+    }
+
+    .submit-review-btn {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-cta);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(235, 164, 46, 0.25);
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .submit-review-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .submit-review-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Toast Notification Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      width: calc(100% - 32px);
+      max-width: 396px;
+      background-color: var(--ink-forest-dark);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(14, 74, 55, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Submission Confirmation Modal Sheet
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 36, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-control);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(20, 78, 58, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-control);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .sheet-status-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-forest-dark);
+      background-color: var(--bg-badge);
+      border-radius: 999px;
+      padding: 3px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .summary-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .summary-k {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .summary-v {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+      line-height: 1.4;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sheet-secondary-btn {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-secondary-btn:hover {
+      background-color: #ebe4d5;
+    }
+  </style>
+</head>
+<body>
+  <main class="onboarding-step6-frame" id="providerOnboardingStep6">
+    <div class="step6-top-section">
+      <!-- Top Bar: RTL Right -> Back button; Center -> "الخطوة 6/6"; Left -> "English" pill toggle -->
+      <header class="top-header-bar">
+        <button type="button" class="back-circle-btn" id="backBtn" aria-label="رجوع">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <span class="step-counter-label" id="stepCounterLabel">الخطوة 6/6</span>
+
+        <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+      </header>
+
+      <!-- 6-Segment Step Progress Bar: All 6 Segments Active in #144E3A -->
+      <div class="progress-segments-6" aria-hidden="true">
+        <span class="progress-segment"></span>
+        <span class="progress-segment"></span>
+        <span class="progress-segment"></span>
+        <span class="progress-segment"></span>
+        <span class="progress-segment"></span>
+        <span class="progress-segment"></span>
+      </div>
+
+      <!-- Heading & Subtitle -->
+      <div class="title-header-block">
+        <h1 class="screen-title" id="screenTitle">الاتفاقية</h1>
+        <p class="screen-subtitle" id="screenSubtitle">أبرز ما نتفق عليه.</p>
+      </div>
+
+      <!-- Four Stacked Term Cards -->
+      <section class="agreement-cards-stack" id="agreementCardsStack" aria-label="بنود الاتفاقية"></section>
+
+      <!-- Agreement Checkbox Row -->
+      <button
+        type="button"
+        class="agreement-checkbox-row"
+        id="agreementCheckboxBtn"
+        role="checkbox"
+        aria-checked="false"
+      >
+        <span class="checkbox-square" id="checkboxVisual" aria-hidden="true"></span>
+        <span class="checkbox-label-text" id="checkboxLabelText">أوافق على الاتفاقية</span>
+      </button>
+
+      <!-- Inline Alert Shown When Submitting Unchecked -->
+      <div class="inline-alert-box" id="inlineAgreementAlert" role="alert"></div>
+    </div>
+
+    <!-- Bottom Full-Width Golden-Amber CTA -->
+    <div class="bottom-submit-area">
+      <button type="button" class="submit-review-btn" id="submitReviewBtn">إرسال للمراجعة</button>
+    </div>
+  </main>
+
+  <!-- Toast Notification Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Submission Confirmation Modal Sheet -->
+  <div class="sheet-backdrop" id="submissionSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitleText">
+    <div class="sheet-card">
+      <div class="sheet-grip"></div>
+      <div class="sheet-top-row">
+        <h2 class="sheet-title" id="sheetTitleText"></h2>
+        <span class="sheet-status-pill" id="sheetStatusPill"></span>
+      </div>
+      <p class="sheet-desc" id="sheetDescText"></p>
+
+      <div class="summary-card" id="sheetSummaryCard"></div>
+
+      <div class="sheet-actions" id="sheetActionsBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const TERM_ICONS = {
+      commission: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>`,
+      shield: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
+      clock: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>`,
+      certificate: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>`
+    };
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        stepCounter: "الخطوة 6/6",
+        screenTitle: "الاتفاقية",
+        screenSubtitle: "أبرز ما نتفق عليه.",
+        terms: [
+          {
+            icon: "commission",
+            text: "عمولة بيتنا 25% من كل طلب."
+          },
+          {
+            icon: "shield",
+            text: "أنت مسؤول عن تنفيذ الخدمة وعن سعرك."
+          },
+          {
+            icon: "clock",
+            text: "تصبح مستحقاتك متاحة بعد انتهاء ضمان الخدمة، وللخدمات بلا ضمان بعد تأكيد العميل الإتمام."
+          },
+          {
+            icon: "certificate",
+            text: "يوقّع العميل ورقة إتمام لكل طلب."
+          }
+        ],
+        agreeLabel: "أوافق على الاتفاقية",
+        submitBtn: "إرسال للمراجعة",
+        uncheckedAlert: "يرجى تحديد «أوافق على الاتفاقية» أولاً لإرسال طلب الانضمام للمراجعة.",
+        uncheckedToast: "يرجى الموافقة على الاتفاقية أولاً قبل الإرسال للمراجعة.",
+        backToast: "العودة إلى الخطوة 5/6: تخصصاتك",
+        sheetTitle: "تم إرسال الطلب للمراجعة",
+        sheetStatus: "قيد المراجعة الإدارية",
+        sheetDesc: "تم استلام ملف انضمام مزود الخدمة (الخطوات 1/6 إلى 6/6) بنجاح وسيقوم فريق بيتنا بمراجعته.",
+        lblStages: "مراحل التسجيل",
+        valStages: "الخطوات 1/6 إلى 6/6 مكتملة",
+        lblAgreement: "حالة الاتفاقية",
+        valAgreement: "موافق على الشروط والعمولة (25%)",
+        lblRegion: "النطاق",
+        valRegion: "الإمارات العربية المتحدة",
+        closeBtn: "إغلاق",
+        resetBtn: "إعادة ضبط النموذج",
+        resetToast: "تمت إعادة ضبط حالة الاتفاقية على الشاشة."
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        stepCounter: "Step 6/6",
+        screenTitle: "Agreement",
+        screenSubtitle: "Key terms we agree on.",
+        terms: [
+          {
+            icon: "commission",
+            text: "Baytna commission is 25% of every order."
+          },
+          {
+            icon: "shield",
+            text: "You are responsible for service execution and your pricing."
+          },
+          {
+            icon: "clock",
+            text: "Your payouts become available after the service warranty ends, and for non-warranty services after customer completion confirmation."
+          },
+          {
+            icon: "certificate",
+            text: "The customer signs a completion sheet for every order."
+          }
+        ],
+        agreeLabel: "I agree to the agreement",
+        submitBtn: "Submit for Review",
+        uncheckedAlert: "Please check \"I agree to the agreement\" first before submitting for review.",
+        uncheckedToast: "Please agree to the agreement first before submitting.",
+        backToast: "Returning to Step 5/6: Your Specializations",
+        sheetTitle: "Application Submitted for Review",
+        sheetStatus: "Under Admin Review",
+        sheetDesc: "Your service provider onboarding application (Steps 1/6 to 6/6) has been submitted to the Baytna team for review.",
+        lblStages: "Onboarding Steps",
+        valStages: "Steps 1/6 to 6/6 completed",
+        lblAgreement: "Agreement Status",
+        valAgreement: "Agreed to terms & 25% commission",
+        lblRegion: "Region",
+        valRegion: "United Arab Emirates",
+        closeBtn: "Close",
+        resetBtn: "Reset Form",
+        resetToast: "Agreement screen state has been reset."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      agreed: false,
+      showAlert: false
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2600);
+    }
+
+    function updateCheckboxVisual() {
+      const c = COPY[state.lang];
+      const rowBtn = document.getElementById("agreementCheckboxBtn");
+      const boxEl = document.getElementById("checkboxVisual");
+      const alertEl = document.getElementById("inlineAgreementAlert");
+
+      rowBtn.setAttribute("aria-checked", state.agreed ? "true" : "false");
+      rowBtn.classList.toggle("is-checked", state.agreed);
+      rowBtn.classList.toggle("is-invalid", state.showAlert && !state.agreed);
+
+      boxEl.innerHTML = state.agreed
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        : "";
+
+      if (state.showAlert && !state.agreed) {
+        alertEl.textContent = c.uncheckedAlert;
+        alertEl.classList.add("is-visible");
+      } else {
+        alertEl.textContent = "";
+        alertEl.classList.remove("is-visible");
+      }
+    }
+
+    function toggleAgreement() {
+      state.agreed = !state.agreed;
+      if (state.agreed) {
+        state.showAlert = false;
+      }
+      updateCheckboxVisual();
+    }
+
+    function openSubmissionSheet() {
+      const c = COPY[state.lang];
+      document.getElementById("sheetTitleText").textContent = c.sheetTitle;
+      document.getElementById("sheetStatusPill").textContent = c.sheetStatus;
+      document.getElementById("sheetDescText").textContent = c.sheetDesc;
+
+      document.getElementById("sheetSummaryCard").innerHTML = `
+        <div class="summary-row">
+          <span class="summary-k">${c.lblStages}</span>
+          <span class="summary-v">${c.valStages}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">${c.lblAgreement}</span>
+          <span class="summary-v">${c.valAgreement}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">${c.lblRegion}</span>
+          <span class="summary-v">${c.valRegion}</span>
+        </div>
+      `;
+
+      const actionsEl = document.getElementById("sheetActionsBox");
+      actionsEl.innerHTML = "";
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "submit-review-btn";
+      closeBtn.textContent = c.closeBtn;
+      closeBtn.addEventListener("click", closeSubmissionSheet);
+
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "sheet-secondary-btn";
+      resetBtn.textContent = c.resetBtn;
+      resetBtn.addEventListener("click", () => {
+        state.agreed = false;
+        state.showAlert = false;
+        closeSubmissionSheet();
+        updateCheckboxVisual();
+        showToast(c.resetToast);
+      });
+
+      actionsEl.appendChild(closeBtn);
+      actionsEl.appendChild(resetBtn);
+
+      document.getElementById("submissionSheet").classList.add("is-open");
+    }
+
+    function closeSubmissionSheet() {
+      document.getElementById("submissionSheet").classList.remove("is-open");
+    }
+
+    function handleSubmitClick() {
+      const c = COPY[state.lang];
+      if (!state.agreed) {
+        state.showAlert = true;
+        updateCheckboxVisual();
+        showToast(c.uncheckedToast);
+        return;
+      }
+      state.showAlert = false;
+      updateCheckboxVisual();
+      openSubmissionSheet();
+    }
+
+    function renderTermsStack() {
+      const c = COPY[state.lang];
+      const stackEl = document.getElementById("agreementCardsStack");
+      stackEl.innerHTML = "";
+
+      c.terms.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "agreement-term-card";
+        card.innerHTML = `
+          <span class="term-icon-slot">${TERM_ICONS[item.icon] || ""}</span>
+          <p class="term-copy-text">${item.text}</p>
+        `;
+        stackEl.appendChild(card);
+      });
+    }
+
+    function renderStep6Screen() {
+      const c = COPY[state.lang];
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("stepCounterLabel").textContent = c.stepCounter;
+      document.getElementById("screenTitle").textContent = c.screenTitle;
+      document.getElementById("screenSubtitle").textContent = c.screenSubtitle;
+      document.getElementById("checkboxLabelText").textContent = c.agreeLabel;
+      document.getElementById("submitReviewBtn").textContent = c.submitBtn;
+
+      renderTermsStack();
+      updateCheckboxVisual();
+    }
+
+    // Event Listeners
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderStep6Screen();
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    document.getElementById("agreementCheckboxBtn").addEventListener("click", toggleAgreement);
+    document.getElementById("submitReviewBtn").addEventListener("click", handleSubmitClick);
+
+    document.getElementById("submissionSheet").addEventListener("click", (e) => {
+      if (e.target.id === "submissionSheet") {
+        closeSubmissionSheet();
+      }
+    });
+
+    renderStep6Screen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

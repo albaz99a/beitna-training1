@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — كيف تريد حجز الخدمة؟</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sandBg: '#F3EFE4',
+            creamBg: '#FAF5EB',
+            cardCream: '#F8F5EE',
+            cardBorder: '#CFC6B4',
+            emeraldCard: '#145342',
+            emeraldDeep: '#0E3F32',
+            mintPill: '#DCEAE5',
+            inkForest: '#132A24',
+            inkMuted: '#7A7463',
+            goldCta: '#E5A124',
+            goldHover: '#D49118'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+            jakarta: ['Plus Jakarta Sans', 'Tajawal', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       Theme Tokens & Typography Setup
+    ========================================================================= */
+    :root {
+      --bg-sand: #F3EFE4;
+      --bg-cream: #FAF5EB;
+      --surface-card: #F8F5EE;
+      --border-sand: #CFC6B4;
+      --emerald-main: #145342;
+      --ink-forest: #132A24;
+      --ink-muted: #7A7463;
+      --gold-accent: #E5A124;
+      --gold-hover: #D49118;
+      --mint-highlight: #DCEAE5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-sand);
+      color: var(--ink-forest);
+      font-family: 'Tajawal', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.en-ui {
+      font-family: 'Plus Jakarta Sans', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .heading-ar {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .heading-en {
+      font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    /* =========================================================================
+       Regular Booking Card with Subtle 4-Point Star / Geometric Pattern
+    ========================================================================= */
+    .regular-booking-card {
+      background-color: var(--emerald-main);
+      background-image:
+        radial-gradient(circle at 16px 16px, rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.08' stroke-width='1.1'%3E%3Cpath d='M32 6 C33.5 22.5, 41.5 30.5, 58 32 C41.5 33.5, 33.5 41.5, 32 58 C30.5 41.5, 22.5 33.5, 6 32 C22.5 30.5, 30.5 22.5, 32 6 Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 32px 32px, 64px 64px;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-sheet {
+      animation: sheetSlideUp 0.22s ease-out forwards;
+    }
+
+    @keyframes fadeView {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-view {
+      animation: fadeView 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full flex justify-center items-stretch sm:py-6">
+
+  <!-- Centered Mobile Viewport Frame (max-width: 430px) -->
+  <div
+    id="mobileViewport"
+    class="w-full max-w-[430px] min-h-screen sm:min-h-[844px] bg-[#FAF5EB] sm:rounded-[34px] sm:border sm:border-[#E4DEC9] sm:shadow-[0_20px_48px_rgba(19,42,36,0.12)] flex flex-col justify-between relative overflow-x-hidden"
+  >
+    <!-- Scrollable Main Content Area -->
+    <div class="px-5 pt-5 pb-28 flex-1">
+      <!-- Top Header: Greeting on Right (RTL) / Left (LTR), Bell & Language Pill on Opposite Side -->
+      <header class="flex items-center justify-between gap-3 mb-5">
+        <!-- Greeting Block -->
+        <div class="text-start">
+          <p id="greetingSub" class="text-[13.5px] font-medium text-[#7A7463] leading-tight">أهلاً</p>
+          <p id="greetingName" class="heading-ar text-[24px] leading-tight text-[#132A24] mt-0.5">أحمد</p>
+        </div>
+
+        <!-- Notification Bell & Language Toggle Pill -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button
+            id="notifBellBtn"
+            type="button"
+            aria-label="الإشعارات"
+            class="relative w-11 h-11 rounded-full bg-[#F8F5EE] border border-[#CFC6B4] flex items-center justify-center text-[#132A24] hover:bg-[#EFE9DA] active:scale-95 transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span
+              id="notifBadge"
+              class="absolute -top-1 -end-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#E5A124] text-[#132A24] text-[11px] font-extrabold flex items-center justify-center border border-[#FAF5EB]"
+            >
+              2
+            </span>
+          </button>
+
+          <button
+            id="langToggleBtn"
+            type="button"
+            class="h-10 px-5 rounded-full bg-[#F8F5EE] border border-[#CFC6B4] text-[#132A24] text-[14px] font-bold hover:bg-[#EFE9DA] active:scale-95 transition cursor-pointer"
+          >
+            English
+          </button>
+        </div>
+      </header>
+
+      <!-- =====================================================================
+           TAB 1: HOME VIEW (Main Booking Choice Screen)
+      ===================================================================== -->
+      <section id="homeTabView" class="animate-view space-y-4">
+        <h1 id="mainHeading" class="heading-ar text-[29px] leading-[1.28] text-[#132A24] mb-4">
+          كيف تريد حجز الخدمة؟
+        </h1>
+
+        <!-- Option Card 1: Regular Booking ("حجز عادي") -->
+        <button
+          id="regularBookingCard"
+          type="button"
+          class="regular-booking-card w-full rounded-[24px] p-5 text-start text-white shadow-[0_10px_24px_rgba(20,83,66,0.20)] hover:brightness-[1.03] active:scale-[0.99] transition cursor-pointer block"
+        >
+          <div class="flex flex-col items-start gap-3.5">
+            <div class="w-12 h-12 rounded-[14px] bg-[#E5A124] text-[#132A24] flex items-center justify-center shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <h2 id="regularCardTitle" class="heading-ar text-[23px] leading-snug text-white">
+                حجز عادي
+              </h2>
+              <p id="regularCardSubtitle" class="text-[14px] text-white/85 font-medium mt-1">
+                اختر الموعد الذي يناسبك.
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Option Card 2: Urgent Booking ("حجز مستعجل") -->
+        <button
+          id="urgentBookingCard"
+          type="button"
+          class="w-full rounded-[24px] bg-[#F8F5EE] border border-[#CFC6B4] p-5 text-start text-[#132A24] hover:bg-[#F3ECE0] active:scale-[0.99] transition cursor-pointer block"
+        >
+          <div class="flex flex-col items-start gap-3.5">
+            <div class="w-12 h-12 rounded-[14px] bg-[#E5A124] text-[#132A24] flex items-center justify-center shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <div>
+              <h2 id="urgentCardTitle" class="heading-ar text-[23px] leading-snug text-[#132A24]">
+                حجز مستعجل
+              </h2>
+              <p id="urgentCardSubtitle" class="text-[14px] text-[#7A7463] font-medium mt-1">
+                يصل المزود خلال ساعات بسعر مستعجل.
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Trust / Guarantee Banner -->
+        <div class="w-full rounded-[20px] bg-[#F8F5EE] border border-[#E5DEC9] px-4 py-3.5 flex items-center gap-3 mt-2">
+          <div class="w-8 h-8 rounded-full bg-[#DCEAE5]/70 text-[#145342] flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <p id="trustBannerText" class="text-[13px] font-semibold text-[#132A24] leading-snug">
+            كل المزودين مرخّصون، والدفع محمي بضمان.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 2: MY BOOKINGS VIEW ("حجوزاتي")
+      ===================================================================== -->
+      <section id="bookingsTabView" class="hidden animate-view space-y-4">
+        <div class="flex items-center justify-between">
+          <h1 id="bookingsHeading" class="heading-ar text-[26px] text-[#132A24]">حجوزاتي</h1>
+          <button
+            id="quickBookFromListBtn"
+            type="button"
+            class="h-9 px-3.5 rounded-full bg-[#E5A124] hover:bg-[#D49118] text-[#132A24] text-[12.5px] font-extrabold transition cursor-pointer"
+          >
+            + حجز جديد
+          </button>
+        </div>
+
+        <div id="bookingsListContainer" class="space-y-3"></div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 3: ACCOUNT VIEW ("حسابي")
+      ===================================================================== -->
+      <section id="accountTabView" class="hidden animate-view space-y-4">
+        <h1 id="accountHeading" class="heading-ar text-[26px] text-[#132A24]">حسابي</h1>
+
+        <div class="rounded-[22px] bg-[#F8F5EE] border border-[#CFC6B4] p-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-[#145342] text-white flex items-center justify-center font-extrabold text-[18px]">
+              أ
+            </div>
+            <div>
+              <p id="profileNameDisplay" class="font-extrabold text-[16px] text-[#132A24]">أحمد المنصور</p>
+              <p id="profileLocationDisplay" class="text-[12.5px] text-[#7A7463]">دبي — المرور، شارع 12</p>
+            </div>
+          </div>
+
+          <div class="border-t border-[#E5DEC9] pt-3 space-y-2 text-[13px]">
+            <div class="flex items-center justify-between">
+              <span id="lblAccountPhone" class="text-[#7A7463]">رقم الجوال</span>
+              <span dir="ltr" class="font-bold text-[#132A24]">050 482 9104</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span id="lblAccountCoverage" class="text-[#7A7463]">حماية الدفع</span>
+              <span id="valAccountCoverage" class="font-bold text-[#145342]">مفعّلة بضمان</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="accountBackHomeBtn"
+          type="button"
+          class="w-full h-12 rounded-[16px] bg-[#E5A124] hover:bg-[#D49118] text-[#132A24] text-[15px] font-extrabold transition cursor-pointer"
+        >
+          العودة إلى الرئيسية
+        </button>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         BOTTOM NAVIGATION BAR (3 Items: حسابي، حجوزاتي، الرئيسية)
+    ===================================================================== -->
+    <nav
+      aria-label="التنقل السفلي"
+      class="fixed sm:sticky bottom-0 inset-x-0 max-w-[430px] mx-auto bg-[#F8F5EE]/95 backdrop-blur border-t border-[#E4DEC9] px-3 py-2.5 flex items-center justify-around z-30"
+    >
+      <!-- Item 1: Account ("حسابي") -->
+      <button
+        id="navAccountBtn"
+        type="button"
+        class="nav-item flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-[#7A7463] hover:text-[#132A24] transition cursor-pointer"
+      >
+        <span class="nav-icon-wrap w-11 h-7 rounded-full flex items-center justify-center transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <span id="navAccountLabel" class="text-[12px] font-semibold">حسابي</span>
+      </button>
+
+      <!-- Item 2: My Bookings ("حجوزاتي") -->
+      <button
+        id="navBookingsBtn"
+        type="button"
+        class="nav-item relative flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-[#7A7463] hover:text-[#132A24] transition cursor-pointer"
+      >
+        <span class="nav-icon-wrap relative w-11 h-7 rounded-full flex items-center justify-center transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span
+            id="bookingsNavBadge"
+            class="hidden -top-1 -end-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#145342] text-white text-[10px] font-extrabold items-center justify-center"
+          >
+            0
+          </span>
+        </span>
+        <span id="navBookingsLabel" class="text-[12px] font-semibold">حجوزاتي</span>
+      </button>
+
+      <!-- Item 3: Home ("الرئيسية" - Active by default) -->
+      <button
+        id="navHomeBtn"
+        type="button"
+        class="nav-item is-active flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-[#145342] transition cursor-pointer"
+      >
+        <span class="nav-icon-wrap w-12 h-7 rounded-full bg-[#DCEAE5] flex items-center justify-center transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </span>
+        <span id="navHomeLabel" class="text-[12px] font-extrabold">الرئيسية</span>
+      </button>
+    </nav>
+
+    <!-- Non-Blocking Toast Banner -->
+    <div
+      id="toastBanner"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[88%] max-w-[380px] bg-[#132A24] text-[#FAF5EB] text-[13px] font-semibold px-4 py-2.5 rounded-2xl shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200 z-50 text-center"
+    ></div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL / BOTTOM SHEET FOR REGULAR BOOKING, URGENT BOOKING & NOTIFICATIONS
+  ===================================================================== -->
+  <div
+    id="sheetBackdrop"
+    class="fixed inset-0 bg-[#132A24]/45 backdrop-blur-[2px] hidden items-end sm:items-center justify-center p-3 sm:p-4 z-50"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-[#FAF5EB] border border-[#CFC6B4] rounded-[26px] w-full max-w-[410px] p-5 shadow-2xl animate-sheet max-h-[88dvh] overflow-y-auto">
+      <div class="w-10 h-1 rounded-full bg-[#CFC6B4] mx-auto mb-3.5 sm:hidden"></div>
+
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h2 id="sheetTitle" class="heading-ar text-[20px] text-[#132A24]"></h2>
+        <button
+          id="closeSheetBtn"
+          type="button"
+          aria-label="إغلاق"
+          class="w-8 h-8 rounded-full bg-[#F8F5EE] border border-[#CFC6B4] text-[#132A24] flex items-center justify-center hover:bg-[#EFE9DA] cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p id="sheetSubtitle" class="text-[13px] text-[#7A7463] font-medium mb-4"></p>
+      <div id="sheetContent" class="space-y-3.5"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Service categories and booking state.
+     */
+    const SERVICES = [
+      { id: 'ac', ar: 'صيانة وتنظيف التكييف', en: 'AC Servicing & Cleaning', basePrice: 140 },
+      { id: 'plumbing', ar: 'أعمال السباكة', en: 'Plumbing Repair', basePrice: 120 },
+      { id: 'electrical', ar: 'الأعمال الكهربائية', en: 'Electrical Maintenance', basePrice: 130 },
+      { id: 'cleaning', ar: 'تنظيف منزلي شامل', en: 'Home Deep Cleaning', basePrice: 180 }
+    ];
+
+    const TIME_SLOTS = [
+      { id: 'morning', ar: '09:00 ص - 11:30 ص', en: '09:00 AM - 11:30 AM' },
+      { id: 'midday', ar: '12:00 م - 02:30 م', en: '12:00 PM - 02:30 PM' },
+      { id: 'evening', ar: '04:00 م - 07:00 م', en: '04:00 PM - 07:00 PM' }
+    ];
+
+    const URGENT_WINDOWS = [
+      { id: '2h', ar: 'خلال ساعتين (أولوية قصوى)', en: 'Within 2 Hours (Top Priority)', extra: 65 },
+      { id: '4h', ar: 'خلال 2 إلى 4 ساعات', en: 'Within 2–4 Hours', extra: 45 }
+    ];
+
+    const UI_COPY = {
+      ar: {
+        lang: 'ar',
+        dir: 'rtl',
+        docTitle: 'بيتنا — كيف تريد حجز الخدمة؟',
+        toggleLabel: 'English',
+        bellAria: 'الإشعارات',
+        greetingSub: 'أهلاً',
+        greetingName: 'أحمد',
+        mainHeading: 'كيف تريد حجز الخدمة؟',
+        regularTitle: 'حجز عادي',
+        regularSub: 'اختر الموعد الذي يناسبك.',
+        urgentTitle: 'حجز مستعجل',
+        urgentSub: 'يصل المزود خلال ساعات بسعر مستعجل.',
+        trustText: 'كل المزودين مرخّصون، والدفع محمي بضمان.',
+        navAccount: 'حسابي',
+        navBookings: 'حجوزاتي',
+        navHome: 'الرئيسية',
+        bookingsHeading: 'حجوزاتي',
+        quickBookBtn: '+ حجز جديد',
+        accountHeading: 'حسابي',
+        profileName: 'أحمد المنصور',
+        profileLocation: 'دبي — المرور، شارع 12',
+        lblPhone: 'رقم الجوال',
+        lblCoverage: 'حماية الدفع',
+        valCoverage: 'مفعّلة بضمان',
+        backHomeBtn: 'العودة إلى الرئيسية',
+        regSheetTitle: 'حجز عادي',
+        regSheetSub: 'اختر نوع الخدمة والتاريخ والوقت المناسب لك.',
+        lblService: 'نوع الخدمة',
+        lblDate: 'التاريخ',
+        lblTime: 'الفترة الزمنية',
+        confirmRegularBtn: 'تأكيد الحجز العادي',
+        urgSheetTitle: 'حجز مستعجل',
+        urgSheetSub: 'وصول سريع خلال ساعات مع رسوم أولوية واضحة.',
+        urgentNoteTitle: 'موعد وصول سريع: خلال 2–4 ساعات',
+        urgentNoteBody: 'يتم إسناد أقرب مزود مرخّص فوراً، ويُضاف فرق السعر المستعجل بوضوح قبل الدفع.',
+        confirmUrgentBtn: 'تأكيد الحجز المستعجل',
+        notifSheetTitle: 'الإشعارات',
+        notifSheetSub: 'آخر التحديثات المتعلقة بطلباتك.',
+        markAllReadBtn: 'تحديد الكل كمقروء',
+        noBookingsTitle: 'لا توجد حجوزات حالياً',
+        noBookingsDesc: 'ابدأ بحجز خدمة عادية أو مستعجلة من الصفحة الرئيسية.',
+        cancelBookingBtn: 'إلغاء الحجز',
+        bookingAddedToast: 'تمت إضافة الحجز إلى «حجوزاتي».',
+        bookingCancelledToast: 'تم إلغاء الحجز.',
+        currency: 'د.إ',
+        typeRegular: 'حجز عادي',
+        typeUrgent: 'حجز مستعجل',
+        statusConfirmed: 'مؤكد',
+        statusDispatched: 'جاري التوجيه'
+      },
+      en: {
+        lang: 'en',
+        dir: 'ltr',
+        docTitle: 'Baytna — How would you like to book the service?',
+        toggleLabel: 'العربية',
+        bellAria: 'Notifications',
+        greetingSub: 'Welcome',
+        greetingName: 'Ahmed',
+        mainHeading: 'How would you like to book the service?',
+        regularTitle: 'Regular Booking',
+        regularSub: 'Pick a time slot that suits you.',
+        urgentTitle: 'Urgent Booking',
+        urgentSub: 'Provider arrives within hours at an express rate.',
+        trustText: 'All providers are licensed, and payment is protected by guarantee.',
+        navAccount: 'Account',
+        navBookings: 'My Bookings',
+        navHome: 'Home',
+        bookingsHeading: 'My Bookings',
+        quickBookBtn: '+ New Booking',
+        accountHeading: 'Account',
+        profileName: 'Ahmed Al Mansoor',
+        profileLocation: 'Dubai — Al Muroor, Street 12',
+        lblPhone: 'Mobile Number',
+        lblCoverage: 'Payment Protection',
+        valCoverage: 'Protected by Guarantee',
+        backHomeBtn: 'Back to Home',
+        regSheetTitle: 'Regular Booking',
+        regSheetSub: 'Choose your service, preferred date, and time slot.',
+        lblService: 'Service Type',
+        lblDate: 'Date',
+        lblTime: 'Time Slot',
+        confirmRegularBtn: 'Confirm Regular Booking',
+        urgSheetTitle: 'Urgent Booking',
+        urgSheetSub: 'Rapid arrival within hours with transparent express pricing.',
+        urgentNoteTitle: 'Rapid Arrival Window: Within 2–4 Hours',
+        urgentNoteBody: 'The nearest licensed provider is assigned right away with a clear express surcharge.',
+        confirmUrgentBtn: 'Confirm Urgent Booking',
+        notifSheetTitle: 'Notifications',
+        notifSheetSub: 'Recent updates for your service requests.',
+        markAllReadBtn: 'Mark all as read',
+        noBookingsTitle: 'No bookings yet',
+        noBookingsDesc: 'Start with a regular or urgent booking from the Home screen.',
+        cancelBookingBtn: 'Cancel Booking',
+        bookingAddedToast: 'Booking added to My Bookings.',
+        bookingCancelledToast: 'Booking cancelled.',
+        currency: 'AED',
+        typeRegular: 'Regular Booking',
+        typeUrgent: 'Urgent Booking',
+        statusConfirmed: 'Confirmed',
+        statusDispatched: 'Dispatched'
+      }
+    };
+
+    const state = {
+      lang: 'ar',
+      activeTab: 'home',
+      bookings: [
+        {
+          id: 'BK-1042',
+          kind: 'regular',
+          serviceId: 'ac',
+          date: '2026-12-08',
+          slotLabel: { ar: '09:00 ص - 11:30 ص', en: '09:00 AM - 11:30 AM' },
+          price: 140
+        }
+      ],
+      notifications: [
+        {
+          id: 'N1',
+          unread: true,
+          ar: 'تم تأكيد فحص التكييف المجدول بتاريخ 2026-12-08.',
+          en: 'Scheduled AC service on 2026-12-08 is confirmed.'
+        },
+        {
+          id: 'N2',
+          unread: true,
+          ar: 'المزودون المرخّصون متاحون للحجز المستعجل اليوم.',
+          en: 'Licensed providers are available for urgent booking today.'
+        }
+      ]
+    };
+
+    const dom = {
+      body: document.body,
+      langToggleBtn: document.getElementById('langToggleBtn'),
+      notifBellBtn: document.getElementById('notifBellBtn'),
+      notifBadge: document.getElementById('notifBadge'),
+      greetingSub: document.getElementById('greetingSub'),
+      greetingName: document.getElementById('greetingName'),
+      mainHeading: document.getElementById('mainHeading'),
+      regularBookingCard: document.getElementById('regularBookingCard'),
+      regularCardTitle: document.getElementById('regularCardTitle'),
+      regularCardSubtitle: document.getElementById('regularCardSubtitle'),
+      urgentBookingCard: document.getElementById('urgentBookingCard'),
+      urgentCardTitle: document.getElementById('urgentCardTitle'),
+      urgentCardSubtitle: document.getElementById('urgentCardSubtitle'),
+      trustBannerText: document.getElementById('trustBannerText'),
+      homeTabView: document.getElementById('homeTabView'),
+      bookingsTabView: document.getElementById('bookingsTabView'),
+      accountTabView: document.getElementById('accountTabView'),
+      bookingsHeading: document.getElementById('bookingsHeading'),
+      quickBookFromListBtn: document.getElementById('quickBookFromListBtn'),
+      bookingsListContainer: document.getElementById('bookingsListContainer'),
+      accountHeading: document.getElementById('accountHeading'),
+      profileNameDisplay: document.getElementById('profileNameDisplay'),
+      profileLocationDisplay: document.getElementById('profileLocationDisplay'),
+      lblAccountPhone: document.getElementById('lblAccountPhone'),
+      lblAccountCoverage: document.getElementById('lblAccountCoverage'),
+      valAccountCoverage: document.getElementById('valAccountCoverage'),
+      accountBackHomeBtn: document.getElementById('accountBackHomeBtn'),
+      navHomeBtn: document.getElementById('navHomeBtn'),
+      navBookingsBtn: document.getElementById('navBookingsBtn'),
+      navAccountBtn: document.getElementById('navAccountBtn'),
+      navHomeLabel: document.getElementById('navHomeLabel'),
+      navBookingsLabel: document.getElementById('navBookingsLabel'),
+      navAccountLabel: document.getElementById('navAccountLabel'),
+      bookingsNavBadge: document.getElementById('bookingsNavBadge'),
+      toastBanner: document.getElementById('toastBanner'),
+      sheetBackdrop: document.getElementById('sheetBackdrop'),
+      sheetTitle: document.getElementById('sheetTitle'),
+      sheetSubtitle: document.getElementById('sheetSubtitle'),
+      sheetContent: document.getElementById('sheetContent'),
+      closeSheetBtn: document.getElementById('closeSheetBtn')
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      dom.toastBanner.textContent = msg;
+      dom.toastBanner.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      dom.toastBanner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        dom.toastBanner.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateBadges() {
+      const unreadCount = state.notifications.filter((n) => n.unread).length;
+      if (unreadCount > 0) {
+        dom.notifBadge.textContent = String(unreadCount);
+        dom.notifBadge.classList.remove('hidden');
+      } else {
+        dom.notifBadge.classList.add('hidden');
+      }
+
+      const count = state.bookings.length;
+      if (count > 0) {
+        dom.bookingsNavBadge.textContent = String(count);
+        dom.bookingsNavBadge.classList.remove('hidden');
+        dom.bookingsNavBadge.classList.add('flex');
+      } else {
+        dom.bookingsNavBadge.classList.add('hidden');
+        dom.bookingsNavBadge.classList.remove('flex');
+      }
+    }
+
+    function setActiveNavStyle(btn, active) {
+      const wrap = btn.querySelector('.nav-icon-wrap');
+      const label = btn.querySelector('span:last-child');
+      if (active) {
+        btn.classList.remove('text-[#7A7463]');
+        btn.classList.add('text-[#145342]');
+        wrap.classList.add('bg-[#DCEAE5]');
+        label.classList.remove('font-semibold');
+        label.classList.add('font-extrabold');
+      } else {
+        btn.classList.remove('text-[#145342]');
+        btn.classList.add('text-[#7A7463]');
+        wrap.classList.remove('bg-[#DCEAE5]');
+        label.classList.remove('font-extrabold');
+        label.classList.add('font-semibold');
+      }
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      dom.homeTabView.classList.toggle('hidden', tabName !== 'home');
+      dom.bookingsTabView.classList.toggle('hidden', tabName !== 'bookings');
+      dom.accountTabView.classList.toggle('hidden', tabName !== 'account');
+
+      setActiveNavStyle(dom.navHomeBtn, tabName === 'home');
+      setActiveNavStyle(dom.navBookingsBtn, tabName === 'bookings');
+      setActiveNavStyle(dom.navAccountBtn, tabName === 'account');
+
+      if (tabName === 'bookings') {
+        renderBookingsList();
+      }
+    }
+
+    function renderBookingsList() {
+      const t = UI_COPY[state.lang];
+      if (state.bookings.length === 0) {
+        dom.bookingsListContainer.innerHTML = `
+          <div class="rounded-[22px] bg-[#F8F5EE] border border-[#CFC6B4] p-6 text-center space-y-1.5">
+            <p class="font-extrabold text-[15px] text-[#132A24]">${t.noBookingsTitle}</p>
+            <p class="text-[13px] text-[#7A7463]">${t.noBookingsDesc}</p>
+          </div>
+        `;
+        return;
+      }
+
+      dom.bookingsListContainer.innerHTML = state.bookings
+        .map((bk) => {
+          const svc = SERVICES.find((s) => s.id === bk.serviceId) || SERVICES[0];
+          const isUrgent = bk.kind === 'urgent';
+          const badgeCls = isUrgent
+            ? 'bg-[#E5A124]/25 text-[#132A24]'
+            : 'bg-[#DCEAE5] text-[#145342]';
+          const typeLabel = isUrgent ? t.typeUrgent : t.typeRegular;
+          const statusLabel = isUrgent ? t.statusDispatched : t.statusConfirmed;
+
+          return `
+            <div class="rounded-[20px] bg-[#F8F5EE] border border-[#CFC6B4] p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11.5px] font-extrabold ${badgeCls}">${typeLabel}</span>
+                <span class="text-[12px] font-bold text-[#7A7463]">${escapeHtml(bk.id)} • ${statusLabel}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-extrabold text-[15.5px] text-[#132A24]">${state.lang === 'ar' ? svc.ar : svc.en}</p>
+                <p class="font-extrabold text-[14px] text-[#145342]">${bk.price} ${t.currency}</p>
+              </div>
+              <p class="text-[12.5px] text-[#7A7463]">
+                ${escapeHtml(bk.date)} • ${escapeHtml(bk.slotLabel[state.lang])}
+              </p>
+              <div class="pt-1 flex justify-end">
+                <button
+                  type="button"
+                  data-cancel-id="${escapeHtml(bk.id)}"
+                  class="cancel-booking-btn text-[12px] font-bold text-[#B42318] hover:underline cursor-pointer"
+                >
+                  ${t.cancelBookingBtn}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      dom.bookingsListContainer.querySelectorAll('.cancel-booking-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-cancel-id');
+          state.bookings = state.bookings.filter((b) => b.id !== id);
+          updateBadges();
+          renderBookingsList();
+          showToast(UI_COPY[state.lang].bookingCancelledToast);
+        });
+      });
+    }
+
+    function openSheet() {
+      dom.sheetBackdrop.classList.remove('hidden');
+      dom.sheetBackdrop.classList.add('flex');
+    }
+
+    function closeSheet() {
+      dom.sheetBackdrop.classList.add('hidden');
+      dom.sheetBackdrop.classList.remove('flex');
+    }
+
+    function openRegularBookingSheet() {
+      const t = UI_COPY[state.lang];
+      dom.sheetTitle.textContent = t.regSheetTitle;
+      dom.sheetSubtitle.textContent = t.regSheetSub;
+
+      let chosenService = SERVICES[0].id;
+      let chosenDate = '2026-12-09';
+      let chosenSlot = TIME_SLOTS[0].id;
+
+      function computePrice() {
+        const svc = SERVICES.find((s) => s.id === chosenService) || SERVICES[0];
+        return svc.basePrice;
+      }
+
+      dom.sheetContent.innerHTML = `
+        <div>
+          <label class="block text-[12.5px] font-bold text-[#132A24] mb-1">${t.lblService}</label>
+          <select id="regServiceSelect" class="w-full h-11 px-3.5 rounded-[14px] bg-[#F8F5EE] border border-[#CFC6B4] text-[14px] font-bold text-[#132A24]">
+            ${SERVICES.map((s) => `<option value="${s.id}">${state.lang === 'ar' ? s.ar : s.en} (${s.basePrice} ${t.currency})</option>`).join('')}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-bold text-[#132A24] mb-1">${t.lblDate}</label>
+          <input id="regDateInput" type="date" value="${chosenDate}" class="w-full h-11 px-3.5 rounded-[14px] bg-[#F8F5EE] border border-[#CFC6B4] text-[14px] font-semibold text-[#132A24]" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-bold text-[#132A24] mb-1.5">${t.lblTime}</label>
+          <div class="grid grid-cols-1 gap-2" id="regSlotsGroup">
+            ${TIME_SLOTS.map(
+              (sl, idx) => `
+              <button
+                type="button"
+                data-slot-id="${sl.id}"
+                class="reg-slot-btn w-full py-2.5 px-3.5 rounded-[14px] border text-start text-[13px] font-bold transition cursor-pointer ${
+                  idx === 0
+                    ? 'bg-[#145342] text-white border-[#145342]'
+                    : 'bg-[#F8F5EE] text-[#132A24] border-[#CFC6B4]'
+                }"
+              >
+                ${state.lang === 'ar' ? sl.ar : sl.en}
+              </button>
+            `
+            ).join('')}
+          </div>
+        </div>
+
+        <div class="pt-1 flex items-center justify-between text-[13.5px] font-bold">
+          <span class="text-[#7A7463]">${t.currency}</span>
+          <span id="regTotalPrice" class="text-[17px] font-extrabold text-[#132A24]">${computePrice()} ${t.currency}</span>
+        </div>
+
+        <button
+          id="confirmRegBookingBtn"
+          type="button"
+          class="w-full h-12 rounded-[16px] bg-[#E5A124] hover:bg-[#D49118] text-[#132A24] text-[15px] font-extrabold transition cursor-pointer"
+        >
+          ${t.confirmRegularBtn}
+        </button>
+      `;
+
+      const svcSelect = document.getElementById('regServiceSelect');
+      const dateInput = document.getElementById('regDateInput');
+      const priceEl = document.getElementById('regTotalPrice');
+
+      svcSelect.addEventListener('change', (e) => {
+        chosenService = e.target.value;
+        priceEl.textContent = `${computePrice()} ${t.currency}`;
+      });
+
+      dateInput.addEventListener('change', (e) => {
+        if (e.target.value) chosenDate = e.target.value;
+      });
+
+      document.querySelectorAll('.reg-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          chosenSlot = btn.getAttribute('data-slot-id');
+          document.querySelectorAll('.reg-slot-btn').forEach((b) => {
+            b.className = 'reg-slot-btn w-full py-2.5 px-3.5 rounded-[14px] border text-start text-[13px] font-bold transition cursor-pointer bg-[#F8F5EE] text-[#132A24] border-[#CFC6B4]';
+          });
+          btn.className = 'reg-slot-btn w-full py-2.5 px-3.5 rounded-[14px] border text-start text-[13px] font-bold transition cursor-pointer bg-[#145342] text-white border-[#145342]';
+        });
+      });
+
+      document.getElementById('confirmRegBookingBtn').addEventListener('click', () => {
+        const slotObj = TIME_SLOTS.find((s) => s.id === chosenSlot) || TIME_SLOTS[0];
+        state.bookings.unshift({
+          id: `BK-${Math.floor(1050 + Math.random() * 8900)}`,
+          kind: 'regular',
+          serviceId: chosenService,
+          date: chosenDate,
+          slotLabel: { ar: slotObj.ar, en: slotObj.en },
+          price: computePrice()
+        });
+        updateBadges();
+        closeSheet();
+        switchTab('bookings');
+        showToast(t.bookingAddedToast);
+      });
+
+      openSheet();
+    }
+
+    function openUrgentBookingSheet() {
+      const t = UI_COPY[state.lang];
+      dom.sheetTitle.textContent = t.urgSheetTitle;
+      dom.sheetSubtitle.textContent = t.urgSheetSub;
+
+      let chosenService = SERVICES[0].id;
+      let chosenWindow = URGENT_WINDOWS[1].id;
+
+      function calcUrgentTotal() {
+        const svc = SERVICES.find((s) => s.id === chosenService) || SERVICES[0];
+        const win = URGENT_WINDOWS.find((w) => w.id === chosenWindow) || URGENT_WINDOWS[1];
+        return svc.basePrice + win.extra;
+      }
+
+      dom.sheetContent.innerHTML = `
+        <div class="rounded-[16px] bg-[#DCEAE5]/75 border border-[#145342]/20 p-3.5 space-y-1">
+          <p class="text-[13.5px] font-extrabold text-[#145342]">${t.urgentNoteTitle}</p>
+          <p class="text-[12.5px] text-[#132A24]/85 leading-relaxed">${t.urgentNoteBody}</p>
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-bold text-[#132A24] mb-1">${t.lblService}</label>
+          <select id="urgServiceSelect" class="w-full h-11 px-3.5 rounded-[14px] bg-[#F8F5EE] border border-[#CFC6B4] text-[14px] font-bold text-[#132A24]">
+            ${SERVICES.map((s) => `<option value="${s.id}">${state.lang === 'ar' ? s.ar : s.en} (${s.basePrice} ${t.currency})</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="space-y-2">
+          ${URGENT_WINDOWS.map(
+            (w) => `
+            <button
+              type="button"
+              data-win-id="${w.id}"
+              class="urg-win-btn w-full py-2.5 px-3.5 rounded-[14px] border flex items-center justify-between text-[13px] font-bold transition cursor-pointer ${
+                w.id === chosenWindow
+                  ? 'bg-[#145342] text-white border-[#145342]'
+                  : 'bg-[#F8F5EE] text-[#132A24] border-[#CFC6B4]'
+              }"
+            >
+              <span>${state.lang === 'ar' ? w.ar : w.en}</span>
+              <span>+${w.extra} ${t.currency}</span>
+            </button>
+          `
+          ).join('')}
+        </div>
+
+        <div class="pt-1 flex items-center justify-between">
+          <span class="text-[13px] font-semibold text-[#7A7463]">${t.typeUrgent}</span>
+          <span id="urgTotalPrice" class="text-[17px] font-extrabold text-[#132A24]">${calcUrgentTotal()} ${t.currency}</span>
+        </div>
+
+        <button
+          id="confirmUrgBookingBtn"
+          type="button"
+          class="w-full h-12 rounded-[16px] bg-[#E5A124] hover:bg-[#D49118] text-[#132A24] text-[15px] font-extrabold transition cursor-pointer"
+        >
+          ${t.confirmUrgentBtn}
+        </button>
+      `;
+
+      const svcSelect = document.getElementById('urgServiceSelect');
+      const priceEl = document.getElementById('urgTotalPrice');
+
+      svcSelect.addEventListener('change', (e) => {
+        chosenService = e.target.value;
+        priceEl.textContent = `${calcUrgentTotal()} ${t.currency}`;
+      });
+
+      document.querySelectorAll('.urg-win-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          chosenWindow = btn.getAttribute('data-win-id');
+          document.querySelectorAll('.urg-win-btn').forEach((b) => {
+            b.className = 'urg-win-btn w-full py-2.5 px-3.5 rounded-[14px] border flex items-center justify-between text-[13px] font-bold transition cursor-pointer bg-[#F8F5EE] text-[#132A24] border-[#CFC6B4]';
+          });
+          btn.className = 'urg-win-btn w-full py-2.5 px-3.5 rounded-[14px] border flex items-center justify-between text-[13px] font-bold transition cursor-pointer bg-[#145342] text-white border-[#145342]';
+          priceEl.textContent = `${calcUrgentTotal()} ${t.currency}`;
+        });
+      });
+
+      document.getElementById('confirmUrgBookingBtn').addEventListener('click', () => {
+        const winObj = URGENT_WINDOWS.find((w) => w.id === chosenWindow) || URGENT_WINDOWS[1];
+        const todayStr = new Date().toISOString().slice(0, 10);
+        state.bookings.unshift({
+          id: `UG-${Math.floor(1050 + Math.random() * 8900)}`,
+          kind: 'urgent',
+          serviceId: chosenService,
+          date: todayStr,
+          slotLabel: { ar: winObj.ar, en: winObj.en },
+          price: calcUrgentTotal()
+        });
+        updateBadges();
+        closeSheet();
+        switchTab('bookings');
+        showToast(t.bookingAddedToast);
+      });
+
+      openSheet();
+    }
+
+    function openNotificationsSheet() {
+      const t = UI_COPY[state.lang];
+      dom.sheetTitle.textContent = t.notifSheetTitle;
+      dom.sheetSubtitle.textContent = t.notifSheetSub;
+
+      dom.sheetContent.innerHTML = `
+        <div class="space-y-2.5">
+          ${state.notifications
+            .map(
+              (n) => `
+              <div class="rounded-[16px] p-3.5 border ${
+                n.unread ? 'bg-[#F8F5EE] border-[#E5A124]' : 'bg-[#F8F5EE]/70 border-[#E5DEC9]'
+              }">
+                <p class="text-[13px] font-semibold text-[#132A24] leading-relaxed">${escapeHtml(n[state.lang])}</p>
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+        <button
+          id="markAllReadBtn"
+          type="button"
+          class="w-full h-11 rounded-[15px] bg-[#F8F5EE] border border-[#CFC6B4] hover:bg-[#EFE9DA] text-[#132A24] text-[13.5px] font-bold transition cursor-pointer"
+        >
+          ${t.markAllReadBtn}
+        </button>
+      `;
+
+      document.getElementById('markAllReadBtn').addEventListener('click', () => {
+        state.notifications.forEach((n) => {
+          n.unread = false;
+        });
+        updateBadges();
+        closeSheet();
+      });
+
+      openSheet();
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang === 'en' ? 'en' : 'ar';
+      const t = UI_COPY[state.lang];
+
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.docTitle;
+      dom.body.classList.toggle('en-ui', state.lang === 'en');
+
+      const headingCls = state.lang === 'en' ? 'heading-en' : 'heading-ar';
+      dom.greetingName.className = `${headingCls} text-[24px] leading-tight text-[#132A24] mt-0.5`;
+      dom.mainHeading.className = `${headingCls} text-[29px] leading-[1.28] text-[#132A24] mb-4`;
+      dom.regularCardTitle.className = `${headingCls} text-[23px] leading-snug text-white`;
+      dom.urgentCardTitle.className = `${headingCls} text-[23px] leading-snug text-[#132A24]`;
+      dom.bookingsHeading.className = `${headingCls} text-[26px] text-[#132A24]`;
+      dom.accountHeading.className = `${headingCls} text-[26px] text-[#132A24]`;
+
+      dom.langToggleBtn.textContent = t.toggleLabel;
+      dom.notifBellBtn.setAttribute('aria-label', t.bellAria);
+      dom.greetingSub.textContent = t.greetingSub;
+      dom.greetingName.textContent = t.greetingName;
+      dom.mainHeading.textContent = t.mainHeading;
+      dom.regularCardTitle.textContent = t.regularTitle;
+      dom.regularCardSubtitle.textContent = t.regularSub;
+      dom.urgentCardTitle.textContent = t.urgentTitle;
+      dom.urgentCardSubtitle.textContent = t.urgentSub;
+      dom.trustBannerText.textContent = t.trustText;
+
+      dom.navAccountLabel.textContent = t.navAccount;
+      dom.navBookingsLabel.textContent = t.navBookings;
+      dom.navHomeLabel.textContent = t.navHome;
+
+      dom.bookingsHeading.textContent = t.bookingsHeading;
+      dom.quickBookFromListBtn.textContent = t.quickBookBtn;
+
+      dom.accountHeading.textContent = t.accountHeading;
+      dom.profileNameDisplay.textContent = t.profileName;
+      dom.profileLocationDisplay.textContent = t.profileLocation;
+      dom.lblAccountPhone.textContent = t.lblPhone;
+      dom.lblAccountCoverage.textContent = t.lblCoverage;
+      dom.valAccountCoverage.textContent = t.valCoverage;
+      dom.accountBackHomeBtn.textContent = t.backHomeBtn;
+
+      if (state.activeTab === 'bookings') {
+        renderBookingsList();
+      }
+    }
+
+    // Event Listeners
+    dom.langToggleBtn.addEventListener('click', () => {
+      applyLanguage(state.lang === 'ar' ? 'en' : 'ar');
+    });
+
+    dom.notifBellBtn.addEventListener('click', openNotificationsSheet);
+    dom.regularBookingCard.addEventListener('click', openRegularBookingSheet);
+    dom.urgentBookingCard.addEventListener('click', openUrgentBookingSheet);
+    dom.quickBookFromListBtn.addEventListener('click', openRegularBookingSheet);
+    dom.accountBackHomeBtn.addEventListener('click', () => switchTab('home'));
+
+    dom.navHomeBtn.addEventListener('click', () => switchTab('home'));
+    dom.navBookingsBtn.addEventListener('click', () => switchTab('bookings'));
+    dom.navAccountBtn.addEventListener('click', () => switchTab('account'));
+
+    dom.closeSheetBtn.addEventListener('click', closeSheet);
+    dom.sheetBackdrop.addEventListener('click', (e) => {
+      if (e.target === dom.sheetBackdrop) closeSheet();
+    });
+
+    // Initialize
+    updateBadges();
+    applyLanguage('ar');
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

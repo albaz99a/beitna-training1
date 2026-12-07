@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — تنظيف عميق (طلب BT-20418)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Active Order Detail v2 Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #DDE0E2;
+      --bg-canvas: #F3EFE4;
+      --bg-card: #F8F5EE;
+      --bg-card-hover: #F4F0E5;
+      --bg-back-btn: #EFE9DC;
+      --bg-chat-box: #EAE2D0;
+      --bg-bubble-out: #144E3A;
+      --bg-bubble-in: #F8F5EE;
+      --bg-upload-mint: #E5EFEA;
+      --bg-upload-mint-hover: #DAE8E1;
+      --bg-badge-ok: #DCEAE4;
+      --bg-badge-warn: #F7E7BD;
+
+      --ink-title: #143D2E;
+      --ink-forest: #144E3A;
+      --ink-primary: #1E2421;
+      --ink-muted: #7B746A;
+      --ink-warn: #6B4707;
+      --ink-white: #FFFFFF;
+
+      --border-lang-pill: #8A8168;
+      --border-card: #CFC6B4;
+      --border-divider: #E2DACB;
+      --border-dashed-mint: #2E6F58;
+
+      --cta-amber: #EFA528;
+      --cta-amber-hover: #DC9216;
+
+      --frame-shadow: 0 22px 54px rgba(20, 61, 46, 0.14);
+      --card-shadow: 0 4px 14px rgba(30, 36, 33, 0.035);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered Mobile Container (max-width: 430px, min-height: 100vh)
+    ========================================================================= */
+    .active-order-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      padding: 20px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    @media (min-width: 460px) {
+      body {
+        padding: 18px 12px;
+        align-items: flex-start;
+      }
+
+      .active-order-frame {
+        min-height: 880px;
+        border-radius: 28px;
+        border: 1px solid var(--border-card);
+        box-shadow: var(--frame-shadow);
+      }
+    }
+
+    .active-order-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================================
+       Top Bar Row:
+       In RTL: left pill toggle ("English"), right circular back button (44x44).
+       In LTR: left circular back button (44x44), right pill toggle ("العربية").
+       Using flex-direction: row-reverse matches the visual layout in RTL and flips in LTR.
+    ========================================================================= */
+    .top-header-row {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-lang-pill);
+      border-radius: 999px;
+      padding: 7px 19px;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--ink-forest);
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .back-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-back-btn);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-card);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--ink-forest);
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* =========================================================================
+       Header Block ("تنظيف عميق" & "طلب BT-20418")
+    ========================================================================= */
+    .order-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: start;
+    }
+
+    .order-main-title {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink-title);
+      line-height: 1.28;
+    }
+
+    .order-sub-code {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* =========================================================================
+       Summary & Payout Card (#F8F5EE, border-radius: 20px, 1px solid #CFC6B4)
+    ========================================================================= */
+    .summary-payout-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .summary-key {
+      color: var(--ink-muted);
+      font-weight: 600;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .summary-val {
+      color: var(--ink-primary);
+      font-weight: 800;
+      line-height: 1.4;
+      text-align: end;
+    }
+
+    .summary-divider {
+      height: 1px;
+      background-color: var(--border-divider);
+      margin: 2px 0;
+    }
+
+    .payout-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 2px;
+    }
+
+    .payout-total-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .payout-total-val {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      line-height: 1.35;
+      text-align: end;
+    }
+
+    /* =========================================================================
+       Client Chat Section ("المحادثة مع العميل")
+    ========================================================================= */
+    .chat-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      text-align: start;
+    }
+
+    .chat-heading svg {
+      color: var(--ink-forest);
+      flex-shrink: 0;
+    }
+
+    .chat-panel {
+      background-color: var(--bg-chat-box);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-inline-end: 2px;
+    }
+
+    .message-bubble {
+      max-width: 82%;
+      border-radius: 18px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Outgoing provider message: aligned to start (right in RTL, left in LTR) */
+    .message-bubble.is-outgoing {
+      align-self: flex-start;
+      background-color: var(--bg-bubble-out);
+      color: var(--ink-white);
+      text-align: start;
+    }
+
+    /* Incoming client message: aligned to end (left in RTL, right in LTR) */
+    .message-bubble.is-incoming {
+      align-self: flex-end;
+      background-color: var(--bg-bubble-in);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-divider);
+      text-align: start;
+    }
+
+    .chat-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .send-msg-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: none;
+      background-color: var(--cta-amber);
+      color: var(--ink-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .send-msg-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .send-msg-btn:active {
+      transform: scale(0.96);
+    }
+
+    .chat-text-field {
+      flex: 1;
+      height: 46px;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-divider);
+      border-radius: 14px;
+      padding: 0 14px;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .chat-text-field::placeholder {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .chat-text-field:focus {
+      border-color: var(--ink-forest);
+      background-color: var(--ink-white);
+    }
+
+    /* =========================================================================
+       Completion Sheet Section ("ورقة الإتمام")
+    ========================================================================= */
+    .completion-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: start;
+    }
+
+    .completion-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .completion-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.48;
+      margin-bottom: 4px;
+    }
+
+    .upload-dashed-btn {
+      width: 100%;
+      background-color: var(--bg-upload-mint);
+      color: var(--ink-forest);
+      border: 1.5px dashed var(--border-dashed-mint);
+      border-radius: 18px;
+      padding: 16px;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .upload-dashed-btn:hover {
+      background-color: var(--bg-upload-mint-hover);
+    }
+
+    .upload-dashed-btn:active {
+      transform: scale(0.992);
+    }
+
+    .file-attachment-card {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dashed-mint);
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-top: 4px;
+    }
+
+    .file-attachment-card.is-visible {
+      display: flex;
+    }
+
+    .file-attachment-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .file-attachment-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      direction: ltr;
+      text-align: start;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-attachment-status {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .file-attachment-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .small-pill-btn {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .small-pill-btn:hover {
+      background-color: #e9e2d2;
+    }
+
+    /* =========================================================================
+       Bottom Primary CTA ("إنهاء الطلب" in #EFA528, border-radius: 16px, padding: 16px)
+    ========================================================================= */
+    .bottom-cta-wrap {
+      padding-top: 4px;
+    }
+
+    .complete-order-btn {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-primary);
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(239, 165, 40, 0.25);
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .complete-order-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .complete-order-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      width: calc(100% - 36px);
+      max-width: 394px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(20, 78, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Modal Sheets (Upload Options & Order Completion Confirmation)
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 61, 46, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 416px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(20, 61, 46, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-card);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-title);
+    }
+
+    .sheet-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 3px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-badge.is-ok {
+      background-color: var(--bg-badge-ok);
+      color: var(--ink-forest);
+    }
+
+    .sheet-badge.is-warn {
+      background-color: var(--bg-badge-warn);
+      color: var(--ink-warn);
+    }
+
+    .sheet-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .sheet-summary-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-divider);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-summary-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .sheet-k {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .sheet-v {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sheet-secondary-btn {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-secondary-btn:hover {
+      background-color: #ebe4d5;
+    }
+  </style>
+</head>
+<body>
+  <main class="active-order-frame" id="baytnaActiveOrderV2">
+    <div class="active-order-stack">
+      <!-- Top Bar: Left Language Pill ("English") & Right Circular Back Button -->
+      <header class="top-header-row">
+        <button type="button" class="lang-pill-btn" id="langToggleBtn">English</button>
+
+        <button type="button" class="back-circle-btn" id="backCircleBtn" aria-label="رجوع">
+          <svg id="backChevronSvg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Header Block: "تنظيف عميق" & "طلب BT-20418" -->
+      <div class="order-title-group">
+        <h1 class="order-main-title" id="orderMainTitle">تنظيف عميق</h1>
+        <p class="order-sub-code" id="orderSubCode">طلب BT-20418</p>
+      </div>
+
+      <!-- Summary & Payout Card -->
+      <section class="summary-payout-card" id="summaryPayoutCard" aria-label="ملخص الطلب والمستحقات"></section>
+
+      <!-- Client Chat Section -->
+      <section class="chat-block" aria-label="المحادثة مع العميل">
+        <div class="chat-heading">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span id="chatHeadingText">المحادثة مع العميل</span>
+        </div>
+
+        <div class="chat-panel">
+          <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+
+          <form class="chat-input-row" id="chatForm">
+            <button type="submit" class="send-msg-btn" id="sendMsgBtn" aria-label="إرسال رسالة">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <input
+              type="text"
+              class="chat-text-field"
+              id="chatTextField"
+              placeholder="اكتب رسالة"
+              autocomplete="off"
+            />
+          </form>
+        </div>
+      </section>
+
+      <!-- Completion Sheet Section -->
+      <section class="completion-block" aria-label="ورقة الإتمام">
+        <h2 class="completion-title" id="completionTitle">ورقة الإتمام</h2>
+        <p class="completion-desc" id="completionDesc">بعد الانتهاء يوقّع العميل الورقة. ارفع نسخة منها هنا.</p>
+
+        <input type="file" id="signedSheetInput" accept=".pdf,image/*" style="display: none;" />
+
+        <button type="button" class="upload-dashed-btn" id="uploadSheetBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span id="uploadSheetLabel">رفع الورقة الموقّعة</span>
+        </button>
+
+        <div class="file-attachment-card" id="fileAttachmentCard">
+          <div class="file-attachment-meta">
+            <span class="file-attachment-name" id="fileAttachmentName"></span>
+            <span class="file-attachment-status" id="fileAttachmentStatus"></span>
+          </div>
+          <div class="file-attachment-actions">
+            <button type="button" class="small-pill-btn" id="replaceAttachmentBtn"></button>
+            <button type="button" class="small-pill-btn" id="removeAttachmentBtn"></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Primary CTA -->
+    <div class="bottom-cta-wrap">
+      <button type="button" class="complete-order-btn" id="completeOrderBtn">إنهاء الطلب</button>
+    </div>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Upload Source Modal Sheet -->
+  <div class="sheet-backdrop" id="uploadSheetModal" role="dialog" aria-modal="true" aria-labelledby="uploadSheetModalTitle">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-header-row">
+        <h2 class="sheet-title" id="uploadSheetModalTitle"></h2>
+        <span class="sheet-badge is-ok" id="uploadSheetModalPill"></span>
+      </div>
+      <p class="sheet-desc" id="uploadSheetModalDesc"></p>
+
+      <div class="sheet-actions">
+        <button type="button" class="complete-order-btn" id="pickFromDeviceBtn"></button>
+        <button type="button" class="sheet-secondary-btn" id="attachSampleBtn"></button>
+        <button type="button" class="sheet-secondary-btn" id="closeUploadModalBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Order Confirmation Modal Sheet -->
+  <div class="sheet-backdrop" id="completeOrderModal" role="dialog" aria-modal="true" aria-labelledby="completeModalTitle">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-header-row">
+        <h2 class="sheet-title" id="completeModalTitle"></h2>
+        <span class="sheet-badge" id="completeModalPill"></span>
+      </div>
+      <p class="sheet-desc" id="completeModalDesc"></p>
+
+      <div class="sheet-summary-box" id="completeSummaryRows"></div>
+
+      <div class="sheet-actions" id="completeModalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_CHAT = [
+      {
+        id: "msg-1",
+        sender: "outgoing",
+        text: { ar: "وصلنا إلى البناية.", en: "We arrived at the building." }
+      },
+      {
+        id: "msg-2",
+        sender: "incoming",
+        text: { ar: "تفضلوا، الدور الثالث.", en: "Please come up, third floor." }
+      }
+    ];
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        docTitle: "بيتنا — تنظيف عميق (طلب BT-20418)",
+        langBtn: "English",
+        langToast: "تم التبديل إلى العربية (RTL).",
+        backLabel: "رجوع",
+        backToast: "العودة إلى قائمة الطلبات النشطة.",
+        mainTitle: "تنظيف عميق",
+        subCode: "طلب BT-20418",
+        lblClient: "العميل",
+        valClient: "أحمد محمد",
+        lblAddress: "العنوان",
+        valAddress: "بناية 12، شقة 304",
+        lblSchedule: "الموعد",
+        valSchedule: "الاثنين 7 - 10:00 ص",
+        lblYourPrice: "سعرك",
+        valYourPrice: "180 د.إ",
+        lblCommission: "عمولة بيتنا 25%",
+        valCommission: "45- د.إ",
+        lblNetPayout: "صافي مستحقاتك",
+        valNetPayout: "135 د.إ",
+        chatHeading: "المحادثة مع العميل",
+        chatPlaceholder: "اكتب رسالة",
+        sendLabel: "إرسال رسالة",
+        clientReply: "شكراً لكم، نحن في انتظاركم في الشقة 304.",
+        completionTitle: "ورقة الإتمام",
+        completionDesc: "بعد الانتهاء يوقّع العميل الورقة. ارفع نسخة منها هنا.",
+        uploadSheetBtn: "رفع الورقة الموقّعة",
+        replaceBtn: "تغيير",
+        removeBtn: "إزالة",
+        attachedStatus: "تم إرفاق النسخة الموقّعة",
+        sampleFileName: "signed-sheet-BT-20418.pdf",
+        removedToast: "تمت إزالة الملف المرفق.",
+        uploadModalTitle: "رفع الورقة الموقّعة",
+        uploadModalPill: "طلب BT-20418",
+        uploadModalDesc: "اختر ملفاً من جهازك أو أرفق نموذج ورقة إتمام موقّعة للمعاينة.",
+        pickDeviceBtn: "اختيار ملف من الجهاز (PDF / صورة)",
+        attachSampleBtn: "إرفاق نموذج ورقة موقّعة (signed-sheet-BT-20418.pdf)",
+        cancelBtn: "إلغاء",
+        attachedToast: (name) => `تم إرفاق الملف: ${name}`,
+        completeOrderBtn: "إنهاء الطلب",
+        completedOrderLabel: "تم إنهاء الطلب",
+        warnTitle: "ورقة الإتمام غير مرفقة بعد",
+        warnPill: "تنبيه",
+        warnDesc: "لم تقم برفع نسخة من ورقة الإتمام الموقّعة بعد. يمكنك إرفاقها الآن أو تأكيد إنهاء الطلب.",
+        uploadNowBtn: "رفع الورقة الموقّعة الآن",
+        confirmAnywayBtn: "تأكيد إنهاء الطلب",
+        readyTitle: "تأكيد إنهاء الطلب BT-20418",
+        readyPill: "جاهز للإنهاء",
+        readyDesc: "ورقة الإتمام جاهزة؛ عند التأكيد ستُضاف مستحقاتك بعد فترة الضمان.",
+        lblSheet: "ورقة الإتمام",
+        valSheetAttached: (name) => `مرفقة (${name})`,
+        valSheetMissing: "غير مرفقة",
+        confirmCompleteBtn: "تأكيد إنهاء الطلب",
+        completedToast: "تم إنهاء طلب «تنظيف عميق» (BT-20418) — صافي مستحقاتك 135 د.إ."
+      },
+      en: {
+        dir: "ltr",
+        docTitle: "Baytna — Deep Cleaning (Order BT-20418)",
+        langBtn: "العربية",
+        langToast: "Switched to English (LTR).",
+        backLabel: "Back",
+        backToast: "Returning to Active Orders.",
+        mainTitle: "Deep Cleaning",
+        subCode: "Order BT-20418",
+        lblClient: "Client",
+        valClient: "Ahmed Mohammed",
+        lblAddress: "Address",
+        valAddress: "Building 12, Apt 304",
+        lblSchedule: "Schedule",
+        valSchedule: "Mon 7 - 10:00 AM",
+        lblYourPrice: "Your Price",
+        valYourPrice: "180 AED",
+        lblCommission: "Baytna Commission 25%",
+        valCommission: "-45 AED",
+        lblNetPayout: "Your Net Payout",
+        valNetPayout: "135 AED",
+        chatHeading: "Chat with Client",
+        chatPlaceholder: "Type a message",
+        sendLabel: "Send message",
+        clientReply: "Thank you, waiting for you at Apt 304.",
+        completionTitle: "Completion Sheet",
+        completionDesc: "After finishing, the client signs the sheet. Upload a copy here.",
+        uploadSheetBtn: "Upload Signed Sheet",
+        replaceBtn: "Replace",
+        removeBtn: "Remove",
+        attachedStatus: "Signed sheet attached",
+        sampleFileName: "signed-sheet-BT-20418.pdf",
+        removedToast: "Attached file removed.",
+        uploadModalTitle: "Upload Signed Sheet",
+        uploadModalPill: "Order BT-20418",
+        uploadModalDesc: "Choose a file from your device or attach a sample signed sheet for preview.",
+        pickDeviceBtn: "Choose File from Device (PDF / Image)",
+        attachSampleBtn: "Attach Sample Sheet (signed-sheet-BT-20418.pdf)",
+        cancelBtn: "Cancel",
+        attachedToast: (name) => `Attached file: ${name}`,
+        completeOrderBtn: "Complete Order",
+        completedOrderLabel: "Order Completed",
+        warnTitle: "Signed Sheet Not Attached Yet",
+        warnPill: "Notice",
+        warnDesc: "No signed completion sheet is attached yet. You can upload one now or confirm completion.",
+        uploadNowBtn: "Upload Signed Sheet Now",
+        confirmAnywayBtn: "Confirm Order Completion",
+        readyTitle: "Confirm Order BT-20418 Completion",
+        readyPill: "Ready",
+        readyDesc: "Signed sheet attached; your net payout will be available after the warranty period.",
+        lblSheet: "Completion Sheet",
+        valSheetAttached: (name) => `Attached (${name})`,
+        valSheetMissing: "Not attached",
+        confirmCompleteBtn: "Confirm Order Completion",
+        completedToast: "Order BT-20418 (Deep Cleaning) completed — Net payout: 135 AED."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      messages: INITIAL_CHAT.map((m) => ({ ...m })),
+      attachedFile: null, // { name: string, source: "device" | "sample" }
+      isCompleted: false,
+      replyTimer: null
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2700);
+    }
+
+    function renderSummaryCard() {
+      const c = COPY[state.lang];
+      document.getElementById("summaryPayoutCard").innerHTML = `
+        <div class="summary-row">
+          <span class="summary-key">${c.lblClient}</span>
+          <span class="summary-val">${c.valClient}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-key">${c.lblAddress}</span>
+          <span class="summary-val">${c.valAddress}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-key">${c.lblSchedule}</span>
+          <span class="summary-val">${c.valSchedule}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-key">${c.lblYourPrice}</span>
+          <span class="summary-val">${c.valYourPrice}</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row">
+          <span class="summary-key">${c.lblCommission}</span>
+          <span class="summary-val">${c.valCommission}</span>
+        </div>
+        <div class="payout-total-row">
+          <span class="payout-total-label">${c.lblNetPayout}</span>
+          <span class="payout-total-val">${c.valNetPayout}</span>
+        </div>
+      `;
+    }
+
+    function renderChatMessages() {
+      const logEl = document.getElementById("chatLog");
+      logEl.innerHTML = "";
+
+      state.messages.forEach((m) => {
+        const bubble = document.createElement("div");
+        const out = m.sender === "outgoing";
+        bubble.className = "message-bubble " + (out ? "is-outgoing" : "is-incoming");
+        bubble.textContent = typeof m.text === "string" ? m.text : m.text[state.lang] || m.text.ar;
+        logEl.appendChild(bubble);
+      });
+
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function renderAttachmentBar() {
+      const c = COPY[state.lang];
+      const card = document.getElementById("fileAttachmentCard");
+      document.getElementById("replaceAttachmentBtn").textContent = c.replaceBtn;
+      document.getElementById("removeAttachmentBtn").textContent = c.removeBtn;
+
+      if (state.attachedFile) {
+        card.classList.add("is-visible");
+        document.getElementById("fileAttachmentName").textContent = state.attachedFile.name;
+        document.getElementById("fileAttachmentStatus").textContent = c.attachedStatus;
+      } else {
+        card.classList.remove("is-visible");
+        document.getElementById("fileAttachmentName").textContent = "";
+        document.getElementById("fileAttachmentStatus").textContent = "";
+      }
+    }
+
+    function renderBackChevron() {
+      const svg = document.getElementById("backChevronSvg");
+      svg.innerHTML =
+        state.lang === "ar"
+          ? `<polyline points="15 18 9 12 15 6"></polyline>`
+          : `<polyline points="9 18 15 12 9 6"></polyline>`;
+      document.getElementById("backCircleBtn").setAttribute("aria-label", COPY[state.lang].backLabel);
+    }
+
+    function renderScreen() {
+      const c = COPY[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+      document.title = c.docTitle;
+
+      document.getElementById("langToggleBtn").textContent = c.langBtn;
+      document.getElementById("orderMainTitle").textContent = c.mainTitle;
+      document.getElementById("orderSubCode").textContent = c.subCode;
+      document.getElementById("chatHeadingText").textContent = c.chatHeading;
+
+      const field = document.getElementById("chatTextField");
+      field.placeholder = c.chatPlaceholder;
+      document.getElementById("sendMsgBtn").setAttribute("aria-label", c.sendLabel);
+
+      document.getElementById("completionTitle").textContent = c.completionTitle;
+      document.getElementById("completionDesc").textContent = c.completionDesc;
+      document.getElementById("uploadSheetLabel").textContent = c.uploadSheetBtn;
+
+      document.getElementById("completeOrderBtn").textContent = state.isCompleted
+        ? c.completedOrderLabel
+        : c.completeOrderBtn;
+
+      renderBackChevron();
+      renderSummaryCard();
+      renderChatMessages();
+      renderAttachmentBar();
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById("chatTextField");
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      state.messages.push({
+        id: "m-" + Date.now(),
+        sender: "outgoing",
+        text
+      });
+      inputEl.value = "";
+      renderChatMessages();
+
+      if (state.replyTimer) clearTimeout(state.replyTimer);
+      state.replyTimer = setTimeout(() => {
+        state.messages.push({
+          id: "m-reply-" + Date.now(),
+          sender: "incoming",
+          text: COPY[state.lang].clientReply
+        });
+        renderChatMessages();
+      }, 950);
+    }
+
+    function openUploadModal() {
+      const c = COPY[state.lang];
+      document.getElementById("uploadSheetModalTitle").textContent = c.uploadModalTitle;
+      document.getElementById("uploadSheetModalPill").textContent = c.uploadModalPill;
+      document.getElementById("uploadSheetModalDesc").textContent = c.uploadModalDesc;
+      document.getElementById("pickFromDeviceBtn").textContent = c.pickDeviceBtn;
+      document.getElementById("attachSampleBtn").textContent = c.attachSampleBtn;
+      document.getElementById("closeUploadModalBtn").textContent = c.cancelBtn;
+      document.getElementById("uploadSheetModal").classList.add("is-open");
+    }
+
+    function closeUploadModal() {
+      document.getElementById("uploadSheetModal").classList.remove("is-open");
+    }
+
+    function attachFile(name, source) {
+      state.attachedFile = { name, source };
+      closeUploadModal();
+      renderAttachmentBar();
+      showToast(COPY[state.lang].attachedToast(name));
+    }
+
+    function openCompleteModal() {
+      const c = COPY[state.lang];
+      const attached = Boolean(state.attachedFile);
+
+      document.getElementById("completeModalTitle").textContent = attached ? c.readyTitle : c.warnTitle;
+      const pill = document.getElementById("completeModalPill");
+      pill.textContent = attached ? c.readyPill : c.warnPill;
+      pill.className = "sheet-badge " + (attached ? "is-ok" : "is-warn");
+
+      document.getElementById("completeModalDesc").textContent = attached ? c.readyDesc : c.warnDesc;
+
+      document.getElementById("completeSummaryRows").innerHTML = `
+        <div class="sheet-summary-line">
+          <span class="sheet-k">${c.lblClient}</span>
+          <span class="sheet-v">${c.valClient}</span>
+        </div>
+        <div class="sheet-summary-line">
+          <span class="sheet-k">${c.lblSheet}</span>
+          <span class="sheet-v">${
+            attached ? c.valSheetAttached(state.attachedFile.name) : c.valSheetMissing
+          }</span>
+        </div>
+        <div class="sheet-summary-line">
+          <span class="sheet-k">${c.lblNetPayout}</span>
+          <span class="sheet-v" style="color:var(--ink-forest);">${c.valNetPayout}</span>
+        </div>
+      `;
+
+      const actionsEl = document.getElementById("completeModalActions");
+      actionsEl.innerHTML = "";
+
+      if (!attached) {
+        const uploadNowBtn = document.createElement("button");
+        uploadNowBtn.type = "button";
+        uploadNowBtn.className = "complete-order-btn";
+        uploadNowBtn.textContent = c.uploadNowBtn;
+        uploadNowBtn.addEventListener("click", () => {
+          closeCompleteModal();
+          openUploadModal();
+        });
+
+        const confirmAnywayBtn = document.createElement("button");
+        confirmAnywayBtn.type = "button";
+        confirmAnywayBtn.className = "sheet-secondary-btn";
+        confirmAnywayBtn.textContent = c.confirmAnywayBtn;
+        confirmAnywayBtn.addEventListener("click", confirmOrderFinish);
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "sheet-secondary-btn";
+        cancelBtn.textContent = c.cancelBtn;
+        cancelBtn.addEventListener("click", closeCompleteModal);
+
+        actionsEl.appendChild(uploadNowBtn);
+        actionsEl.appendChild(confirmAnywayBtn);
+        actionsEl.appendChild(cancelBtn);
+      } else {
+        const confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.className = "complete-order-btn";
+        confirmBtn.textContent = c.confirmCompleteBtn;
+        confirmBtn.addEventListener("click", confirmOrderFinish);
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "sheet-secondary-btn";
+        cancelBtn.textContent = c.cancelBtn;
+        cancelBtn.addEventListener("click", closeCompleteModal);
+
+        actionsEl.appendChild(confirmBtn);
+        actionsEl.appendChild(cancelBtn);
+      }
+
+      document.getElementById("completeOrderModal").classList.add("is-open");
+    }
+
+    function closeCompleteModal() {
+      document.getElementById("completeOrderModal").classList.remove("is-open");
+    }
+
+    function confirmOrderFinish() {
+      state.isCompleted = true;
+      closeCompleteModal();
+      renderScreen();
+      showToast(COPY[state.lang].completedToast);
+    }
+
+    // Event Listeners
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderScreen();
+      showToast(COPY[state.lang].langToast);
+    });
+
+    document.getElementById("backCircleBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    document.getElementById("chatForm").addEventListener("submit", handleChatSubmit);
+
+    document.getElementById("uploadSheetBtn").addEventListener("click", openUploadModal);
+    document.getElementById("replaceAttachmentBtn").addEventListener("click", openUploadModal);
+
+    document.getElementById("removeAttachmentBtn").addEventListener("click", () => {
+      state.attachedFile = null;
+      renderAttachmentBar();
+      showToast(COPY[state.lang].removedToast);
+    });
+
+    document.getElementById("pickFromDeviceBtn").addEventListener("click", () => {
+      document.getElementById("signedSheetInput").click();
+    });
+
+    document.getElementById("signedSheetInput").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) {
+        attachFile(f.name, "device");
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("attachSampleBtn").addEventListener("click", () => {
+      attachFile(COPY[state.lang].sampleFileName, "sample");
+    });
+
+    document.getElementById("closeUploadModalBtn").addEventListener("click", closeUploadModal);
+    document.getElementById("completeOrderBtn").addEventListener("click", openCompleteModal);
+
+    ["uploadSheetModal", "completeOrderModal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) {
+          if (id === "uploadSheetModal") closeUploadModal();
+          else closeCompleteModal();
+        }
+      });
+    });
+
+    renderScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — طلب مستعجل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Urgent Request v2 Design System
+    ========================================================================= */
+    :root {
+      --bg-outer: #DDE0E2;
+      --bg-canvas: #F3EFE4;
+      --bg-surface: #FBF9F4;
+      --bg-surface-hover: #F7F4EC;
+      --bg-countdown: #F7DCDC;
+      --bg-badge-accept: #DCEAE4;
+
+      --ink-forest: #144E3A;
+      --ink-heading: #162A24;
+      --ink-primary: #1F2924;
+      --ink-muted: #7B7870;
+      --ink-crimson: #871D1A;
+      --ink-white: #FFFFFF;
+
+      --border-control: #C5BCAA;
+      --border-card: #E5DFD0;
+
+      --cta-amber: #EE9E25;
+      --cta-amber-hover: #DC8E18;
+
+      --frame-shadow: 0 22px 54px rgba(22, 42, 36, 0.14);
+      --card-shadow: 0 4px 14px rgba(31, 41, 36, 0.035);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Inter', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered Mobile Viewport Container
+    ========================================================================= */
+    .urgent-v2-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      padding: 20px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    @media (min-width: 460px) {
+      body {
+        padding: 18px 12px;
+        align-items: flex-start;
+      }
+
+      .urgent-v2-frame {
+        min-height: 840px;
+        border-radius: 28px;
+        border: 1px solid var(--border-card);
+        box-shadow: var(--frame-shadow);
+      }
+    }
+
+    .urgent-v2-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* =========================================================================
+       Top Header Row:
+       In RTL: language pill ("English") on the left, circular back button on the right.
+       In LTR: circular back button on the left, language pill ("العربية") on the right.
+       Using flex-direction: row-reverse matches the visual placement in RTL and flips in LTR.
+    ========================================================================= */
+    .top-header-bar {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 7px 19px;
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Inter', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--ink-forest);
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .back-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--ink-forest);
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* =========================================================================
+       Main Heading & Subtitle
+    ========================================================================= */
+    .heading-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: start;
+    }
+
+    .screen-heading {
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Inter', 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink-heading);
+      line-height: 1.28;
+    }
+
+    .screen-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       Countdown Card (#F7DCDC, 22px Radius, Deep Crimson #871D1A)
+    ========================================================================= */
+    .countdown-panel {
+      background-color: var(--bg-countdown);
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .countdown-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-crimson);
+      line-height: 1.35;
+    }
+
+    .timer-action-pill {
+      background: rgba(135, 29, 26, 0.09);
+      color: var(--ink-crimson);
+      border: 1px solid rgba(135, 29, 26, 0.24);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Inter', 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .timer-action-pill:hover:not(:disabled) {
+      background: rgba(135, 29, 26, 0.18);
+    }
+
+    .timer-action-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .countdown-clock {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', 'Plus Jakarta Sans', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--ink-crimson);
+      line-height: 1.15;
+      letter-spacing: 1px;
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       Grouped Details Card (#FBF9F4, 1px solid #E5DFD0, 22px Radius)
+    ========================================================================= */
+    .details-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .detail-key {
+      color: var(--ink-muted);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .detail-val {
+      color: var(--ink-primary);
+      font-weight: 800;
+      line-height: 1.4;
+      text-align: end;
+    }
+
+    .card-divider {
+      height: 1px;
+      background-color: var(--border-card);
+      margin: 2px 0;
+    }
+
+    .net-payout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 2px;
+    }
+
+    .net-payout-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .net-payout-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      line-height: 1.35;
+      text-align: end;
+    }
+
+    .expiry-footnote {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      text-align: start;
+      padding: 0 2px;
+    }
+
+    /* =========================================================================
+       Bottom Action Stack ("قبول الطلب" in #EE9E25 + Outlined "رفض")
+    ========================================================================= */
+    .bottom-actions-group {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding-top: 6px;
+    }
+
+    .accept-cta-btn {
+      width: 100%;
+      min-height: 54px;
+      background-color: var(--cta-amber);
+      color: var(--ink-primary);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Inter', 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(238, 158, 37, 0.25);
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .accept-cta-btn:hover:not(:disabled) {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .accept-cta-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .accept-cta-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .decline-cta-btn {
+      width: 100%;
+      min-height: 50px;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Inter', 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .decline-cta-btn:hover:not(:disabled) {
+      background-color: var(--bg-surface-hover);
+      border-color: #b4aa94;
+    }
+
+    .decline-cta-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .decline-cta-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 132px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      width: calc(100% - 36px);
+      max-width: 394px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(20, 78, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Modal Bottom Sheets (Confirm Acceptance & Decline Reason)
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 42, 36, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 416px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(22, 42, 36, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-control);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-heading);
+    }
+
+    .sheet-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 3px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-pill.is-accept {
+      background-color: var(--bg-badge-accept);
+      color: var(--ink-forest);
+    }
+
+    .sheet-pill.is-decline {
+      background-color: var(--bg-countdown);
+      color: var(--ink-crimson);
+    }
+
+    .sheet-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .sheet-summary-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-summary-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .sheet-k {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .sheet-v {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+    }
+
+    .reasons-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .reason-choice-btn {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Inter', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: start;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .reason-choice-btn.is-selected {
+      background-color: #f7faf8;
+      border-color: var(--ink-forest);
+      color: var(--ink-forest);
+      font-weight: 800;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="urgent-v2-frame" id="baytnaUrgentRequestV2">
+    <div class="urgent-v2-top">
+      <!-- Top Bar: Language Pill Toggle & Circular Back Button -->
+      <header class="top-header-bar">
+        <button type="button" class="lang-pill-btn" id="langToggleBtn">English</button>
+
+        <button type="button" class="back-circle-btn" id="backCircleBtn" aria-label="رجوع">
+          <svg id="backChevronSvg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Main Heading & Subtitle -->
+      <div class="heading-block">
+        <h1 class="screen-heading" id="screenHeading">طلب مستعجل</h1>
+        <p class="screen-subtitle" id="screenSubtitle">عميل اختارك لتنفيذ خدمة مستعجلة.</p>
+      </div>
+
+      <!-- Blush Countdown Card -->
+      <section class="countdown-panel" aria-live="polite">
+        <div class="countdown-header-row">
+          <span class="countdown-label" id="countdownLabel">الوقت المتبقي للقبول</span>
+          <button type="button" class="timer-action-pill" id="toggleTimerBtn">إيقاف مؤقت</button>
+          <button type="button" class="timer-action-pill" id="resetTimerBtn">إعادة 09:41</button>
+        </div>
+        <div class="countdown-clock" id="countdownClock">09:41</div>
+      </section>
+
+      <!-- Grouped Details Card -->
+      <section class="details-card" id="detailsCard" aria-label="تفاصيل الطلب المستعجل"></section>
+
+      <!-- Footnote Below Details Card -->
+      <p class="expiry-footnote" id="expiryFootnote">عند عدم القبول خلال المهلة يُعاد الطلب إلى العميل.</p>
+    </div>
+
+    <!-- Bottom Action Stack -->
+    <div class="bottom-actions-group">
+      <button type="button" class="accept-cta-btn" id="acceptRequestBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="acceptBtnLabel">قبول الطلب</span>
+      </button>
+
+      <button type="button" class="decline-cta-btn" id="declineRequestBtn">رفض</button>
+    </div>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Accept Confirmation Modal Sheet -->
+  <div class="sheet-backdrop" id="acceptModal" role="dialog" aria-modal="true" aria-labelledby="acceptModalTitle">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-header-row">
+        <h2 class="sheet-title" id="acceptModalTitle"></h2>
+        <span class="sheet-pill is-accept" id="acceptModalPill"></span>
+      </div>
+      <p class="sheet-desc" id="acceptModalDesc"></p>
+
+      <div class="sheet-summary-card" id="acceptSummaryBox"></div>
+
+      <div class="sheet-actions">
+        <button type="button" class="accept-cta-btn" id="confirmAcceptBtn"></button>
+        <button type="button" class="decline-cta-btn" id="cancelAcceptBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decline Reason Modal Sheet -->
+  <div class="sheet-backdrop" id="declineModal" role="dialog" aria-modal="true" aria-labelledby="declineModalTitle">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-header-row">
+        <h2 class="sheet-title" id="declineModalTitle"></h2>
+        <span class="sheet-pill is-decline" id="declineModalPill"></span>
+      </div>
+      <p class="sheet-desc" id="declineModalDesc"></p>
+
+      <div class="reasons-stack" id="declineReasonsList"></div>
+
+      <div class="sheet-actions">
+        <button type="button" class="accept-cta-btn" id="confirmDeclineBtn"></button>
+        <button type="button" class="decline-cta-btn" id="cancelDeclineBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_SECONDS = 9 * 60 + 41; // 09:41
+
+    const DECLINE_REASONS = [
+      { id: "busy", ar: "مشغول بطلب آخر حالياً", en: "Busy with another request right now" },
+      { id: "distance", ar: "الموقع خارج نطاق تحرك الفريق", en: "Location is outside current team coverage" },
+      { id: "arrival", ar: "يتعذر الوصول خلال ساعتين", en: "Cannot arrive within 2 hours" }
+    ];
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        docTitle: "بيتنا — طلب مستعجل",
+        langBtn: "English",
+        langToast: "تم التبديل إلى العربية (RTL).",
+        backLabel: "رجوع",
+        backToast: "العودة إلى قائمة الطلبات في لوحة المزود.",
+        heading: "طلب مستعجل",
+        subtitle: "عميل اختارك لتنفيذ خدمة مستعجلة.",
+        countdownLabel: "الوقت المتبقي للقبول",
+        pauseTimer: "إيقاف مؤقت",
+        resumeTimer: "استئناف",
+        resetTimer: "إعادة 09:41",
+        resetToast: "تمت إعادة المؤقت إلى 09:41.",
+        expiredToast: "انتهت مهلة القبول (09:41)؛ أُعيد الطلب إلى العميل.",
+        lblService: "الخدمة",
+        valService: "تنظيف نوافذ",
+        lblArea: "المنطقة",
+        valArea: "الخالدية",
+        lblArrival: "الوصول خلال",
+        valArrival: "ساعتان",
+        lblUrgentPrice: "سعرك المستعجل",
+        valUrgentPrice: "240 د.إ",
+        lblCommission: "عمولة بيتنا 25%",
+        valCommission: "60- د.إ",
+        lblNetPayout: "صافي مستحقاتك",
+        valNetPayout: "180 د.إ",
+        expiryFootnote: "عند عدم القبول خلال المهلة يُعاد الطلب إلى العميل.",
+        acceptBtn: "قبول الطلب",
+        declineBtn: "رفض",
+        acceptedBtn: "تم قبول الطلب",
+        declinedBtn: "تم الرفض",
+        expiredBtn: "انتهت المهلة",
+        acceptModalTitle: "تأكيد قبول الطلب المستعجل",
+        acceptModalPill: "وصول خلال ساعتين",
+        acceptModalDesc: "بتأكيد القبول تلتزم بالوصول إلى الخالدية خلال ساعتين وتنفيذ الخدمة وفق الاتفاقية.",
+        confirmAcceptBtn: "تأكيد القبول",
+        cancelAcceptBtn: "رجوع",
+        acceptedToast: "تم قبول طلب «تنظيف نوافذ» — صافي مستحقاتك 180 د.إ.",
+        declineModalTitle: "سبب رفض الطلب",
+        declineModalPill: "إعادة للعميل",
+        declineModalDesc: "اختر سبباً للرفض ليتم إعادة الطلب إلى العميل أو تحويله.",
+        confirmDeclineBtn: "تأكيد الرفض",
+        cancelDeclineBtn: "إلغاء",
+        declinedToast: "تم رفض الطلب المستعجل وإعادته إلى العميل."
+      },
+      en: {
+        dir: "ltr",
+        docTitle: "Baytna — Urgent Request",
+        langBtn: "العربية",
+        langToast: "Switched to English (LTR).",
+        backLabel: "Back",
+        backToast: "Returning to Orders in Provider Dashboard.",
+        heading: "Urgent Request",
+        subtitle: "A client selected you for an urgent service.",
+        countdownLabel: "Time Remaining to Accept",
+        pauseTimer: "Pause",
+        resumeTimer: "Resume",
+        resetTimer: "Reset 09:41",
+        resetToast: "Countdown timer reset to 09:41.",
+        expiredToast: "Time limit (09:41) expired; the request has returned to the client.",
+        lblService: "Service",
+        valService: "Window Cleaning",
+        lblArea: "Area",
+        valArea: "Al Khalidiyah",
+        lblArrival: "Arrival Within",
+        valArrival: "2 Hours",
+        lblUrgentPrice: "Your Urgent Price",
+        valUrgentPrice: "AED 240",
+        lblCommission: "Baytna Commission 25%",
+        valCommission: "-AED 60",
+        lblNetPayout: "Your Net Payout",
+        valNetPayout: "AED 180",
+        expiryFootnote: "If not accepted within the time limit, the request returns to the client.",
+        acceptBtn: "Accept Request",
+        declineBtn: "Decline",
+        acceptedBtn: "Request Accepted",
+        declinedBtn: "Declined",
+        expiredBtn: "Time Expired",
+        acceptModalTitle: "Confirm Urgent Request",
+        acceptModalPill: "2 Hours",
+        acceptModalDesc: "By confirming, you commit to arriving in Al Khalidiyah within 2 hours and completing the service.",
+        confirmAcceptBtn: "Confirm Acceptance",
+        cancelAcceptBtn: "Go Back",
+        acceptedToast: "Accepted Window Cleaning — Your net payout is AED 180.",
+        declineModalTitle: "Reason for Declining",
+        declineModalPill: "Return to Client",
+        declineModalDesc: "Choose a reason so the request can be returned to the client.",
+        confirmDeclineBtn: "Confirm Decline",
+        cancelDeclineBtn: "Cancel",
+        declinedToast: "Urgent request declined and returned to the client."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      secondsLeft: INITIAL_SECONDS,
+      timerRunning: true,
+      status: "pending", // "pending" | "accepted" | "declined" | "expired"
+      selectedReason: "busy"
+    };
+
+    let toastTimer = null;
+    let ticker = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2700);
+    }
+
+    function formatClock(sec) {
+      const safe = Math.max(0, sec);
+      const mm = String(Math.floor(safe / 60)).padStart(2, "0");
+      const ss = String(safe % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    }
+
+    function renderCountdown() {
+      const c = COPY[state.lang];
+      document.getElementById("countdownLabel").textContent = c.countdownLabel;
+      document.getElementById("countdownClock").textContent = formatClock(state.secondsLeft);
+
+      const pauseBtn = document.getElementById("toggleTimerBtn");
+      pauseBtn.textContent = state.timerRunning ? c.pauseTimer : c.resumeTimer;
+      pauseBtn.disabled = state.status !== "pending" || state.secondsLeft <= 0;
+
+      document.getElementById("resetTimerBtn").textContent = c.resetTimer;
+    }
+
+    function renderDetailsCard() {
+      const c = COPY[state.lang];
+      document.getElementById("detailsCard").innerHTML = `
+        <div class="detail-row">
+          <span class="detail-key">${c.lblService}</span>
+          <span class="detail-val">${c.valService}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">${c.lblArea}</span>
+          <span class="detail-val">${c.valArea}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">${c.lblArrival}</span>
+          <span class="detail-val">${c.valArrival}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">${c.lblUrgentPrice}</span>
+          <span class="detail-val">${c.valUrgentPrice}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">${c.lblCommission}</span>
+          <span class="detail-val">${c.valCommission}</span>
+        </div>
+        <div class="card-divider"></div>
+        <div class="net-payout-row">
+          <span class="net-payout-title">${c.lblNetPayout}</span>
+          <span class="net-payout-val">${c.valNetPayout}</span>
+        </div>
+      `;
+    }
+
+    function renderButtons() {
+      const c = COPY[state.lang];
+      const acceptBtn = document.getElementById("acceptRequestBtn");
+      const declineBtn = document.getElementById("declineRequestBtn");
+
+      if (state.status === "accepted") {
+        document.getElementById("acceptBtnLabel").textContent = c.acceptedBtn;
+      } else if (state.status === "expired") {
+        document.getElementById("acceptBtnLabel").textContent = c.expiredBtn;
+      } else {
+        document.getElementById("acceptBtnLabel").textContent = c.acceptBtn;
+      }
+
+      declineBtn.textContent = state.status === "declined" ? c.declinedBtn : c.declineBtn;
+
+      const enabled = state.status === "pending" && state.secondsLeft > 0;
+      acceptBtn.disabled = !enabled;
+      declineBtn.disabled = !enabled;
+    }
+
+    function renderBackArrow() {
+      const svg = document.getElementById("backChevronSvg");
+      svg.innerHTML =
+        state.lang === "ar"
+          ? `<polyline points="15 18 9 12 15 6"></polyline>`
+          : `<polyline points="9 18 15 12 9 6"></polyline>`;
+      document.getElementById("backCircleBtn").setAttribute("aria-label", COPY[state.lang].backLabel);
+    }
+
+    function renderScreen() {
+      const c = COPY[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+      document.title = c.docTitle;
+
+      document.getElementById("langToggleBtn").textContent = c.langBtn;
+      document.getElementById("screenHeading").textContent = c.heading;
+      document.getElementById("screenSubtitle").textContent = c.subtitle;
+      document.getElementById("expiryFootnote").textContent = c.expiryFootnote;
+
+      renderBackArrow();
+      renderCountdown();
+      renderDetailsCard();
+      renderButtons();
+    }
+
+    function openAcceptModal() {
+      const c = COPY[state.lang];
+      document.getElementById("acceptModalTitle").textContent = c.acceptModalTitle;
+      document.getElementById("acceptModalPill").textContent = c.acceptModalPill;
+      document.getElementById("acceptModalDesc").textContent = c.acceptModalDesc;
+      document.getElementById("confirmAcceptBtn").textContent = c.confirmAcceptBtn;
+      document.getElementById("cancelAcceptBtn").textContent = c.cancelAcceptBtn;
+
+      document.getElementById("acceptSummaryBox").innerHTML = `
+        <div class="sheet-summary-line">
+          <span class="sheet-k">${c.lblService}</span>
+          <span class="sheet-v">${c.valService}</span>
+        </div>
+        <div class="sheet-summary-line">
+          <span class="sheet-k">${c.lblArea}</span>
+          <span class="sheet-v">${c.valArea}</span>
+        </div>
+        <div class="sheet-summary-line">
+          <span class="sheet-k">${c.lblNetPayout}</span>
+          <span class="sheet-v" style="color:var(--ink-forest);">${c.valNetPayout}</span>
+        </div>
+      `;
+
+      document.getElementById("acceptModal").classList.add("is-open");
+    }
+
+    function closeAcceptModal() {
+      document.getElementById("acceptModal").classList.remove("is-open");
+    }
+
+    function renderDeclineReasons() {
+      const list = document.getElementById("declineReasonsList");
+      list.innerHTML = "";
+      DECLINE_REASONS.forEach((reason) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSel = state.selectedReason === reason.id;
+        btn.className = "reason-choice-btn" + (isSel ? " is-selected" : "");
+        btn.textContent = reason[state.lang];
+        btn.addEventListener("click", () => {
+          state.selectedReason = reason.id;
+          renderDeclineReasons();
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function openDeclineModal() {
+      const c = COPY[state.lang];
+      document.getElementById("declineModalTitle").textContent = c.declineModalTitle;
+      document.getElementById("declineModalPill").textContent = c.declineModalPill;
+      document.getElementById("declineModalDesc").textContent = c.declineModalDesc;
+      document.getElementById("confirmDeclineBtn").textContent = c.confirmDeclineBtn;
+      document.getElementById("cancelDeclineBtn").textContent = c.cancelDeclineBtn;
+      renderDeclineReasons();
+      document.getElementById("declineModal").classList.add("is-open");
+    }
+
+    function closeDeclineModal() {
+      document.getElementById("declineModal").classList.remove("is-open");
+    }
+
+    function startTicker() {
+      if (ticker) clearInterval(ticker);
+      ticker = setInterval(() => {
+        if (!state.timerRunning || state.status !== "pending") return;
+
+        if (state.secondsLeft > 0) {
+          state.secondsLeft -= 1;
+          renderCountdown();
+        }
+
+        if (state.secondsLeft === 0 && state.status === "pending") {
+          state.timerRunning = false;
+          state.status = "expired";
+          renderCountdown();
+          renderButtons();
+          showToast(COPY[state.lang].expiredToast);
+        }
+      }, 1000);
+    }
+
+    // Event Listeners
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderScreen();
+      showToast(COPY[state.lang].langToast);
+    });
+
+    document.getElementById("backCircleBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    document.getElementById("toggleTimerBtn").addEventListener("click", () => {
+      if (state.status !== "pending" || state.secondsLeft <= 0) return;
+      state.timerRunning = !state.timerRunning;
+      renderCountdown();
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      state.secondsLeft = INITIAL_SECONDS;
+      state.status = "pending";
+      state.timerRunning = true;
+      renderCountdown();
+      renderButtons();
+      showToast(COPY[state.lang].resetToast);
+    });
+
+    document.getElementById("acceptRequestBtn").addEventListener("click", openAcceptModal);
+    document.getElementById("cancelAcceptBtn").addEventListener("click", closeAcceptModal);
+
+    document.getElementById("confirmAcceptBtn").addEventListener("click", () => {
+      state.status = "accepted";
+      state.timerRunning = false;
+      closeAcceptModal();
+      renderCountdown();
+      renderButtons();
+      showToast(COPY[state.lang].acceptedToast);
+    });
+
+    document.getElementById("declineRequestBtn").addEventListener("click", openDeclineModal);
+    document.getElementById("cancelDeclineBtn").addEventListener("click", closeDeclineModal);
+
+    document.getElementById("confirmDeclineBtn").addEventListener("click", () => {
+      state.status = "declined";
+      state.timerRunning = false;
+      closeDeclineModal();
+      renderCountdown();
+      renderButtons();
+      showToast(COPY[state.lang].declinedToast);
+    });
+
+    ["acceptModal", "declineModal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) {
+          if (id === "acceptModal") closeAcceptModal();
+          else closeDeclineModal();
+        }
+      });
+    });
+
+    renderScreen();
+    startTicker();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

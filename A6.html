@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — أوراق الإتمام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Completion Certificates Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #e5e0d5;
+      --bg-screen: #f3ede0;
+      --bg-card: #fbf8f1;
+      --border-card: #e5ded0;
+      --border-bar: #e3dcd0;
+      --ink-primary: #1a241e;
+      --ink-secondary: #68706b;
+      --emerald-deep: #0e3d2d;
+      --emerald-soft: #e2efe8;
+
+      /* Status Pill Tokens */
+      --pill-pending-bg: #f6e7c3;
+      --pill-pending-fg: #96600a;
+      --pill-accepted-bg: #d9ece4;
+      --pill-accepted-fg: #155c43;
+      --pill-missing-bg: #f5d8d5;
+      --pill-missing-fg: #a62b24;
+
+      --shadow-screen: 0 22px 52px rgba(26, 36, 30, 0.14);
+      --shadow-card: 0 5px 15px rgba(26, 36, 30, 0.045);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 24px;
+    }
+
+    /* =========================================================================
+       Standalone Mobile Frame
+    ========================================================================= */
+    .mobile-screen {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      min-height: 820px;
+      background-color: var(--bg-screen);
+      border-radius: 28px;
+      box-shadow: var(--shadow-screen);
+      border: 1px solid rgba(26, 36, 30, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scroll-area {
+      flex: 1;
+      padding: 20px 16px 96px;
+      overflow-y: auto;
+    }
+
+    /* =========================================================================
+       Top Header Row:
+       In Arabic RTL: Title "أوراق الإتمام" on the right, Bell + "English" pill on the left
+    ========================================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .bell-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-card);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .bell-btn:hover {
+      background-color: #f6f1e6;
+      border-color: #cbc2b0;
+    }
+
+    .bell-indicator {
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--pill-pending-fg);
+    }
+
+    .lang-btn {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-card);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      background-color: #f6f1e6;
+      border-color: #cbc2b0;
+    }
+
+    /* =========================================================================
+       Completion Certificate Cards Stack
+    ========================================================================= */
+    .certificates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .certificate-card {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-card);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      text-align: start;
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .certificate-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbbda6;
+      box-shadow: 0 9px 20px rgba(26, 36, 30, 0.07);
+    }
+
+    .certificate-card:active {
+      transform: scale(0.99);
+    }
+
+    .order-code {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.3;
+      margin-bottom: 6px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    html[dir="ltr"] .order-code {
+      text-align: left;
+    }
+
+    /* Right side (in RTL): client · provider subtitle; Left side (in RTL): status badge */
+    .card-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .party-line {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .status-pill {
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-pill.pending {
+      background-color: var(--pill-pending-bg);
+      color: var(--pill-pending-fg);
+    }
+
+    .status-pill.accepted {
+      background-color: var(--pill-accepted-bg);
+      color: var(--pill-accepted-fg);
+    }
+
+    .status-pill.missing {
+      background-color: var(--pill-missing-bg);
+      color: var(--pill-missing-fg);
+    }
+
+    /* =========================================================================
+       Docked Bottom Navigation Bar (5 Items)
+    ========================================================================= */
+    .bottom-nav {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-bar);
+      padding: 8px 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      z-index: 25;
+    }
+
+    .nav-item-btn {
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+      padding: 4px 2px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink-secondary);
+      transition: color 0.18s ease;
+    }
+
+    .nav-icon-slot {
+      width: 44px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-item-btn span {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .nav-item-btn.is-active {
+      color: var(--emerald-deep);
+    }
+
+    .nav-item-btn.is-active .nav-icon-slot {
+      background-color: var(--emerald-soft);
+      color: var(--emerald-deep);
+    }
+
+    .nav-item-btn.is-active span {
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       Modal / Sheet Overlays
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 24, 19, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      z-index: 60;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-card);
+      border-radius: 22px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-card);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--emerald-deep);
+    }
+
+    .info-card {
+      background-color: var(--bg-screen);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .info-label {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .info-val {
+      color: var(--ink-primary);
+      font-weight: 800;
+    }
+
+    .status-selector-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .status-options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .status-option-btn {
+      background-color: var(--bg-screen);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-card);
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .status-option-btn:hover {
+      border-color: var(--emerald-deep);
+    }
+
+    .status-option-btn.is-selected {
+      background-color: var(--emerald-deep);
+      color: #ffffff;
+      border-color: var(--emerald-deep);
+    }
+
+    .notif-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .notif-row {
+      background-color: var(--bg-screen);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sheet-done-btn {
+      width: 100%;
+      background-color: var(--emerald-deep);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sheet-done-btn:hover {
+      background-color: #15523d;
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-screen" id="completionCertificatesScreen">
+    <div class="scroll-area">
+      <!-- Top Header Row: Title on right in RTL, Bell + English pill on left -->
+      <header class="top-bar">
+        <h1 class="page-title" id="pageTitle">أوراق الإتمام</h1>
+        <div class="header-actions">
+          <button type="button" class="bell-btn" id="bellBtn" aria-label="الإشعارات">
+            <span class="bell-indicator" id="bellIndicator"></span>
+            <span aria-hidden="true" style="font-size: 16px; line-height: 1;">🔔</span>
+          </button>
+          <button type="button" class="lang-btn" id="langBtn">English</button>
+        </div>
+      </header>
+
+      <!-- Four Completion Certificate Cards -->
+      <section class="certificates-list" id="certificatesList" aria-label="أوراق الإتمام"></section>
+    </div>
+
+    <!-- Bottom Navigation Bar (5 items from right to left) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="التنقل السفلي"></nav>
+  </main>
+
+  <!-- Certificate Inspection & Status Update Sheet -->
+  <div class="sheet-backdrop" id="certSheet" role="dialog" aria-modal="true" aria-labelledby="certSheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header-row">
+        <h2 class="sheet-title" id="certSheetTitle"></h2>
+        <span class="status-pill" id="certSheetPill"></span>
+      </div>
+      <div class="info-card" id="certInfoCard"></div>
+      <div class="status-selector-label" id="statusSelectorLabel"></div>
+      <div class="status-options-grid" id="statusOptionsGrid"></div>
+      <button type="button" class="sheet-done-btn" id="certSheetCloseBtn"></button>
+    </div>
+  </div>
+
+  <!-- Notifications & Tab Feedback Sheet -->
+  <div class="sheet-backdrop" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoSheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <h2 class="sheet-title" id="infoSheetTitle" style="margin-bottom: 6px;"></h2>
+      <p class="info-label" id="infoSheetDesc" style="margin-bottom: 12px; line-height: 1.6;"></p>
+      <div class="notif-stack" id="infoSheetList"></div>
+      <button type="button" class="sheet-done-btn" id="infoSheetCloseBtn"></button>
+    </div>
+  </div>
+
+  <script>
+    const NAV_ICONS = {
+      home: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>`,
+      orders: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+      providers: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+      payouts: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>`,
+      more: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5" fill="currentColor"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle><circle cx="19" cy="12" r="1.5" fill="currentColor"></circle></svg>`
+    };
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        pageTitle: "أوراق الإتمام",
+        closeBtn: "إغلاق",
+        lblClient: "العميل",
+        lblProvider: "المزود",
+        lblService: "الخدمة",
+        lblStatus: "الحالة",
+        statusSelectorLabel: "تحديث حالة ورقة الإتمام:",
+        statuses: {
+          pending: "بانتظار المراجعة",
+          accepted: "مقبولة",
+          missing: "ناقصة التوقيع"
+        },
+        nav: [
+          { id: "home", label: "الرئيسية", icon: "home" },
+          { id: "orders", label: "الطلبات", icon: "orders" },
+          { id: "providers", label: "المزودون", icon: "providers" },
+          { id: "payouts", label: "التحويلات", icon: "payouts" },
+          { id: "more", label: "المزيد", icon: "more" }
+        ],
+        notificationsTitle: "الإشعارات",
+        notificationsDesc: "تنبيهات أوراق الإتمام والتوقيعات في بيتنا.",
+        notificationsRows: [
+          { title: "BT-20418 — بانتظار المراجعة", meta: "الآن" },
+          { title: "BT-20415 — ناقصة التوقيع", meta: "منذ 20 دقيقة" },
+          { title: "BT-20417 — مقبولة", meta: "منذ ساعة" }
+        ],
+        tabTitle: "شريط التنقل",
+        tabDesc: (label) => `تم تفعيل تبويب "${label}".`
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        pageTitle: "Completion Certificates",
+        closeBtn: "Close",
+        lblClient: "Client",
+        lblProvider: "Provider",
+        lblService: "Service",
+        lblStatus: "Status",
+        statusSelectorLabel: "Update completion certificate status:",
+        statuses: {
+          pending: "Pending Review",
+          accepted: "Accepted",
+          missing: "Missing Signature"
+        },
+        nav: [
+          { id: "home", label: "Home", icon: "home" },
+          { id: "orders", label: "Orders", icon: "orders" },
+          { id: "providers", label: "Providers", icon: "providers" },
+          { id: "payouts", label: "Payouts", icon: "payouts" },
+          { id: "more", label: "More", icon: "more" }
+        ],
+        notificationsTitle: "Notifications",
+        notificationsDesc: "Completion certificate and signature alerts on Baytna.",
+        notificationsRows: [
+          { title: "BT-20418 — Pending Review", meta: "Just now" },
+          { title: "BT-20415 — Missing Signature", meta: "20m ago" },
+          { title: "BT-20417 — Accepted", meta: "1h ago" }
+        ],
+        tabTitle: "Bottom Navigation",
+        tabDesc: (label) => `Switched active tab to "${label}".`
+      }
+    };
+
+    const initialCertificates = [
+      {
+        orderId: "BT-20418",
+        subtitleAr: "أحمد محمد · نظافة الخليج",
+        subtitleEn: "Ahmed Mohamed · Gulf Cleaning",
+        clientAr: "أحمد محمد",
+        clientEn: "Ahmed Mohamed",
+        providerAr: "نظافة الخليج",
+        providerEn: "Gulf Cleaning",
+        serviceAr: "تنظيف منزلي",
+        serviceEn: "Home Cleaning",
+        status: "pending"
+      },
+      {
+        orderId: "BT-20417",
+        subtitleAr: "سارة علي - أنابيب الشرق",
+        subtitleEn: "Sara Ali - Eastern Pipes",
+        clientAr: "سارة علي",
+        clientEn: "Sara Ali",
+        providerAr: "أنابيب الشرق",
+        providerEn: "Eastern Pipes",
+        serviceAr: "أعمال السباكة",
+        serviceEn: "Plumbing Work",
+        status: "accepted"
+      },
+      {
+        orderId: "BT-20415",
+        subtitleAr: "خالد عمر · برودة",
+        subtitleEn: "Khaled Omar · Borouda",
+        clientAr: "خالد عمر",
+        clientEn: "Khaled Omar",
+        providerAr: "برودة",
+        providerEn: "Borouda",
+        serviceAr: "صيانة التكييف",
+        serviceEn: "AC Maintenance",
+        status: "missing"
+      },
+      {
+        orderId: "BT-20412",
+        subtitleAr: "مريم حسن · لمسة المنزل",
+        subtitleEn: "Maryam Hassan · Home Touch",
+        clientAr: "مريم حسن",
+        clientEn: "Maryam Hassan",
+        providerAr: "لمسة المنزل",
+        providerEn: "Home Touch",
+        serviceAr: "تنظيف عميق",
+        serviceEn: "Deep Cleaning",
+        status: "accepted"
+      }
+    ];
+
+    const state = {
+      lang: "ar",
+      certificates: initialCertificates,
+      selectedOrderId: null,
+      activeNav: null,
+      hasUnreadNotif: true
+    };
+
+    function getCertificate(orderId) {
+      return state.certificates.find((c) => c.orderId === orderId) || null;
+    }
+
+    function openCertSheet(orderId) {
+      state.selectedOrderId = orderId;
+      renderCertSheet();
+      document.getElementById("certSheet").classList.add("is-open");
+    }
+
+    function closeCertSheet() {
+      state.selectedOrderId = null;
+      document.getElementById("certSheet").classList.remove("is-open");
+    }
+
+    function openInfoSheet(title, desc, rows = []) {
+      const c = COPY[state.lang];
+      document.getElementById("infoSheetTitle").textContent = title;
+      document.getElementById("infoSheetDesc").textContent = desc;
+      document.getElementById("infoSheetCloseBtn").textContent = c.closeBtn;
+
+      const listEl = document.getElementById("infoSheetList");
+      listEl.innerHTML = "";
+      rows.forEach((r) => {
+        const row = document.createElement("div");
+        row.className = "notif-row";
+        row.innerHTML = `<span>${r.title}</span><span>${r.meta}</span>`;
+        listEl.appendChild(row);
+      });
+
+      document.getElementById("infoSheet").classList.add("is-open");
+    }
+
+    function closeInfoSheet() {
+      document.getElementById("infoSheet").classList.remove("is-open");
+    }
+
+    function renderCertSheet() {
+      const cert = getCertificate(state.selectedOrderId);
+      if (!cert) return;
+
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+      const client = isAr ? cert.clientAr : cert.clientEn;
+      const provider = isAr ? cert.providerAr : cert.providerEn;
+      const service = isAr ? cert.serviceAr : cert.serviceEn;
+      const statusText = c.statuses[cert.status];
+
+      document.getElementById("certSheetTitle").textContent = cert.orderId;
+      const pillEl = document.getElementById("certSheetPill");
+      pillEl.textContent = statusText;
+      pillEl.className = `status-pill ${cert.status}`;
+
+      document.getElementById("certInfoCard").innerHTML = `
+        <div class="info-row">
+          <span class="info-label">${c.lblClient}</span>
+          <span class="info-val">${client}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">${c.lblProvider}</span>
+          <span class="info-val">${provider}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">${c.lblService}</span>
+          <span class="info-val">${service}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">${c.lblStatus}</span>
+          <span class="info-val">${statusText}</span>
+        </div>
+      `;
+
+      document.getElementById("statusSelectorLabel").textContent = c.statusSelectorLabel;
+      document.getElementById("certSheetCloseBtn").textContent = c.closeBtn;
+
+      const gridEl = document.getElementById("statusOptionsGrid");
+      gridEl.innerHTML = "";
+
+      ["accepted", "pending", "missing"].forEach((key) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "status-option-btn" + (cert.status === key ? " is-selected" : "");
+        btn.textContent = c.statuses[key];
+        btn.addEventListener("click", () => {
+          cert.status = key;
+          renderCertificatesScreen();
+          renderCertSheet();
+        });
+        gridEl.appendChild(btn);
+      });
+    }
+
+    function renderCertificatesScreen() {
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+
+      document.getElementById("pageTitle").textContent = c.pageTitle;
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("bellIndicator").style.display = state.hasUnreadNotif ? "block" : "none";
+
+      // 1. Render 4 stacked completion certificate cards
+      const listEl = document.getElementById("certificatesList");
+      listEl.innerHTML = "";
+      state.certificates.forEach((cert) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "certificate-card";
+        const subtitle = isAr ? cert.subtitleAr : cert.subtitleEn;
+        const badgeLabel = c.statuses[cert.status];
+
+        card.innerHTML = `
+          <div class="order-code">${cert.orderId}</div>
+          <div class="card-bottom-row">
+            <span class="party-line">${subtitle}</span>
+            <span class="status-pill ${cert.status}">${badgeLabel}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openCertSheet(cert.orderId));
+        listEl.appendChild(card);
+      });
+
+      // 2. Render 5-item bottom navigation bar
+      const navEl = document.getElementById("bottomNav");
+      navEl.innerHTML = "";
+      c.nav.forEach((tab) => {
+        const isActive = state.activeNav === tab.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item-btn" + (isActive ? " is-active" : "");
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        btn.innerHTML = `
+          <div class="nav-icon-slot">${NAV_ICONS[tab.icon]}</div>
+          <span>${tab.label}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.activeNav = tab.id;
+          renderCertificatesScreen();
+          openInfoSheet(c.tabTitle, c.tabDesc(tab.label));
+        });
+        navEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderCertificatesScreen();
+      if (state.selectedOrderId) {
+        renderCertSheet();
+      }
+    });
+
+    document.getElementById("bellBtn").addEventListener("click", () => {
+      state.hasUnreadNotif = false;
+      renderCertificatesScreen();
+      const c = COPY[state.lang];
+      openInfoSheet(c.notificationsTitle, c.notificationsDesc, c.notificationsRows);
+    });
+
+    document.getElementById("certSheetCloseBtn").addEventListener("click", closeCertSheet);
+    document.getElementById("certSheet").addEventListener("click", (e) => {
+      if (e.target.id === "certSheet") {
+        closeCertSheet();
+      }
+    });
+
+    document.getElementById("infoSheetCloseBtn").addEventListener("click", closeInfoSheet);
+    document.getElementById("infoSheet").addEventListener("click", (e) => {
+      if (e.target.id === "infoSheet") {
+        closeInfoSheet();
+      }
+    });
+
+    renderCertificatesScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

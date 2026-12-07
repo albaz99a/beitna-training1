@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — خدماتي وأسعاري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Services & Pricing Design System
+    ========================================================================= */
+    :root {
+      --bg-outer: #DDE0E2;
+      --bg-canvas: #F3EFE4;
+      --bg-card: #F8F5EE;
+      --bg-card-paused: #F3EFE5;
+      --bg-bottom-nav: #F7F4EC;
+      --bg-active-pill: #DFECE7;
+      --bg-nav-active-pill: #DCEAE5;
+      --bg-paused-pill: #F5E4E1;
+
+      --ink-primary: #0E231D;
+      --ink-forest: #144E3A;
+      --ink-active-badge: #2B5B4B;
+      --ink-paused-badge: #8E2E24;
+      --ink-field-label: #4A4842;
+      --ink-muted: #777368;
+      --ink-white: #FFFFFF;
+
+      --border-frame: #8A8168;
+      --border-card: #CFC6B4;
+      --border-input: #C8BFA8;
+      --border-nav: #DCD5C4;
+
+      --cta-amber: #EEAA2B;
+      --cta-amber-hover: #DC981A;
+
+      --frame-shadow: 0 22px 54px rgba(14, 35, 29, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered 430px Mobile Viewport Container
+    ========================================================================= */
+    .provider-mobile-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      border-left: 1px solid var(--border-frame);
+      border-right: 1px solid var(--border-frame);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 460px) {
+      body {
+        padding: 18px 12px;
+        align-items: flex-start;
+      }
+
+      .provider-mobile-shell {
+        min-height: 880px;
+        border-radius: 28px;
+        border: 1px solid var(--border-frame);
+        box-shadow: var(--frame-shadow);
+        overflow: clip;
+      }
+    }
+
+    /* =========================================================================
+       Scrollable Main Content Area
+    ========================================================================= */
+    .scroll-content {
+      padding: 20px 20px 0;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+    }
+
+    .top-utility-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .lang-switch-btn {
+      margin-inline-end: auto;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-frame);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .lang-switch-btn:hover {
+      background-color: #f3efe4;
+      border-color: var(--ink-forest);
+    }
+
+    .lang-switch-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Page Header
+    ========================================================================= */
+    .page-header-block {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      text-align: start;
+    }
+
+    .page-main-title {
+      font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .page-sub-caption {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       Service Pricing Cards Stack
+    ========================================================================= */
+    .services-cards-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .service-pricing-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-pricing-card.is-paused {
+      background-color: var(--bg-card-paused);
+      opacity: 0.78;
+    }
+
+    .service-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .service-card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      text-align: start;
+    }
+
+    .status-toggle-badge {
+      background-color: var(--bg-active-pill);
+      color: var(--ink-active-badge);
+      font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: none;
+      line-height: 1.3;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+    }
+
+    .status-toggle-badge:hover {
+      filter: brightness(0.97);
+    }
+
+    .status-toggle-badge:active {
+      transform: scale(0.96);
+    }
+
+    .status-toggle-badge.is-paused {
+      background-color: var(--bg-paused-pill);
+      color: var(--ink-paused-badge);
+    }
+
+    /* 2x2 Grid Inside Each Service Card */
+    .pricing-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+    }
+
+    .field-cell {
+      display: flex;
+      flex-direction: column;
+      text-align: start;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-field-label);
+      margin-bottom: 6px;
+      display: block;
+      line-height: 1.35;
+    }
+
+    .pricing-input {
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-card);
+      padding: 0 14px;
+      font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+    }
+
+    .pricing-input:focus {
+      border-color: var(--ink-forest);
+      box-shadow: 0 0 0 3px rgba(20, 78, 58, 0.12);
+      background-color: var(--ink-white);
+    }
+
+    .pricing-input.is-invalid {
+      border-color: var(--ink-paused-badge);
+      box-shadow: 0 0 0 3px rgba(142, 46, 36, 0.12);
+    }
+
+    /* =========================================================================
+       Save CTA Button ("حفظ التغييرات" / "Save Changes")
+    ========================================================================= */
+    .save-cta-wrap {
+      margin-top: 22px;
+      margin-bottom: 24px;
+    }
+
+    .save-changes-btn {
+      height: 54px;
+      border-radius: 16px;
+      background-color: var(--cta-amber);
+      color: var(--ink-primary);
+      font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .save-changes-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .save-changes-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Sticky Bottom Navigation Bar
+    ========================================================================= */
+    .bottom-nav-bar {
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--bg-bottom-nav);
+      border-top: 1px solid var(--border-nav);
+      padding: 8px 6px 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 20;
+    }
+
+    .nav-tab-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--ink-field-label);
+      font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 2px 4px;
+      transition: color 0.15s ease, transform 0.14s ease;
+    }
+
+    .nav-tab-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-tab-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-icon-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 14px;
+      transition: background-color 0.16s ease, padding 0.16s ease;
+    }
+
+    .nav-tab-btn.is-active .nav-icon-slot {
+      background-color: var(--bg-nav-active-pill);
+      border-radius: 14px;
+      padding: 5px 18px;
+      color: var(--ink-primary);
+    }
+
+    .nav-tab-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: inherit;
+    }
+
+    .nav-tab-btn.is-active .nav-tab-label {
+      color: var(--ink-primary);
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       Toast Banner Inside 430px Column
+    ========================================================================= */
+    .toast-notice {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      width: calc(100% - 40px);
+      max-width: 390px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(14, 35, 29, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast-notice.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Bottom Sheet Summary Modal
+    ========================================================================= */
+    .sheet-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(14, 35, 29, 0.46);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .sheet-overlay.is-open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 402px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 22px 48px rgba(14, 35, 29, 0.24);
+      animation: sheetRise 0.2s ease;
+    }
+
+    @keyframes sheetRise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-input);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink-primary);
+    }
+
+    .sheet-pill {
+      background-color: var(--bg-active-pill);
+      color: var(--ink-active-badge);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sheet-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .summary-items-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .summary-service-row {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .summary-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .summary-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .sheet-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sheet-reset-btn {
+      height: 46px;
+      border-radius: 14px;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-card);
+      font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-reset-btn:hover {
+      background-color: #ebe5d6;
+    }
+  </style>
+</head>
+<body>
+  <div class="provider-mobile-shell" id="baytnaServicesPricingApp">
+    <!-- Scrollable Main Content -->
+    <main class="scroll-content">
+      <div class="top-utility-row">
+        <button type="button" class="lang-switch-btn" id="langSwitchBtn">English</button>
+      </div>
+
+      <header class="page-header-block">
+        <h1 class="page-main-title" id="pageMainTitle">خدماتي وأسعاري</h1>
+        <p class="page-sub-caption" id="pageSubCaption">أنت تحدد السعر وزمن الاستجابة وتتحمل مسؤولية التنفيذ.</p>
+      </header>
+
+      <section class="services-cards-list" id="servicesCardsList" aria-label="قائمة الخدمات والأسعار"></section>
+
+      <div class="save-cta-wrap">
+        <button type="button" class="save-changes-btn" id="saveChangesBtn">حفظ التغييرات</button>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav class="bottom-nav-bar" id="bottomNavBar" aria-label="التنقل السفلي"></nav>
+  </div>
+
+  <!-- Toast Notice -->
+  <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
+
+  <!-- Saved Changes Summary Bottom Sheet -->
+  <div class="sheet-overlay" id="summarySheet" role="dialog" aria-modal="true" aria-labelledby="summarySheetTitle">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-top">
+        <h2 class="sheet-title" id="summarySheetTitle"></h2>
+        <span class="sheet-pill" id="summarySheetPill"></span>
+      </div>
+      <p class="sheet-desc" id="summarySheetDesc"></p>
+
+      <div class="summary-items-stack" id="summaryItemsStack"></div>
+
+      <div class="sheet-btns">
+        <button type="button" class="save-changes-btn" id="closeSheetBtn"></button>
+        <button type="button" class="sheet-reset-btn" id="resetDefaultsBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SERVICES = [
+      {
+        id: "deep-cleaning",
+        title: { ar: "تنظيف عميق", en: "Deep Cleaning" },
+        price: 180,
+        responseTime: { ar: "24 ساعة", en: "24 hours" },
+        urgentPrice: 260,
+        urgentTime: { ar: "ساعتان", en: "2 hours" },
+        status: "active"
+      },
+      {
+        id: "kitchen-bath",
+        title: { ar: "تنظيف المطابخ والحمامات", en: "Kitchen & Bathroom Cleaning" },
+        price: 150,
+        responseTime: { ar: "12 ساعة", en: "12 hours" },
+        urgentPrice: 225,
+        urgentTime: { ar: "3 ساعات", en: "3 hours" },
+        status: "active"
+      },
+      {
+        id: "window-cleaning",
+        title: { ar: "تنظيف النوافذ", en: "Window Cleaning" },
+        price: 120,
+        responseTime: { ar: "24 ساعة", en: "24 hours" },
+        urgentPrice: 190,
+        urgentTime: { ar: "ساعتان", en: "2 hours" },
+        status: "active"
+      },
+      {
+        id: "post-construction",
+        title: { ar: "تنظيف ما بعد البناء", en: "Post-Construction Cleaning" },
+        price: 400,
+        responseTime: { ar: "48 ساعة", en: "48 hours" },
+        urgentPrice: 560,
+        urgentTime: { ar: "4 ساعات", en: "4 hours" },
+        status: "active"
+      }
+    ];
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        docTitle: "بيتنا — خدماتي وأسعاري",
+        langBtn: "English",
+        langToast: "تم التبديل إلى العربية (RTL).",
+        pageTitle: "خدماتي وأسعاري",
+        pageSubtitle: "أنت تحدد السعر وزمن الاستجابة وتتحمل مسؤولية التنفيذ.",
+        activeBadge: "مفعّلة",
+        pausedBadge: "متوقفة",
+        statusChangedToast: (title, isActive) =>
+          isActive ? `تم تفعيل خدمة «${title}».` : `تم إيقاف خدمة «${title}» مؤقتاً.`,
+        lblPrice: "السعر (د.إ)",
+        lblResponseTime: "زمن الاستجابة",
+        lblUrgentPrice: "السعر المستعجل",
+        lblUrgentTime: "زمن المستعجل",
+        saveBtn: "حفظ التغييرات",
+        invalidToast: "يرجى إدخال أسعار رقمية أكبر من صفر وزمن استجابة واضح لكل خدمة.",
+        savedToast: "تم حفظ إعدادات خدماتك وأسعارك بنجاح.",
+        sheetTitle: "ملخص الخدمات والأسعار المحفوظة",
+        sheetPill: "محدّث",
+        sheetDesc: "الأسعار وأزمنة الاستجابة التالية معتمدة في ملف مزود الخدمة.",
+        closeSheetBtn: "إغلاق",
+        resetDefaultsBtn: "استعادة القيم الافتراضية",
+        resetToast: "تمت استعادة الأسعار وأزمنة الاستجابة الافتراضية.",
+        currencyShort: "د.إ",
+        urgentShort: "مستعجل",
+        tabs: {
+          account: { label: "حسابي", toast: "فتح تبويب «حسابي» — الخدمة الحالية هي «خدماتي»." },
+          balance: { label: "رصيدي", toast: "فتح تبويب «رصيدي» — الخدمة الحالية هي «خدماتي»." },
+          services: { label: "خدماتي", toast: "أنت بالفعل في تبويب «خدماتي وأسعاري»." },
+          orders: { label: "الطلبات", toast: "فتح تبويب «الطلبات» — الخدمة الحالية هي «خدماتي»." }
+        }
+      },
+      en: {
+        dir: "ltr",
+        docTitle: "Baytna — My Services & Pricing",
+        langBtn: "العربية",
+        langToast: "Switched to English (LTR).",
+        pageTitle: "My Services & Pricing",
+        pageSubtitle: "You set the price and response time and take responsibility for execution.",
+        activeBadge: "Active",
+        pausedBadge: "Paused",
+        statusChangedToast: (title, isActive) =>
+          isActive ? `“${title}” is now Active.` : `“${title}” is now Paused.`,
+        lblPrice: "Price (AED)",
+        lblResponseTime: "Response Time",
+        lblUrgentPrice: "Urgent Price",
+        lblUrgentTime: "Urgent Time",
+        saveBtn: "Save Changes",
+        invalidToast: "Please enter valid prices (> 0) and response times for each service.",
+        savedToast: "Your services and pricing changes have been saved.",
+        sheetTitle: "Saved Services & Pricing Summary",
+        sheetPill: "Updated",
+        sheetDesc: "These prices and response times are active on your service provider profile.",
+        closeSheetBtn: "Done",
+        resetDefaultsBtn: "Reset to Defaults",
+        resetToast: "Default prices and response times restored.",
+        currencyShort: "AED",
+        urgentShort: "Urgent",
+        tabs: {
+          orders: { label: "Orders", toast: "Opening “Orders” — currently viewing “My Services”." },
+          services: { label: "My Services", toast: "You are already on “My Services & Pricing”." },
+          balance: { label: "Balance", toast: "Opening “Balance” — currently viewing “My Services”." },
+          account: { label: "Account", toast: "Opening “Account” — currently viewing “My Services”." }
+        }
+      }
+    };
+
+    function cloneDefaultServices() {
+      return DEFAULT_SERVICES.map((item) => ({
+        id: item.id,
+        title: { ...item.title },
+        price: item.price,
+        responseTime: { ...item.responseTime },
+        urgentPrice: item.urgentPrice,
+        urgentTime: { ...item.urgentTime },
+        status: item.status
+      }));
+    }
+
+    const state = {
+      lang: "ar",
+      services: cloneDefaultServices(),
+      activeNav: "services",
+      invalidKeys: new Set()
+    };
+
+    let toastTimeout = null;
+
+    function showToast(message) {
+      const el = document.getElementById("toastNotice");
+      el.textContent = message;
+      el.classList.add("is-visible");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove("is-visible");
+      }, 2700);
+    }
+
+    function renderServiceCards() {
+      const c = COPY[state.lang];
+      const listEl = document.getElementById("servicesCardsList");
+      listEl.innerHTML = "";
+
+      state.services.forEach((service) => {
+        const isActive = service.status === "active";
+        const card = document.createElement("article");
+        card.className = "service-pricing-card" + (isActive ? "" : " is-paused");
+
+        const titleText = service.title[state.lang];
+        const badgeText = isActive ? c.activeBadge : c.pausedBadge;
+
+        const priceKey = `${service.id}:price`;
+        const responseKey = `${service.id}:responseTime`;
+        const urgentPriceKey = `${service.id}:urgentPrice`;
+        const urgentTimeKey = `${service.id}:urgentTime`;
+
+        const topRow = document.createElement("div");
+        topRow.className = "service-card-top";
+
+        const heading = document.createElement("h2");
+        heading.className = "service-card-title";
+        heading.textContent = titleText;
+
+        const badgeBtn = document.createElement("button");
+        badgeBtn.type = "button";
+        badgeBtn.className = "status-toggle-badge" + (isActive ? "" : " is-paused");
+        badgeBtn.textContent = badgeText;
+        badgeBtn.setAttribute("aria-pressed", String(isActive));
+        badgeBtn.addEventListener("click", () => {
+          service.status = service.status === "active" ? "paused" : "active";
+          const nowActive = service.status === "active";
+          renderServiceCards();
+          showToast(c.statusChangedToast(service.title[state.lang], nowActive));
+        });
+
+        topRow.appendChild(heading);
+        topRow.appendChild(badgeBtn);
+
+        const grid = document.createElement("div");
+        grid.className = "pricing-fields-grid";
+
+        // Cell 1: Price (numeric)
+        const priceCell = document.createElement("div");
+        priceCell.className = "field-cell";
+        const priceLabel = document.createElement("label");
+        priceLabel.className = "field-label";
+        priceLabel.htmlFor = `input-${service.id}-price`;
+        priceLabel.textContent = c.lblPrice;
+
+        const priceInput = document.createElement("input");
+        priceInput.type = "number";
+        priceInput.min = "1";
+        priceInput.step = "any";
+        priceInput.inputMode = "decimal";
+        priceInput.id = `input-${service.id}-price`;
+        priceInput.className = "pricing-input" + (state.invalidKeys.has(priceKey) ? " is-invalid" : "");
+        priceInput.value = String(service.price);
+        priceInput.addEventListener("input", (e) => {
+          state.invalidKeys.delete(priceKey);
+          priceInput.classList.remove("is-invalid");
+          const parsed = parseFloat(e.target.value);
+          service.price = Number.isNaN(parsed) ? "" : parsed;
+        });
+
+        priceCell.appendChild(priceLabel);
+        priceCell.appendChild(priceInput);
+
+        // Cell 2: Response Time (text)
+        const responseCell = document.createElement("div");
+        responseCell.className = "field-cell";
+        const responseLabel = document.createElement("label");
+        responseLabel.className = "field-label";
+        responseLabel.htmlFor = `input-${service.id}-response`;
+        responseLabel.textContent = c.lblResponseTime;
+
+        const responseInput = document.createElement("input");
+        responseInput.type = "text";
+        responseInput.id = `input-${service.id}-response`;
+        responseInput.className = "pricing-input" + (state.invalidKeys.has(responseKey) ? " is-invalid" : "");
+        responseInput.value = service.responseTime[state.lang];
+        responseInput.addEventListener("input", (e) => {
+          state.invalidKeys.delete(responseKey);
+          responseInput.classList.remove("is-invalid");
+          service.responseTime[state.lang] = e.target.value;
+        });
+
+        responseCell.appendChild(responseLabel);
+        responseCell.appendChild(responseInput);
+
+        // Cell 3: Urgent Price (numeric)
+        const urgentPriceCell = document.createElement("div");
+        urgentPriceCell.className = "field-cell";
+        const urgentPriceLabel = document.createElement("label");
+        urgentPriceLabel.className = "field-label";
+        urgentPriceLabel.htmlFor = `input-${service.id}-urgent-price`;
+        urgentPriceLabel.textContent = c.lblUrgentPrice;
+
+        const urgentPriceInput = document.createElement("input");
+        urgentPriceInput.type = "number";
+        urgentPriceInput.min = "1";
+        urgentPriceInput.step = "any";
+        urgentPriceInput.inputMode = "decimal";
+        urgentPriceInput.id = `input-${service.id}-urgent-price`;
+        urgentPriceInput.className = "pricing-input" + (state.invalidKeys.has(urgentPriceKey) ? " is-invalid" : "");
+        urgentPriceInput.value = String(service.urgentPrice);
+        urgentPriceInput.addEventListener("input", (e) => {
+          state.invalidKeys.delete(urgentPriceKey);
+          urgentPriceInput.classList.remove("is-invalid");
+          const parsed = parseFloat(e.target.value);
+          service.urgentPrice = Number.isNaN(parsed) ? "" : parsed;
+        });
+
+        urgentPriceCell.appendChild(urgentPriceLabel);
+        urgentPriceCell.appendChild(urgentPriceInput);
+
+        // Cell 4: Urgent Time (text)
+        const urgentTimeCell = document.createElement("div");
+        urgentTimeCell.className = "field-cell";
+        const urgentTimeLabel = document.createElement("label");
+        urgentTimeLabel.className = "field-label";
+        urgentTimeLabel.htmlFor = `input-${service.id}-urgent-time`;
+        urgentTimeLabel.textContent = c.lblUrgentTime;
+
+        const urgentTimeInput = document.createElement("input");
+        urgentTimeInput.type = "text";
+        urgentTimeInput.id = `input-${service.id}-urgent-time`;
+        urgentTimeInput.className = "pricing-input" + (state.invalidKeys.has(urgentTimeKey) ? " is-invalid" : "");
+        urgentTimeInput.value = service.urgentTime[state.lang];
+        urgentTimeInput.addEventListener("input", (e) => {
+          state.invalidKeys.delete(urgentTimeKey);
+          urgentTimeInput.classList.remove("is-invalid");
+          service.urgentTime[state.lang] = e.target.value;
+        });
+
+        urgentTimeCell.appendChild(urgentTimeLabel);
+        urgentTimeCell.appendChild(urgentTimeInput);
+
+        grid.appendChild(priceCell);
+        grid.appendChild(responseCell);
+        grid.appendChild(urgentPriceCell);
+        grid.appendChild(urgentTimeCell);
+
+        card.appendChild(topRow);
+        card.appendChild(grid);
+        listEl.appendChild(card);
+      });
+    }
+
+    function getNavIconSvg(tabId) {
+      if (tabId === "account") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21a8 8 0 0 0-16 0"></path>
+          <circle cx="12" cy="8" r="4"></circle>
+        </svg>`;
+      }
+      if (tabId === "balance") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z"></path>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+          <circle cx="17" cy="13.5" r="1.2"></circle>
+        </svg>`;
+      }
+      if (tabId === "services") {
+        return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+        </svg>`;
+      }
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="8" y1="6" x2="21" y2="6"></line>
+        <line x1="8" y1="12" x2="21" y2="12"></line>
+        <line x1="8" y1="18" x2="21" y2="18"></line>
+        <circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"></circle>
+        <circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+        <circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"></circle>
+      </svg>`;
+    }
+
+    function renderBottomNav() {
+      const c = COPY[state.lang];
+      const navEl = document.getElementById("bottomNavBar");
+      navEl.innerHTML = "";
+
+      const order =
+        state.lang === "ar"
+          ? ["account", "balance", "services", "orders"]
+          : ["orders", "services", "balance", "account"];
+
+      order.forEach((tabId) => {
+        const isActive = tabId === "services";
+        const tabMeta = c.tabs[tabId];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-tab-btn" + (isActive ? " is-active" : "");
+        btn.setAttribute("aria-current", isActive ? "page" : "false");
+
+        const iconSlot = document.createElement("span");
+        iconSlot.className = "nav-icon-slot";
+        iconSlot.innerHTML = getNavIconSvg(tabId);
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "nav-tab-label";
+        labelSpan.textContent = tabMeta.label;
+
+        btn.appendChild(iconSlot);
+        btn.appendChild(labelSpan);
+
+        btn.addEventListener("click", () => {
+          showToast(tabMeta.toast);
+        });
+
+        navEl.appendChild(btn);
+      });
+    }
+
+    function renderScreen() {
+      const c = COPY[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+      document.title = c.docTitle;
+
+      document.getElementById("langSwitchBtn").textContent = c.langBtn;
+      document.getElementById("pageMainTitle").textContent = c.pageTitle;
+      document.getElementById("pageSubCaption").textContent = c.pageSubtitle;
+      document.getElementById("saveChangesBtn").textContent = c.saveBtn;
+
+      renderServiceCards();
+      renderBottomNav();
+    }
+
+    function validateAndSaveChanges() {
+      const c = COPY[state.lang];
+      state.invalidKeys.clear();
+
+      state.services.forEach((service) => {
+        const p = Number(service.price);
+        if (!Number.isFinite(p) || p <= 0) {
+          state.invalidKeys.add(`${service.id}:price`);
+        }
+
+        const rt = String(service.responseTime[state.lang] || "").trim();
+        if (!rt) {
+          state.invalidKeys.add(`${service.id}:responseTime`);
+        }
+
+        const up = Number(service.urgentPrice);
+        if (!Number.isFinite(up) || up <= 0) {
+          state.invalidKeys.add(`${service.id}:urgentPrice`);
+        }
+
+        const ut = String(service.urgentTime[state.lang] || "").trim();
+        if (!ut) {
+          state.invalidKeys.add(`${service.id}:urgentTime`);
+        }
+      });
+
+      if (state.invalidKeys.size > 0) {
+        renderServiceCards();
+        showToast(c.invalidToast);
+        return;
+      }
+
+      renderServiceCards();
+      openSummarySheet();
+      showToast(c.savedToast);
+    }
+
+    function openSummarySheet() {
+      const c = COPY[state.lang];
+      document.getElementById("summarySheetTitle").textContent = c.sheetTitle;
+      document.getElementById("summarySheetPill").textContent = c.sheetPill;
+      document.getElementById("summarySheetDesc").textContent = c.sheetDesc;
+      document.getElementById("closeSheetBtn").textContent = c.closeSheetBtn;
+      document.getElementById("resetDefaultsBtn").textContent = c.resetDefaultsBtn;
+
+      const stack = document.getElementById("summaryItemsStack");
+      stack.innerHTML = "";
+
+      state.services.forEach((service) => {
+        const isActive = service.status === "active";
+        const row = document.createElement("div");
+        row.className = "summary-service-row";
+
+        row.innerHTML = `
+          <div class="summary-row-head">
+            <span>${service.title[state.lang]}</span>
+            <span style="color:${isActive ? "var(--ink-active-badge)" : "var(--ink-paused-badge)"};">${
+          isActive ? c.activeBadge : c.pausedBadge
+        }</span>
+          </div>
+          <div class="summary-row-meta">
+            <span>${c.lblPrice}: ${service.price} ${c.currencyShort} · ${service.responseTime[state.lang]}</span>
+            <span>${c.urgentShort}: ${service.urgentPrice} ${c.currencyShort} · ${service.urgentTime[state.lang]}</span>
+          </div>
+        `;
+        stack.appendChild(row);
+      });
+
+      document.getElementById("summarySheet").classList.add("is-open");
+    }
+
+    function closeSummarySheet() {
+      document.getElementById("summarySheet").classList.remove("is-open");
+    }
+
+    document.getElementById("langSwitchBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderScreen();
+      showToast(COPY[state.lang].langToast);
+    });
+
+    document.getElementById("saveChangesBtn").addEventListener("click", validateAndSaveChanges);
+    document.getElementById("closeSheetBtn").addEventListener("click", closeSummarySheet);
+
+    document.getElementById("resetDefaultsBtn").addEventListener("click", () => {
+      state.services = cloneDefaultServices();
+      state.invalidKeys.clear();
+      closeSummarySheet();
+      renderScreen();
+      showToast(COPY[state.lang].resetToast);
+    });
+
+    document.getElementById("summarySheet").addEventListener("click", (e) => {
+      if (e.target.id === "summarySheet") {
+        closeSummarySheet();
+      }
+    });
+
+    renderScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

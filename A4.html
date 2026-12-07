@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — المزودون</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Theme Tokens — Exact Warm Cream/Sand & Emerald Palette
+    ========================================================================= */
+    :root {
+      --outer-canvas: #e5e0d5;
+      --screen-surface: #f7f4eb;
+      --card-surface: #fdfbf6;
+      --card-border: #e5dfd2;
+      --emerald-active: #114232;
+      --emerald-hover: #0d3327;
+      --nav-active-pill: #dceae2;
+      --ink-dark: #1a241e;
+      --ink-muted: #68706b;
+
+      /* Status Badge Tokens */
+      --badge-review-bg: #f8e9c4;
+      --badge-review-fg: #96600a;
+      --badge-approved-bg: #d9ece4;
+      --badge-approved-fg: #145b42;
+      --badge-alert-bg: #f6d8d5;
+      --badge-alert-fg: #a62b24;
+
+      --screen-shadow: 0 22px 52px rgba(17, 66, 50, 0.13);
+      --card-shadow: 0 5px 15px rgba(26, 36, 30, 0.045);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--outer-canvas);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 24px;
+    }
+
+    /* =========================================================================
+       Centered Mobile Screen Frame
+    ========================================================================= */
+    .mobile-frame {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      min-height: 820px;
+      background-color: var(--screen-surface);
+      border-radius: 28px;
+      box-shadow: var(--screen-shadow);
+      border: 1px solid rgba(26, 36, 30, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content-scroll {
+      flex: 1;
+      padding: 20px 16px 96px;
+      overflow-y: auto;
+    }
+
+    /* =========================================================================
+       Top Header Row
+       Visual placement in reference screenshot:
+       - Left side of row: "المزودون" heading
+       - Right side of row: Bell button + "English" pill button
+    ========================================================================= */
+    .top-header {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.25;
+      text-align: left;
+    }
+
+    .header-right-group {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--card-surface);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: #f2eee3;
+      border-color: var(--emerald-active);
+    }
+
+    .bell-circle-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--card-surface);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--card-border);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .bell-circle-btn:hover {
+      background-color: #f2eee3;
+      border-color: var(--emerald-active);
+    }
+
+    .unread-dot {
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--badge-review-fg);
+    }
+
+    /* =========================================================================
+       Filter Chips Row (Right-to-Left order)
+    ========================================================================= */
+    .filter-chips-bar {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-chips-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-item {
+      background-color: var(--card-surface);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .chip-item:hover {
+      border-color: var(--emerald-active);
+    }
+
+    .chip-item.is-selected {
+      background-color: var(--emerald-active);
+      color: #ffffff;
+      border-color: var(--emerald-active);
+    }
+
+    /* =========================================================================
+       Stacked Provider Cards
+    ========================================================================= */
+    .cards-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .provider-card {
+      width: 100%;
+      background-color: var(--card-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 19px;
+      padding: 15px 16px;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .provider-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(17, 66, 50, 0.26);
+      box-shadow: 0 9px 20px rgba(26, 36, 30, 0.07);
+    }
+
+    .provider-card:active {
+      transform: scale(0.99);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    /* Right-aligned subtitle + left-aligned status badge as in screenshot */
+    .card-footer-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .status-badge {
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge.review {
+      background-color: var(--badge-review-bg);
+      color: var(--badge-review-fg);
+    }
+
+    .status-badge.approved {
+      background-color: var(--badge-approved-bg);
+      color: var(--badge-approved-fg);
+    }
+
+    .status-badge.alert,
+    .status-badge.suspended {
+      background-color: var(--badge-alert-bg);
+      color: var(--badge-alert-fg);
+    }
+
+    .empty-filter-state {
+      background-color: var(--card-surface);
+      border: 1px dashed var(--card-border);
+      border-radius: 19px;
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       Bottom Navigation Bar (Right-to-Left: الرئيسية، الطلبات، المزودون، التحويلات، المزيد)
+    ========================================================================= */
+    .bottom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--card-surface);
+      border-top: 1px solid var(--card-border);
+      padding: 8px 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      direction: rtl;
+      z-index: 25;
+    }
+
+    .bar-tab {
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+      padding: 4px 2px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink-muted);
+      transition: color 0.18s ease;
+    }
+
+    .bar-icon-pill {
+      width: 46px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .bar-tab span {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .bar-tab.is-active {
+      color: var(--emerald-active);
+    }
+
+    .bar-tab.is-active .bar-icon-pill {
+      background-color: var(--nav-active-pill);
+      color: var(--emerald-active);
+    }
+
+    .bar-tab.is-active span {
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       Bottom Sheet & Modal Overlays
+    ========================================================================= */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 24, 19, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      z-index: 60;
+    }
+
+    .overlay-backdrop.is-open {
+      display: flex;
+    }
+
+    .overlay-sheet {
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--card-surface);
+      border-radius: 22px;
+      padding: 20px 18px 22px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+      animation: sheetRise 0.2s ease;
+    }
+
+    @keyframes sheetRise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-bar {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--card-border);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-top-line {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--emerald-active);
+    }
+
+    .details-box {
+      background-color: var(--screen-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .detail-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .detail-lbl {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .detail-val {
+      color: var(--ink-dark);
+      font-weight: 800;
+    }
+
+    .quick-actions-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .action-choice-btn {
+      background-color: var(--screen-surface);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .action-choice-btn:hover {
+      border-color: var(--emerald-active);
+    }
+
+    .action-choice-btn.is-current {
+      background-color: var(--emerald-active);
+      color: #ffffff;
+      border-color: var(--emerald-active);
+    }
+
+    .feedback-note {
+      display: none;
+      background-color: var(--nav-active-pill);
+      color: var(--emerald-active);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .feedback-note.is-shown {
+      display: block;
+    }
+
+    .notif-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .notif-item-row {
+      background-color: var(--screen-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sheet-close-btn {
+      width: 100%;
+      background-color: var(--emerald-active);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sheet-close-btn:hover {
+      background-color: var(--emerald-hover);
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-frame" id="baytnaProvidersApp">
+    <div class="content-scroll">
+      <!-- Top Header: "المزودون" on Left, Bell + "English" on Right -->
+      <header class="top-header">
+        <div class="header-right-group">
+          <button type="button" class="lang-pill-btn" id="langSwitchBtn">English</button>
+          <button type="button" class="bell-circle-btn" id="bellTriggerBtn" aria-label="الإشعارات">
+            <span class="unread-dot" id="unreadDot"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </button>
+        </div>
+        <h1 class="header-title" id="mainHeading">المزودون</h1>
+      </header>
+
+      <!-- Filter Chips Row -->
+      <section class="filter-chips-bar" id="filterChipsBar" aria-label="تصفية المزودين"></section>
+
+      <!-- Provider Cards Stack -->
+      <section class="cards-column" id="providerCardsColumn" aria-label="قائمة المزودين"></section>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-bar" id="bottomBar" aria-label="شريط التنقل السفلي"></nav>
+  </main>
+
+  <!-- Provider Detail & Quick Actions Sheet -->
+  <div class="overlay-backdrop" id="providerSheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="providerSheetTitle">
+    <div class="overlay-sheet">
+      <div class="sheet-bar"></div>
+      <div class="sheet-top-line">
+        <h2 class="sheet-title" id="providerSheetTitle"></h2>
+        <span class="status-badge" id="providerSheetBadge"></span>
+      </div>
+      <div class="details-box" id="providerDetailsBox"></div>
+      <div class="quick-actions-title" id="quickActionsTitle"></div>
+      <div class="quick-actions-grid" id="quickActionsGrid"></div>
+      <div class="feedback-note" id="feedbackNote"></div>
+      <button type="button" class="sheet-close-btn" id="closeProviderSheetBtn"></button>
+    </div>
+  </div>
+
+  <!-- Notifications & Navigation Feedback Modal -->
+  <div class="overlay-backdrop" id="infoSheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoSheetTitle">
+    <div class="overlay-sheet">
+      <div class="sheet-bar"></div>
+      <h2 class="sheet-title" id="infoSheetTitle" style="margin-bottom: 6px;"></h2>
+      <p class="detail-lbl" id="infoSheetDesc" style="margin-bottom: 12px; line-height: 1.6;"></p>
+      <div class="notif-items" id="infoSheetList"></div>
+      <button type="button" class="sheet-close-btn" id="closeInfoSheetBtn"></button>
+    </div>
+  </div>
+
+  <script>
+    const NAV_SVGS = {
+      home: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>`,
+      orders: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+      providers: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+      payouts: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>`,
+      more: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5" fill="currentColor"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle><circle cx="19" cy="12" r="1.5" fill="currentColor"></circle></svg>`
+    };
+
+    const DICTIONARY = {
+      ar: {
+        langBtn: "English",
+        heading: "المزودون",
+        closeBtn: "إغلاق",
+        emptyText: "لا يوجد مزودون ضمن هذا الفلتر حالياً.",
+        lblEmirate: "الإمارة",
+        lblService: "الخدمة",
+        lblLicense: "حالة الرخصة",
+        quickActionsTitle: "إجراءات المزود السريعة:",
+        statusUpdatedMsg: (name, label) => `تم تحديث حالة "${name}" إلى "${label}".`,
+        alertSentMsg: (name) => `تم إرسال تنبيه تجديد الرخصة إلى "${name}".`,
+        filters: [
+          { id: "all", label: "الكل" },
+          { id: "pending", label: "بانتظار الاعتماد" },
+          { id: "approved", label: "معتمدون" },
+          { id: "suspended", label: "موقوفون" }
+        ],
+        badges: {
+          review: "قيد المراجعة",
+          approved: "معتمد",
+          alert: "تنبيه",
+          suspended: "موقوف"
+        },
+        actions: [
+          { key: "approved", label: "اعتماد" },
+          { key: "review", label: "قيد المراجعة" },
+          { key: "alert", label: "تنبيه تجديد" },
+          { key: "suspended", label: "إيقاف" }
+        ],
+        nav: [
+          { id: "home", label: "الرئيسية", icon: "home" },
+          { id: "orders", label: "الطلبات", icon: "orders" },
+          { id: "providers", label: "المزودون", icon: "providers" },
+          { id: "payouts", label: "التحويلات", icon: "payouts" },
+          { id: "more", label: "المزيد", icon: "more" }
+        ],
+        notifications: {
+          title: "الإشعارات",
+          desc: "آخر تنبيهات المزودين والتراخيص على منصة بيتنا.",
+          rows: [
+            { title: "أنابيب الشرق · الرخصة تنتهي قريباً", meta: "تنبيه" },
+            { title: "واحة الإمارات · رخصة بانتظار التحقق", meta: "قيد المراجعة" },
+            { title: "أمان لمكافحة الحشرات · رخصة بانتظار التحقق", meta: "قيد المراجعة" }
+          ]
+        },
+        tabFeedback: {
+          title: "التنقل السفلي",
+          desc: (tabLabel) => `تم اختيار "${tabLabel}" مع بقاء تبويب "المزودون" نشطاً افتراضياً.`
+        }
+      },
+      en: {
+        langBtn: "العربية",
+        heading: "Providers",
+        closeBtn: "Close",
+        emptyText: "No providers match this filter right now.",
+        lblEmirate: "Emirate",
+        lblService: "Service",
+        lblLicense: "License State",
+        quickActionsTitle: "Quick Provider Actions:",
+        statusUpdatedMsg: (name, label) => `Updated "${name}" status to "${label}".`,
+        alertSentMsg: (name) => `Sent license renewal alert to "${name}".`,
+        filters: [
+          { id: "all", label: "All" },
+          { id: "pending", label: "Pending Approval" },
+          { id: "approved", label: "Approved" },
+          { id: "suspended", label: "Suspended" }
+        ],
+        badges: {
+          review: "Under Review",
+          approved: "Approved",
+          alert: "Alert",
+          suspended: "Suspended"
+        },
+        actions: [
+          { key: "approved", label: "Approve" },
+          { key: "review", label: "Under Review" },
+          { key: "alert", label: "Renewal Alert" },
+          { key: "suspended", label: "Suspend" }
+        ],
+        nav: [
+          { id: "home", label: "Home", icon: "home" },
+          { id: "orders", label: "Orders", icon: "orders" },
+          { id: "providers", label: "Providers", icon: "providers" },
+          { id: "payouts", label: "Payouts", icon: "payouts" },
+          { id: "more", label: "More", icon: "more" }
+        ],
+        notifications: {
+          title: "Notifications",
+          desc: "Latest provider and license alerts on Baytna.",
+          rows: [
+            { title: "Eastern Pipes · License expiring soon", meta: "Alert" },
+            { title: "Emirates Oasis · License pending verification", meta: "Under Review" },
+            { title: "Aman Pest Control · License pending verification", meta: "Under Review" }
+          ]
+        },
+        tabFeedback: {
+          title: "Bottom Navigation",
+          desc: (tabLabel) => `Tapped "${tabLabel}" while keeping "Providers" active by default.`
+        }
+      }
+    };
+
+    const initialProvidersData = [
+      {
+        id: "waha-al-emarat",
+        nameAr: "واحة الإمارات",
+        nameEn: "Emirates Oasis",
+        subtitleAr: "تنظيف · رخصة بانتظار التحقق",
+        subtitleEn: "Cleaning · License pending verification",
+        serviceAr: "تنظيف",
+        serviceEn: "Cleaning",
+        licenseAr: "رخصة بانتظار التحقق",
+        licenseEn: "License pending verification",
+        emirateAr: "دبي",
+        emirateEn: "Dubai",
+        filterGroup: "pending",
+        badgeKey: "review"
+      },
+      {
+        id: "aman-pest-control",
+        nameAr: "أمان لمكافحة الحشرات",
+        nameEn: "Aman Pest Control",
+        subtitleAr: "الحشرات · رخصة بانتظار التحقق",
+        subtitleEn: "Pest Control · License pending verification",
+        serviceAr: "الحشرات",
+        serviceEn: "Pest Control",
+        licenseAr: "رخصة بانتظار التحقق",
+        licenseEn: "License pending verification",
+        emirateAr: "أبوظبي",
+        emirateEn: "Abu Dhabi",
+        filterGroup: "pending",
+        badgeKey: "review"
+      },
+      {
+        id: "gulf-cleaning",
+        nameAr: "نظافة الخليج",
+        nameEn: "Gulf Cleaning",
+        subtitleAr: "تنظيف · رخصة سارية",
+        subtitleEn: "Cleaning · Valid license",
+        serviceAr: "تنظيف",
+        serviceEn: "Cleaning",
+        licenseAr: "رخصة سارية",
+        licenseEn: "Valid license",
+        emirateAr: "دبي",
+        emirateEn: "Dubai",
+        filterGroup: "approved",
+        badgeKey: "approved"
+      },
+      {
+        id: "eastern-pipes",
+        nameAr: "أنابيب الشرق",
+        nameEn: "Eastern Pipes",
+        subtitleAr: "الصيانة · الرخصة تنتهي قريباً",
+        subtitleEn: "Maintenance · License expiring soon",
+        serviceAr: "الصيانة",
+        serviceEn: "Maintenance",
+        licenseAr: "الرخصة تنتهي قريباً",
+        licenseEn: "License expiring soon",
+        emirateAr: "الشارقة",
+        emirateEn: "Sharjah",
+        filterGroup: "approved",
+        badgeKey: "alert"
+      },
+      {
+        id: "home-touch",
+        nameAr: "لمسة المنزل",
+        nameEn: "Home Touch",
+        subtitleAr: "تنظيف · موقوف",
+        subtitleEn: "Cleaning · Suspended",
+        serviceAr: "تنظيف",
+        serviceEn: "Cleaning",
+        licenseAr: "موقوف",
+        licenseEn: "Suspended",
+        emirateAr: "عجمان",
+        emirateEn: "Ajman",
+        filterGroup: "suspended",
+        badgeKey: "suspended"
+      }
+    ];
+
+    const state = {
+      lang: "ar",
+      activeFilter: "all",
+      selectedId: null,
+      noteText: "",
+      unread: true,
+      providers: initialProvidersData
+    };
+
+    function getProviderById(id) {
+      return state.providers.find((item) => item.id === id) || null;
+    }
+
+    function applyQuickAction(provider, actionKey) {
+      provider.badgeKey = actionKey;
+      if (actionKey === "approved") {
+        provider.filterGroup = "approved";
+        provider.licenseAr = "رخصة سارية";
+        provider.licenseEn = "Valid license";
+        provider.subtitleAr = `${provider.serviceAr} · رخصة سارية`;
+        provider.subtitleEn = `${provider.serviceEn} · Valid license`;
+      } else if (actionKey === "review") {
+        provider.filterGroup = "pending";
+        provider.licenseAr = "رخصة بانتظار التحقق";
+        provider.licenseEn = "License pending verification";
+        provider.subtitleAr = `${provider.serviceAr} · رخصة بانتظار التحقق`;
+        provider.subtitleEn = `${provider.serviceEn} · License pending verification`;
+      } else if (actionKey === "alert") {
+        provider.filterGroup = "approved";
+        provider.licenseAr = "الرخصة تنتهي قريباً";
+        provider.licenseEn = "License expiring soon";
+        provider.subtitleAr = `${provider.serviceAr} · الرخصة تنتهي قريباً`;
+        provider.subtitleEn = `${provider.serviceEn} · License expiring soon`;
+      } else if (actionKey === "suspended") {
+        provider.filterGroup = "suspended";
+        provider.licenseAr = "موقوف";
+        provider.licenseEn = "Suspended";
+        provider.subtitleAr = `${provider.serviceAr} · موقوف`;
+        provider.subtitleEn = `${provider.serviceEn} · Suspended`;
+      }
+
+      const d = DICTIONARY[state.lang];
+      const displayName = state.lang === "ar" ? provider.nameAr : provider.nameEn;
+      state.noteText =
+        actionKey === "alert"
+          ? d.alertSentMsg(displayName)
+          : d.statusUpdatedMsg(displayName, d.badges[actionKey]);
+    }
+
+    function openProviderSheet(providerId) {
+      state.selectedId = providerId;
+      state.noteText = "";
+      renderProviderSheet();
+      document.getElementById("providerSheetBackdrop").classList.add("is-open");
+    }
+
+    function closeProviderSheet() {
+      state.selectedId = null;
+      state.noteText = "";
+      document.getElementById("providerSheetBackdrop").classList.remove("is-open");
+    }
+
+    function openInfoSheet(title, desc, rows = []) {
+      const d = DICTIONARY[state.lang];
+      document.getElementById("infoSheetTitle").textContent = title;
+      document.getElementById("infoSheetDesc").textContent = desc;
+      document.getElementById("closeInfoSheetBtn").textContent = d.closeBtn;
+
+      const listEl = document.getElementById("infoSheetList");
+      listEl.innerHTML = "";
+      rows.forEach((r) => {
+        const div = document.createElement("div");
+        div.className = "notif-item-row";
+        div.innerHTML = `<span>${r.title}</span><span>${r.meta}</span>`;
+        listEl.appendChild(div);
+      });
+
+      document.getElementById("infoSheetBackdrop").classList.add("is-open");
+    }
+
+    function closeInfoSheet() {
+      document.getElementById("infoSheetBackdrop").classList.remove("is-open");
+    }
+
+    function renderProviderSheet() {
+      const provider = getProviderById(state.selectedId);
+      if (!provider) return;
+
+      const d = DICTIONARY[state.lang];
+      const isAr = state.lang === "ar";
+      const name = isAr ? provider.nameAr : provider.nameEn;
+      const service = isAr ? provider.serviceAr : provider.serviceEn;
+      const license = isAr ? provider.licenseAr : provider.licenseEn;
+      const emirate = isAr ? provider.emirateAr : provider.emirateEn;
+
+      document.getElementById("providerSheetTitle").textContent = name;
+      const badgeEl = document.getElementById("providerSheetBadge");
+      badgeEl.textContent = d.badges[provider.badgeKey];
+      badgeEl.className = `status-badge ${provider.badgeKey}`;
+
+      document.getElementById("providerDetailsBox").innerHTML = `
+        <div class="detail-line">
+          <span class="detail-lbl">${d.lblService}</span>
+          <span class="detail-val">${service}</span>
+        </div>
+        <div class="detail-line">
+          <span class="detail-lbl">${d.lblLicense}</span>
+          <span class="detail-val">${license}</span>
+        </div>
+        <div class="detail-line">
+          <span class="detail-lbl">${d.lblEmirate}</span>
+          <span class="detail-val">${emirate}</span>
+        </div>
+      `;
+
+      document.getElementById("quickActionsTitle").textContent = d.quickActionsTitle;
+      document.getElementById("closeProviderSheetBtn").textContent = d.closeBtn;
+
+      const actionsGrid = document.getElementById("quickActionsGrid");
+      actionsGrid.innerHTML = "";
+      d.actions.forEach((act) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "action-choice-btn" + (provider.badgeKey === act.key ? " is-current" : "");
+        btn.textContent = act.label;
+        btn.addEventListener("click", () => {
+          applyQuickAction(provider, act.key);
+          renderProvidersScreen();
+          renderProviderSheet();
+        });
+        actionsGrid.appendChild(btn);
+      });
+
+      const noteEl = document.getElementById("feedbackNote");
+      if (state.noteText) {
+        noteEl.textContent = state.noteText;
+        noteEl.classList.add("is-shown");
+      } else {
+        noteEl.textContent = "";
+        noteEl.classList.remove("is-shown");
+      }
+    }
+
+    function renderProvidersScreen() {
+      const d = DICTIONARY[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      document.getElementById("langSwitchBtn").textContent = d.langBtn;
+      document.getElementById("mainHeading").textContent = d.heading;
+      document.getElementById("unreadDot").style.display = state.unread ? "block" : "none";
+
+      // 1. Filter Chips Row
+      const chipsBar = document.getElementById("filterChipsBar");
+      chipsBar.innerHTML = "";
+      d.filters.forEach((f) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-item" + (state.activeFilter === f.id ? " is-selected" : "");
+        btn.textContent = f.label;
+        btn.setAttribute("aria-pressed", state.activeFilter === f.id ? "true" : "false");
+        btn.addEventListener("click", () => {
+          state.activeFilter = f.id;
+          renderProvidersScreen();
+        });
+        chipsBar.appendChild(btn);
+      });
+
+      // 2. Provider Cards Stack
+      const filteredCards =
+        state.activeFilter === "all"
+          ? state.providers
+          : state.providers.filter((p) => p.filterGroup === state.activeFilter);
+
+      const columnEl = document.getElementById("providerCardsColumn");
+      columnEl.innerHTML = "";
+
+      if (filteredCards.length === 0) {
+        const emptyDiv = document.createElement("div");
+        emptyDiv.className = "empty-filter-state";
+        emptyDiv.textContent = d.emptyText;
+        columnEl.appendChild(emptyDiv);
+      } else {
+        filteredCards.forEach((p) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "provider-card";
+          const title = isAr ? p.nameAr : p.nameEn;
+          const subtitle = isAr ? p.subtitleAr : p.subtitleEn;
+          const badgeLabel = d.badges[p.badgeKey];
+
+          card.innerHTML = `
+            <div class="card-title">${title}</div>
+            <div class="card-footer-row">
+              <span class="card-subtitle">${subtitle}</span>
+              <span class="status-badge ${p.badgeKey}">${badgeLabel}</span>
+            </div>
+          `;
+          card.addEventListener("click", () => openProviderSheet(p.id));
+          columnEl.appendChild(card);
+        });
+      }
+
+      // 3. Bottom Navigation Bar ("المزودون" active by default)
+      const bottomBar = document.getElementById("bottomBar");
+      bottomBar.innerHTML = "";
+      d.nav.forEach((tab) => {
+        const isProvidersTab = tab.id === "providers";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bar-tab" + (isProvidersTab ? " is-active" : "");
+        btn.setAttribute("aria-current", isProvidersTab ? "page" : "false");
+        btn.innerHTML = `
+          <div class="bar-icon-pill">${NAV_SVGS[tab.icon]}</div>
+          <span>${tab.label}</span>
+        `;
+        btn.addEventListener("click", () => {
+          if (!isProvidersTab) {
+            openInfoSheet(d.tabFeedback.title, d.tabFeedback.desc(tab.label));
+          }
+        });
+        bottomBar.appendChild(btn);
+      });
+    }
+
+    document.getElementById("langSwitchBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderProvidersScreen();
+      if (state.selectedId) {
+        renderProviderSheet();
+      }
+    });
+
+    document.getElementById("bellTriggerBtn").addEventListener("click", () => {
+      state.unread = false;
+      renderProvidersScreen();
+      const n = DICTIONARY[state.lang].notifications;
+      openInfoSheet(n.title, n.desc, n.rows);
+    });
+
+    document.getElementById("closeProviderSheetBtn").addEventListener("click", closeProviderSheet);
+    document.getElementById("providerSheetBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "providerSheetBackdrop") {
+        closeProviderSheet();
+      }
+    });
+
+    document.getElementById("closeInfoSheetBtn").addEventListener("click", closeInfoSheet);
+    document.getElementById("infoSheetBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "infoSheetBackdrop") {
+        closeInfoSheet();
+      }
+    });
+
+    renderProvidersScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

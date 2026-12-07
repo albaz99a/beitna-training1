@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — دخول الأدمن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Theme & Surface Tokens */
+    :root {
+      --bg-outer: #e6e1d6;
+      --bg-screen: #f6f2e8;
+      --bg-card: #fdfbf6;
+      --green-dark: #0e3d2d;
+      --green-mid: #17523e;
+      --amber: #e69b22;
+      --amber-hover: #cf8512;
+      --text-main: #18201c;
+      --text-muted: #68706b;
+      --border-soft: #d8d1c2;
+      --danger: #b42318;
+      --success: #0e3d2d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px;
+    }
+
+    /* Standalone Mobile Screen Container */
+    .screen {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-screen);
+      border-radius: 26px;
+      padding: 22px 20px 24px;
+      box-shadow: 0 18px 45px rgba(14, 61, 45, 0.14);
+      border: 1px solid rgba(14, 61, 45, 0.1);
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .lang-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--green-dark);
+      background-color: #f2ede2;
+    }
+
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--green-dark);
+      background-color: #f2ede2;
+    }
+
+    /* Brand Header */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: var(--green-dark);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 6px 16px rgba(14, 61, 45, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Title & Subtitle */
+    .heading-block {
+      margin-bottom: 22px;
+    }
+
+    .login-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .login-subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Form Fields */
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-input {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input::placeholder {
+      color: #8b918c;
+      font-weight: 500;
+    }
+
+    .field-input:focus {
+      border-color: var(--green-dark);
+      box-shadow: 0 0 0 3px rgba(14, 61, 45, 0.1);
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      inset-inline-end: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .toggle-pass-btn:hover {
+      color: var(--green-dark);
+    }
+
+    .otp-input {
+      letter-spacing: 3px;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 20px;
+      text-align: center;
+    }
+
+    .status-msg.error {
+      color: var(--danger);
+    }
+
+    .status-msg.success {
+      color: var(--success);
+    }
+
+    /* Submit Action */
+    .bottom-actions {
+      margin-top: 28px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--amber);
+      color: #151a17;
+      border: none;
+      border-radius: 15px;
+      padding: 15px 20px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(230, 155, 34, 0.26);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--amber-hover);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* In-App Feedback Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 22, 18, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 22px;
+      max-width: 350px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-box h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .modal-btn {
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <div>
+      <!-- Top Controls -->
+      <div class="top-bar">
+        <button type="button" class="lang-btn" id="langBtn">English</button>
+        <button type="button" class="back-btn" id="backBtn" aria-label="Back">›</button>
+      </div>
+
+      <!-- Brand & Panel Sub-label -->
+      <div class="brand-row">
+        <div class="brand-badge" aria-hidden="true">🏠</div>
+        <div>
+          <div class="brand-title" id="brandTitle">بيتنا</div>
+          <div class="brand-sub" id="brandSub">لوحة الأدمن</div>
+        </div>
+      </div>
+
+      <!-- Screen Heading -->
+      <div class="heading-block">
+        <h1 class="login-title" id="loginTitle">دخول الأدمن</h1>
+        <p class="login-subtitle" id="loginSubtitle">لفريق بيتنا فقط.</p>
+      </div>
+
+      <!-- Admin Login Form -->
+      <form class="form-fields" id="adminLoginForm" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="emailInput" id="emailLabel">البريد الإلكتروني</label>
+          <div class="input-wrap">
+            <input
+              type="email"
+              class="field-input"
+              id="emailInput"
+              placeholder="admin@baytna.ae"
+              autocomplete="username"
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="passwordInput" id="passwordLabel">كلمة المرور</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              class="field-input"
+              id="passwordInput"
+              placeholder="•••••••••"
+              autocomplete="current-password"
+            />
+            <button type="button" class="toggle-pass-btn" id="togglePassBtn">إظهار</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="otpInput" id="otpLabel">رمز التحقق</label>
+          <div class="input-wrap">
+            <input
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              class="field-input otp-input"
+              id="otpInput"
+              placeholder="6 أرقام"
+            />
+          </div>
+        </div>
+
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <!-- Primary Submit CTA -->
+    <div class="bottom-actions">
+      <button type="submit" form="adminLoginForm" class="submit-btn" id="submitBtn">دخول</button>
+    </div>
+  </main>
+
+  <!-- Feedback Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <p id="modalMessage"></p>
+      <button type="button" class="modal-btn" id="modalClose">حسناً</button>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        backSymbol: "›",
+        brandTitle: "بيتنا",
+        brandSub: "لوحة الأدمن",
+        loginTitle: "دخول الأدمن",
+        loginSubtitle: "لفريق بيتنا فقط.",
+        emailLabel: "البريد الإلكتروني",
+        emailPlaceholder: "admin@baytna.ae",
+        passwordLabel: "كلمة المرور",
+        otpLabel: "رمز التحقق",
+        otpPlaceholder: "6 أرقام",
+        submitBtn: "دخول",
+        showPass: "إظهار",
+        hidePass: "إخفاء",
+        modalClose: "حسناً",
+        errEmail: "يرجى إدخال بريد إلكتروني صحيح.",
+        errPassword: "يرجى إدخال كلمة المرور.",
+        errOtp: "يرجى إدخال رمز التحقق المكوّن من 6 أرقام.",
+        successTitle: "تم التحقق",
+        successMsg: "جاري الدخول إلى لوحة الأدمن...",
+        backTitle: "الرجوع",
+        backMsg: "العودة إلى شاشة اختيار الدور."
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        backSymbol: "‹",
+        brandTitle: "Baytna",
+        brandSub: "Admin Panel",
+        loginTitle: "Admin Sign In",
+        loginSubtitle: "Baytna team only.",
+        emailLabel: "Email Address",
+        emailPlaceholder: "admin@baytna.ae",
+        passwordLabel: "Password",
+        otpLabel: "Verification Code",
+        otpPlaceholder: "6 digits",
+        submitBtn: "Sign In",
+        showPass: "Show",
+        hidePass: "Hide",
+        modalClose: "OK",
+        errEmail: "Please enter a valid email address.",
+        errPassword: "Please enter your password.",
+        errOtp: "Please enter the 6-digit verification code.",
+        successTitle: "Verified",
+        successMsg: "Signing in to the Admin Panel...",
+        backTitle: "Back",
+        backMsg: "Returning to the role selection screen."
+      }
+    };
+
+    let currentLang = "ar";
+    let showPassword = false;
+
+    function applyLanguage() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("backBtn").textContent = t.backSymbol;
+      document.getElementById("brandTitle").textContent = t.brandTitle;
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("loginTitle").textContent = t.loginTitle;
+      document.getElementById("loginSubtitle").textContent = t.loginSubtitle;
+      document.getElementById("emailLabel").textContent = t.emailLabel;
+      document.getElementById("emailInput").placeholder = t.emailPlaceholder;
+      document.getElementById("passwordLabel").textContent = t.passwordLabel;
+      document.getElementById("otpLabel").textContent = t.otpLabel;
+      document.getElementById("otpInput").placeholder = t.otpPlaceholder;
+      document.getElementById("submitBtn").textContent = t.submitBtn;
+      document.getElementById("modalClose").textContent = t.modalClose;
+      document.getElementById("togglePassBtn").textContent = showPassword ? t.hidePass : t.showPass;
+    }
+
+    function openModal(title, message) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    // Toggle Arabic / English layout
+    document.getElementById("langBtn").addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      applyLanguage();
+    });
+
+    // Show / hide password input
+    document.getElementById("togglePassBtn").addEventListener("click", () => {
+      showPassword = !showPassword;
+      const passInput = document.getElementById("passwordInput");
+      passInput.type = showPassword ? "text" : "password";
+      document.getElementById("togglePassBtn").textContent = showPassword
+        ? I18N[currentLang].hidePass
+        : I18N[currentLang].showPass;
+    });
+
+    // Restrict OTP to 6 numeric digits only
+    document.getElementById("otpInput").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
+    });
+
+    // Back button action
+    document.getElementById("backBtn").addEventListener("click", () => {
+      const t = I18N[currentLang];
+      openModal(t.backTitle, t.backMsg);
+    });
+
+    // Validate and submit login form
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = I18N[currentLang];
+      const statusEl = document.getElementById("statusMsg");
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value.trim();
+      const otp = document.getElementById("otpInput").value.trim();
+
+      statusEl.className = "status-msg";
+      statusEl.textContent = "";
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        statusEl.classList.add("error");
+        statusEl.textContent = t.errEmail;
+        return;
+      }
+
+      if (!password) {
+        statusEl.classList.add("error");
+        statusEl.textContent = t.errPassword;
+        return;
+      }
+
+      if (!/^\d{6}$/.test(otp)) {
+        statusEl.classList.add("error");
+        statusEl.textContent = t.errOtp;
+        return;
+      }
+
+      statusEl.classList.add("success");
+      statusEl.textContent = t.successMsg;
+      openModal(t.successTitle, `${t.successMsg} (${email})`);
+    });
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") {
+        closeModal();
+      }
+    });
+
+    applyLanguage();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

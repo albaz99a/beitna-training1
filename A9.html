@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — تحويل نظافة الخليج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Admin Payout Settlement Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-canvas: #E6E0D3;
+      --bg-screen: #F3EDE0;
+      --bg-card: #FAF6EE;
+      --bg-copy-btn: #E4EFEA;
+      --bg-warning: #F7E9CA;
+      --bg-cta: #E6A32E;
+      --bg-cta-hover: #D4911E;
+      --bg-cta-done: #134E3A;
+
+      --ink-forest: #0F3E2E;
+      --ink-forest-mid: #134E3A;
+      --ink-muted: #7C786F;
+      --ink-warning: #8C5E14;
+      --ink-white: #FFFFFF;
+
+      --border-card: #E2D9C8;
+      --border-divider: #EAE2D3;
+      --border-back: #C8BEA9;
+      --border-lang: #B5AA92;
+      --border-input: #DDD4C3;
+
+      --screen-shadow: 0 22px 54px rgba(15, 62, 46, 0.13);
+      --card-shadow: 0 5px 16px rgba(15, 62, 46, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-forest);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 28px;
+    }
+
+    /* =========================================================================
+       Centered Mobile Screen Container (max-width: 410px)
+    ========================================================================= */
+    .mobile-screen {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      min-height: 820px;
+      background-color: var(--bg-screen);
+      border-radius: 28px;
+      padding: 20px 16px 24px;
+      box-shadow: var(--screen-shadow);
+      border: 1px solid var(--border-input);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .top-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================================
+       Top Header Row:
+       In RTL: Right -> circular "<" back button + bold title "تحويل نظافة الخليج"
+               Left  -> pill button "English"
+    ========================================================================= */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .header-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--ink-forest);
+      border: 1px solid var(--border-back);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: #f3ede0;
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-card);
+      color: var(--ink-forest);
+      border: 1px solid var(--border-lang);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: #f3ede0;
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Summary Breakdown Card (#FAF6EE, 4 Rows)
+    ========================================================================= */
+    .summary-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 4px 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-divider);
+      direction: ltr; /* Keep right-side label & left-side bold value exact across RTL/LTR */
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-value-bold {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      line-height: 1.35;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .summary-label-muted {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.35;
+      text-align: right;
+    }
+
+    /* =========================================================================
+       IBAN Card (#FAF6EE, top-right label + soft mint copy box & bold IBAN)
+    ========================================================================= */
+    .iban-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 14px 16px 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .iban-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .iban-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .settled-tag {
+      display: none;
+      background-color: var(--bg-copy-btn);
+      color: var(--ink-forest-mid);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .settled-tag.is-shown {
+      display: inline-block;
+    }
+
+    .iban-body-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      direction: ltr; /* Copy button on left, bold wrapped IBAN beside it just like reference */
+    }
+
+    .copy-square-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--bg-copy-btn);
+      color: var(--ink-forest-mid);
+      border: 1px solid rgba(19, 78, 58, 0.14);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .copy-square-btn:hover {
+      background-color: #d6e6df;
+    }
+
+    .copy-square-btn:active {
+      transform: scale(0.95);
+    }
+
+    .iban-number-text {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      line-height: 1.42;
+      letter-spacing: 0.3px;
+      text-align: left;
+      direction: ltr;
+      unicode-bidi: isolate;
+      word-break: break-word;
+    }
+
+    /* =========================================================================
+       Warning Notice Banner (#F7E9CA, border-radius 16px)
+    ========================================================================= */
+    .warning-banner {
+      background-color: var(--bg-warning);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr; /* Warning triangle icon on left, text on right matching screenshot */
+    }
+
+    .warning-icon {
+      width: 19px;
+      height: 19px;
+      color: var(--ink-warning);
+      flex-shrink: 0;
+    }
+
+    .warning-banner-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-forest);
+      line-height: 1.45;
+      text-align: right;
+      flex: 1;
+    }
+
+    /* =========================================================================
+       Bottom Primary CTA Button (#E6A32E, border-radius 16px)
+    ========================================================================= */
+    .bottom-cta-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .primary-cta-btn {
+      width: 100%;
+      background-color: var(--bg-cta);
+      color: var(--ink-forest);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(230, 163, 46, 0.24);
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .primary-cta-btn:hover {
+      background-color: var(--bg-cta-hover);
+    }
+
+    .primary-cta-btn:active {
+      transform: scale(0.99);
+    }
+
+    .primary-cta-btn.is-completed {
+      background-color: var(--bg-cta-done);
+      color: var(--ink-white);
+      box-shadow: 0 8px 18px rgba(19, 78, 58, 0.22);
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      width: calc(100% - 32px);
+      max-width: 378px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(15, 62, 46, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Confirmation / Receipt Sheet Modal
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 34, 27, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 22px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 22px 48px rgba(15, 34, 27, 0.25);
+      animation: sheetSlide 0.2s ease;
+    }
+
+    @keyframes sheetSlide {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-card);
+      margin: 0 auto 14px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .receipt-box {
+      background-color: var(--bg-screen);
+      border: 1px solid var(--border-card);
+      border-radius: 15px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .receipt-key {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .receipt-val {
+      color: var(--ink-forest);
+      font-weight: 800;
+      text-align: end;
+    }
+
+    .receipt-iban {
+      font-size: 12px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      background-color: var(--bg-cta);
+      color: var(--ink-forest);
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .confirm-btn:hover {
+      background-color: var(--bg-cta-hover);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      background-color: var(--bg-screen);
+      color: var(--ink-forest);
+      border: 1px solid var(--border-input);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      background-color: #eae3d3;
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-screen" id="payoutSettlementScreen">
+    <div class="top-stack">
+      <!-- Top Header Row: Right -> "<" back button + "تحويل نظافة الخليج"; Left -> "English" pill -->
+      <header class="top-header">
+        <div class="header-right-group">
+          <button type="button" class="back-circle-btn" id="backBtn" aria-label="رجوع">&lt;</button>
+          <h1 class="page-title" id="pageTitle">تحويل نظافة الخليج</h1>
+        </div>
+        <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+      </header>
+
+      <!-- Summary Breakdown Card (4 Rows) -->
+      <section class="summary-card" id="summaryCard" aria-label="تفاصيل التحويل"></section>
+
+      <!-- IBAN Card -->
+      <section class="iban-card" aria-label="الآيبان">
+        <div class="iban-card-header">
+          <span class="iban-label" id="ibanLabel">الآيبان</span>
+          <span class="settled-tag" id="settledTag"></span>
+        </div>
+        <div class="iban-body-row">
+          <button type="button" class="copy-square-btn" id="copyIbanBtn" aria-label="نسخ الآيبان">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <span class="iban-number-text" id="ibanNumberText">AE07 0331 2345 6789 0123 456</span>
+        </div>
+      </section>
+
+      <!-- Warning Notice Banner -->
+      <div class="warning-banner" role="note">
+        <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span class="warning-banner-text" id="warningBannerText">حوّل من بنكك، ثم اضغط تم التحويل.</span>
+      </div>
+    </div>
+
+    <!-- Bottom Primary CTA Button -->
+    <div class="bottom-cta-area">
+      <button type="button" class="primary-cta-btn" id="markTransferredBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="ctaBtnLabel">تم التحويل</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Transfer Confirmation / Receipt Modal -->
+  <div class="modal-backdrop" id="transferModal" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <h2 class="modal-title" id="transferModalTitle"></h2>
+      <p class="modal-desc" id="transferModalDesc"></p>
+      <div class="receipt-box" id="transferReceiptBox"></div>
+      <div class="modal-actions" id="transferModalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    const IBAN_RAW = "AE07 0331 2345 6789 0123 456";
+    const TRANSFER_REF = "TRF-20418-GC";
+
+    const STRINGS = {
+      ar: {
+        langBtn: "English",
+        pageTitle: "تحويل نظافة الخليج",
+        ibanLabel: "الآيبان",
+        warningText: "حوّل من بنكك، ثم اضغط تم التحويل.",
+        ctaBtn: "تم التحويل",
+        completedBtn: "عرض إيصال التحويل ✓",
+        settledBadge: "تم التحويل",
+        copiedToast: "تم نسخ الآيبان",
+        backToast: "العودة إلى شاشة التحويلات.",
+        rows: [
+          { label: "عدد الطلبات", value: "6 طلبات" },
+          { label: "إجمالي الطلبات", value: "1,080 د.إ" },
+          { label: "عمولة بيتنا 25%", value: "270- د.إ" },
+          { label: "المبلغ المستحق", value: "810 د.إ" }
+        ],
+        confirmTitle: "تأكيد إتمام التحويل",
+        confirmDesc: "راجع بيانات المستفيد ورقم الآيبان قبل تأكيد تسجيل التحويل في بيتنا.",
+        completedTitle: "إيصال التحويل البنكي",
+        completedDesc: "تم تسجيل عملية التحويل بنجاح للمستفيد في لوحة تحكم بيتنا.",
+        beneficiaryKey: "المستفيد",
+        beneficiaryVal: "نظافة الخليج",
+        amountKey: "المبلغ المحوّل",
+        amountVal: "810 د.إ",
+        ibanKey: "الآيبان",
+        refKey: "رقم المرجع",
+        statusKey: "الحالة",
+        statusPendingVal: "بانتظار التأكيد",
+        statusDoneVal: "تم التحويل",
+        confirmActionBtn: "تأكيد التحويل الآن",
+        closeBtn: "إغلاق",
+        resetBtn: "إعادة تعيين الحالة",
+        confirmedToast: "تم تأكيد تحويل 810 د.إ إلى نظافة الخليج.",
+        resetToast: "تمت إعادة حالة التحويل إلى بانتظار التأكيد."
+      },
+      en: {
+        langBtn: "العربية",
+        pageTitle: "Gulf Cleaning Payout",
+        ibanLabel: "IBAN",
+        warningText: "Transfer from your bank, then tap Mark as Transferred.",
+        ctaBtn: "Mark as Transferred",
+        completedBtn: "View Transfer Receipt ✓",
+        settledBadge: "Transferred",
+        copiedToast: "IBAN copied",
+        backToast: "Returning to Payouts screen.",
+        rows: [
+          { label: "Orders Count", value: "6 orders" },
+          { label: "Orders Total", value: "1,080 AED" },
+          { label: "Baytna Commission 25%", value: "-270 AED" },
+          { label: "Net Payable", value: "810 AED" }
+        ],
+        confirmTitle: "Confirm Payout Transfer",
+        confirmDesc: "Review beneficiary details and IBAN before recording this transfer in Baytna.",
+        completedTitle: "Payout Transfer Receipt",
+        completedDesc: "Transfer has been recorded for the provider in Baytna Admin.",
+        beneficiaryKey: "Beneficiary",
+        beneficiaryVal: "Gulf Cleaning",
+        amountKey: "Transfer Amount",
+        amountVal: "810 AED",
+        ibanKey: "IBAN",
+        refKey: "Reference No.",
+        statusKey: "Status",
+        statusPendingVal: "Pending Confirmation",
+        statusDoneVal: "Transferred",
+        confirmActionBtn: "Confirm Transfer",
+        closeBtn: "Close",
+        resetBtn: "Reset Status",
+        confirmedToast: "Confirmed 810 AED payout to Gulf Cleaning.",
+        resetToast: "Payout status reset to pending confirmation."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      transferred: false
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2400);
+    }
+
+    function copyIbanValue() {
+      const s = STRINGS[state.lang];
+      try {
+        const temp = document.createElement("input");
+        temp.value = IBAN_RAW;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      } catch (err) {
+        // Fallback if clipboard execution is restricted
+      }
+      showToast(s.copiedToast);
+    }
+
+    function openTransferModal() {
+      renderTransferModal();
+      document.getElementById("transferModal").classList.add("is-open");
+    }
+
+    function closeTransferModal() {
+      document.getElementById("transferModal").classList.remove("is-open");
+    }
+
+    function renderTransferModal() {
+      const s = STRINGS[state.lang];
+      const isDone = state.transferred;
+
+      document.getElementById("transferModalTitle").textContent = isDone ? s.completedTitle : s.confirmTitle;
+      document.getElementById("transferModalDesc").textContent = isDone ? s.completedDesc : s.confirmDesc;
+
+      document.getElementById("transferReceiptBox").innerHTML = `
+        <div class="receipt-row">
+          <span class="receipt-key">${s.beneficiaryKey}</span>
+          <span class="receipt-val">${s.beneficiaryVal}</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-key">${s.amountKey}</span>
+          <span class="receipt-val" style="direction:ltr;">${s.amountVal}</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-key">${s.ibanKey}</span>
+          <span class="receipt-val receipt-iban">${IBAN_RAW}</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-key">${s.refKey}</span>
+          <span class="receipt-val" style="direction:ltr;">${TRANSFER_REF}</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-key">${s.statusKey}</span>
+          <span class="receipt-val">${isDone ? s.statusDoneVal : s.statusPendingVal}</span>
+        </div>
+      `;
+
+      const actionsEl = document.getElementById("transferModalActions");
+      actionsEl.innerHTML = "";
+
+      if (!isDone) {
+        const confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.className = "confirm-btn";
+        confirmBtn.textContent = s.confirmActionBtn;
+        confirmBtn.addEventListener("click", () => {
+          state.transferred = true;
+          renderScreen();
+          renderTransferModal();
+          showToast(s.confirmedToast);
+        });
+        actionsEl.appendChild(confirmBtn);
+      } else {
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "secondary-btn";
+        resetBtn.textContent = s.resetBtn;
+        resetBtn.addEventListener("click", () => {
+          state.transferred = false;
+          renderScreen();
+          closeTransferModal();
+          showToast(s.resetToast);
+        });
+        actionsEl.appendChild(resetBtn);
+      }
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "secondary-btn";
+      closeBtn.textContent = s.closeBtn;
+      closeBtn.addEventListener("click", closeTransferModal);
+      actionsEl.appendChild(closeBtn);
+    }
+
+    function renderScreen() {
+      const s = STRINGS[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      document.getElementById("langBtn").textContent = s.langBtn;
+      document.getElementById("pageTitle").textContent = s.pageTitle;
+      document.getElementById("ibanLabel").textContent = s.ibanLabel;
+      document.getElementById("ibanNumberText").textContent = IBAN_RAW;
+      document.getElementById("warningBannerText").textContent = s.warningText;
+
+      const tagEl = document.getElementById("settledTag");
+      tagEl.textContent = s.settledBadge;
+      tagEl.classList.toggle("is-shown", state.transferred);
+
+      const ctaBtn = document.getElementById("markTransferredBtn");
+      ctaBtn.classList.toggle("is-completed", state.transferred);
+      document.getElementById("ctaBtnLabel").textContent = state.transferred ? s.completedBtn : s.ctaBtn;
+
+      // Render 4 summary rows
+      const summaryCard = document.getElementById("summaryCard");
+      summaryCard.innerHTML = "";
+      s.rows.forEach((row) => {
+        const div = document.createElement("div");
+        div.className = "summary-row";
+        div.innerHTML = `
+          <span class="summary-value-bold">${row.value}</span>
+          <span class="summary-label-muted">${row.label}</span>
+        `;
+        summaryCard.appendChild(div);
+      });
+    }
+
+    // Event Listeners
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderScreen();
+      if (document.getElementById("transferModal").classList.contains("is-open")) {
+        renderTransferModal();
+      }
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showToast(STRINGS[state.lang].backToast);
+    });
+
+    document.getElementById("copyIbanBtn").addEventListener("click", copyIbanValue);
+
+    document.getElementById("markTransferredBtn").addEventListener("click", openTransferModal);
+
+    document.getElementById("transferModal").addEventListener("click", (e) => {
+      if (e.target.id === "transferModal") {
+        closeTransferModal();
+      }
+    });
+
+    renderScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

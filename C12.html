@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>تنظيف عميق - متابعة الحجز</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Inter for crisp Arabic/English UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        creamBg: '#F7F4EB',
+                        cardCream: '#FDFBF7',
+                        sandChat: '#EDE7D7',
+                        bubbleLight: '#FBF9F4',
+                        forestGreen: '#134B3E',
+                        forestDark: '#1B2A24',
+                        tealSoft: '#DCE8E6',
+                        amberGold: '#EDA626',
+                        amberHover: '#DF9718',
+                        borderWarm: '#B7B09E',
+                        borderSubtle: '#E5DFD0',
+                        mutedGray: '#7A7568',
+                        pendingCircle: '#DDD4C2',
+                        pendingText: '#9A9384'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#EAE5D9] min-h-screen flex items-center justify-center p-0 sm:p-4 font-arabic text-forestDark antialiased selection:bg-forestGreen selection:text-white">
+
+    <!-- Mobile App Frame -->
+    <main id="appContainer" class="w-full max-w-[410px] min-h-screen sm:min-h-[844px] bg-creamBg sm:rounded-[36px] sm:shadow-2xl sm:border sm:border-borderSubtle flex flex-col justify-between px-5 py-6 relative overflow-hidden transition-all duration-300">
+        
+        <!-- Top Content Wrapper -->
+        <div class="flex flex-col space-y-5">
+            
+            <!-- Top Navigation Bar -->
+            <header class="flex items-center justify-between pt-1">
+                <!-- Back Button (Right in RTL, Left in LTR) -->
+                <button id="backBtn" onclick="showToast(currentLang === 'ar' ? 'العودة إلى قائمة الحجوزات' : 'Returning to bookings list')" aria-label="رجوع" class="w-11 h-11 rounded-full bg-cardCream border border-borderWarm flex items-center justify-center text-forestDark hover:bg-sandChat/60 active:scale-95 transition-all shadow-xs">
+                    <svg id="backIcon" class="w-5 h-5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+
+                <!-- Language Toggle Pill (Left in RTL, Right in LTR) -->
+                <button id="langToggleBtn" onclick="toggleLanguage()" class="px-5 py-2 rounded-full bg-cardCream border border-borderWarm text-sm font-semibold text-forestDark hover:bg-sandChat/60 active:scale-95 transition-all shadow-xs font-english">
+                    English
+                </button>
+            </header>
+
+            <!-- Service Header Title & Booking Meta -->
+            <section class="pt-1">
+                <h1 id="serviceTitle" class="text-[28px] font-extrabold text-forestDark leading-tight tracking-tight">
+                    تنظيف عميق
+                </h1>
+                <p id="bookingSubtitle" class="text-[14px] text-mutedGray font-medium mt-1">
+                    حجز BT-20418 · الاثنين 7 · 10:00 ص
+                </p>
+            </section>
+
+            <!-- Status Stepper Card -->
+            <section class="bg-cardCream border border-borderSubtle rounded-[22px] px-4 py-4 shadow-[0_2px_10px_rgba(27,42,36,0.03)]">
+                <div class="grid grid-cols-4 gap-1 text-center" id="stepperGrid">
+                    <!-- Step 1 -->
+                    <button onclick="setStep(1)" class="step-item flex flex-col items-center group focus:outline-none">
+                        <div id="stepCircle1" class="w-8 h-8 rounded-full bg-forestGreen text-white flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-xs">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span id="stepLabel1" class="text-[12px] font-bold text-forestDark mt-2 transition-colors">تم الحجز</span>
+                    </button>
+
+                    <!-- Step 2 -->
+                    <button onclick="setStep(2)" class="step-item flex flex-col items-center group focus:outline-none">
+                        <div id="stepCircle2" class="w-8 h-8 rounded-full bg-forestGreen text-white flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-xs">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span id="stepLabel2" class="text-[12px] font-bold text-forestDark mt-2 transition-colors">في الطريق</span>
+                    </button>
+
+                    <!-- Step 3 -->
+                    <button onclick="setStep(3)" class="step-item flex flex-col items-center group focus:outline-none">
+                        <div id="stepCircle3" class="w-8 h-8 rounded-full bg-forestGreen text-white flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-xs">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span id="stepLabel3" class="text-[12px] font-bold text-forestDark mt-2 transition-colors">قيد التنفيذ</span>
+                    </button>
+
+                    <!-- Step 4 -->
+                    <button onclick="setStep(4)" class="step-item flex flex-col items-center group focus:outline-none">
+                        <div id="stepCircle4" class="w-8 h-8 rounded-full bg-pendingCircle text-[#8C8474] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span id="stepLabel4" class="text-[12px] font-medium text-pendingText mt-2 transition-colors">اكتمل</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Service Provider Row -->
+            <section class="flex items-center justify-between pt-0.5">
+                <div class="flex items-center gap-3">
+                    <!-- Avatar Square -->
+                    <div class="w-12 h-12 rounded-[14px] bg-tealSoft flex items-center justify-center text-forestGreen font-extrabold text-xl shrink-0">
+                        <span id="providerInitial">ن</span>
+                    </div>
+                    <!-- Provider Details -->
+                    <div>
+                        <h2 id="providerName" class="text-[16px] font-bold text-forestDark leading-snug">
+                            نظافة الخليج
+                        </h2>
+                        <p id="providerMeta" class="text-[13px] text-mutedGray font-medium">
+                            مرخّص · 4.9
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Licensed Badge -->
+                <span id="licensedBadge" class="px-4 py-1.5 rounded-full bg-tealSoft text-forestGreen text-[13px] font-bold">
+                    مرخّص
+                </span>
+            </section>
+
+            <!-- Chat Section -->
+            <section class="flex flex-col space-y-2.5 pt-1">
+                <!-- Chat Title Header -->
+                <div class="flex items-center gap-2 text-forestDark">
+                    <svg class="w-[18px] h-[18px] text-forestGreen shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <h3 id="chatHeaderTitle" class="text-[16px] font-bold text-forestDark">
+                        المحادثة مع المزود
+                    </h3>
+                </div>
+
+                <!-- Chat Container Card -->
+                <div class="bg-sandChat rounded-[24px] p-4 flex flex-col justify-between h-[335px]">
+                    <!-- Scrollable Messages Area -->
+                    <div id="messagesList" class="flex flex-col space-y-3 overflow-y-auto pr-0.5 pb-2 scroll-smooth">
+                        <!-- Messages rendered dynamically by JS -->
+                    </div>
+
+                    <!-- Typing Indicator (Hidden by default) -->
+                    <div id="typingIndicator" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-bubbleLight/80 text-mutedGray text-xs w-fit mb-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-forestGreen animate-bounce"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-forestGreen animate-bounce [animation-delay:0.15s]"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-forestGreen animate-bounce [animation-delay:0.3s]"></span>
+                        <span id="typingText" class="ms-1">يكتب الآن...</span>
+                    </div>
+
+                    <!-- Message Input Bar -->
+                    <form id="chatForm" onsubmit="handleSendMessage(event)" class="flex items-center gap-2.5 pt-2">
+                        <input 
+                            id="messageInput" 
+                            type="text" 
+                            placeholder="اكتب رسالة" 
+                            autocomplete="off"
+                            class="flex-1 h-12 px-4 rounded-[14px] bg-bubbleLight border border-borderWarm text-[14px] text-forestDark placeholder:text-mutedGray focus:outline-none focus:border-forestGreen transition-colors"
+                        />
+                        <button 
+                            type="submit" 
+                            aria-label="إرسال"
+                            class="w-12 h-12 rounded-[14px] bg-amberGold hover:bg-amberHover active:scale-95 text-forestDark flex items-center justify-center shrink-0 transition-all shadow-xs"
+                        >
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Action Buttons -->
+        <footer class="flex flex-col space-y-3 pt-5">
+            <button id="completeServiceBtn" onclick="markServiceCompleted()" class="w-full h-[52px] rounded-[16px] bg-amberGold hover:bg-amberHover active:scale-[0.99] text-forestDark font-bold text-[16px] transition-all shadow-xs flex items-center justify-center gap-2">
+                <span id="completeBtnText">انتهى المزود من الخدمة</span>
+            </button>
+
+            <button id="cancelBookingBtn" onclick="openCancelModal()" class="w-full h-[52px] rounded-[16px] bg-cardCream hover:bg-sandChat/50 active:scale-[0.99] border border-borderWarm text-forestDark font-bold text-[16px] transition-all">
+                <span id="cancelBtnText">إلغاء الحجز</span>
+            </button>
+        </footer>
+
+        <!-- Toast Notification -->
+        <div id="toastBanner" class="pointer-events-none opacity-0 translate-y-3 transition-all duration-300 absolute bottom-24 left-5 right-5 bg-forestDark text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-lg flex items-center justify-between z-30">
+            <span id="toastMessage">تم تحديث حالة الحجز</span>
+            <span class="w-2 h-2 rounded-full bg-amberGold"></span>
+        </div>
+
+        <!-- Custom Confirmation Modal (Cancel Booking / Service Rating) -->
+        <div id="modalOverlay" class="hidden absolute inset-0 bg-forestDark/45 backdrop-blur-[2px] z-40 items-center justify-center p-5 transition-opacity">
+            <div class="bg-cardCream border border-borderSubtle rounded-[24px] p-6 w-full max-w-[340px] shadow-xl text-center space-y-4 transform transition-all">
+                <div id="modalIconWrapper" class="w-12 h-12 rounded-full bg-amberGold/20 text-forestDark mx-auto flex items-center justify-center">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                </div>
+                <h4 id="modalTitle" class="text-lg font-extrabold text-forestDark">إلغاء الحجز؟</h4>
+                <p id="modalDesc" class="text-sm text-mutedGray leading-relaxed">
+                    هل أنت متأكد من رغبتك في إلغاء حجز التنظيف العميق؟ قد تطبق سياسة الإلغاء.
+                </p>
+                <div class="flex gap-2.5 pt-2">
+                    <button id="modalConfirmBtn" onclick="confirmModalAction()" class="flex-1 py-3 rounded-xl bg-forestGreen text-white font-bold text-sm hover:opacity-95 transition-opacity">
+                        تأكيد الإلغاء
+                    </button>
+                    <button id="modalDismissBtn" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-sandChat text-forestDark font-bold text-sm hover:bg-borderSubtle transition-colors">
+                        تراجع
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Application State
+        let currentLang = 'ar';
+        let activeStep = 3; // 1: Booked, 2: On the way, 3: In progress, 4: Completed
+        let isCancelled = false;
+        let modalMode = 'cancel'; // 'cancel' or 'rate'
+        let selectedRating = 5;
+
+        // Bilingual Dictionary
+        const i18n = {
+            ar: {
+                langBtn: 'English',
+                title: 'تنظيف عميق',
+                subtitle: 'حجز BT-20418 · الاثنين 7 · 10:00 ص',
+                steps: ['تم الحجز', 'في الطريق', 'قيد التنفيذ', 'اكتمل'],
+                providerInitial: 'ن',
+                providerName: 'نظافة الخليج',
+                providerMeta: 'مرخّص · 4.9',
+                licensed: 'مرخّص',
+                chatTitle: 'المحادثة مع المزود',
+                inputPlaceholder: 'اكتب رسالة',
+                typing: 'يكتب الآن...',
+                completeBtn: 'انتهى المزود من الخدمة',
+                completedBtnDone: 'تم تأكيد اكتمال الخدمة ✓',
+                cancelBtn: 'إلغاء الحجز',
+                cancelledBtnDone: 'تم إلغاء الحجز',
+                autoReplies: [
+                    'تم استلام رسالتك، نحن نعمل على ذلك بكل عناية.',
+                    'بالتأكيد! فريقنا سيحرص على تنفيذ كل التفاصيل المطلوبة.',
+                    'شكراً لتواصلك معنا، سنبلغك فور الانتهاء.'
+                ],
+                toastStepUpdated: 'تم تحديث مرحلة الحجز إلى: ',
+                toastCompleted: 'شكراً لك! تم تأكيد اكتمال الخدمة بنجاح.',
+                toastCancelled: 'تم إلغاء الحجز بناءً على طلبك.',
+                modalCancelTitle: 'إلغاء الحجز؟',
+                modalCancelDesc: 'هل أنت متأكد من رغبتك في إلغاء حجز التنظيف العميق؟ قد تطبق رسوم الإلغاء المتأخر.',
+                modalCancelConfirm: 'نعم، إلغاء الحجز',
+                modalCancelDismiss: 'تراجع',
+                modalRateTitle: 'اكتملت الخدمة بنجاح!',
+                modalRateDesc: 'كيف كانت تجربتك مع فريق نظافة الخليج اليوم؟',
+                modalRateConfirm: 'إرسال التقييم',
+                modalRateDismiss: 'لاحقاً'
+            },
+            en: {
+                langBtn: 'العربية',
+                title: 'Deep Cleaning',
+                subtitle: 'Booking BT-20418 · Mon 7 · 10:00 AM',
+                steps: ['Booked', 'On the way', 'In progress', 'Completed'],
+                providerInitial: 'G',
+                providerName: 'Gulf Cleaning',
+                providerMeta: 'Licensed · 4.9',
+                licensed: 'Licensed',
+                chatTitle: 'Chat with Provider',
+                inputPlaceholder: 'Type a message',
+                typing: 'Typing...',
+                completeBtn: 'Provider Finished Service',
+                completedBtnDone: 'Service Completed ✓',
+                cancelBtn: 'Cancel Booking',
+                cancelledBtnDone: 'Booking Cancelled',
+                autoReplies: [
+                    'Got it! Our team is taking care of everything right now.',
+                    'Certainly! We will make sure every detail is spotless.',
+                    'Thank you for letting us know, we will update you once done.'
+                ],
+                toastStepUpdated: 'Booking status updated to: ',
+                toastCompleted: 'Thank you! Service completion confirmed.',
+                toastCancelled: 'Your booking has been cancelled.',
+                modalCancelTitle: 'Cancel Booking?',
+                modalCancelDesc: 'Are you sure you want to cancel your Deep Cleaning booking? Late cancellation fees may apply.',
+                modalCancelConfirm: 'Yes, Cancel',
+                modalCancelDismiss: 'Keep Booking',
+                modalRateTitle: 'Service Completed!',
+                modalRateDesc: 'How was your experience with Gulf Cleaning today?',
+                modalRateConfirm: 'Submit Rating',
+                modalRateDismiss: 'Later'
+            }
+        };
+
+        // Chat Messages Data (Matching exact screenshot conversation)
+        const messages = [
+            {
+                sender: 'provider',
+                ar: 'مرحباً، هل يوجد موقف للسيارة؟',
+                en: 'Hello, is there parking available for the car?'
+            },
+            {
+                sender: 'user',
+                ar: 'نعم، موقف الزوار أمام البناية.',
+                en: 'Yes, visitor parking is right in front of the building.'
+            },
+            {
+                sender: 'provider',
+                ar: 'تمام، نصل 10:00 تماماً.',
+                en: 'Great, we will arrive at 10:00 sharp.'
+            },
+            {
+                sender: 'user',
+                ar: 'أهلاً بكم.',
+                en: 'Welcome!'
+            }
+        ];
+
+        // Render Chat Messages
+        function renderMessages() {
+            const listEl = document.getElementById('messagesList');
+            listEl.innerHTML = '';
+
+            messages.forEach((msg) => {
+                const isUser = msg.sender === 'user';
+                const wrapper = document.createElement('div');
+                // In RTL: provider on start (right), user on end (left)
+                wrapper.className = `flex w-full ${isUser ? 'justify-end' : 'justify-start'}`;
+
+                const bubble = document.createElement('div');
+                bubble.className = isUser
+                    ? 'bg-forestGreen text-white px-4 py-2.5 rounded-full text-[13.5px] font-medium max-w-[82%] shadow-2xs leading-snug'
+                    : 'bg-bubbleLight text-forestDark px-4 py-2.5 rounded-full text-[13.5px] font-medium max-w-[82%] shadow-2xs leading-snug';
+
+                bubble.textContent = msg[currentLang] || msg.customText;
+                wrapper.appendChild(bubble);
+                listEl.appendChild(wrapper);
+            });
+
+            // Auto-scroll to bottom
+            listEl.scrollTop = listEl.scrollHeight;
+        }
+
+        // Update Stepper UI
+        function renderStepper() {
+            const labels = i18n[currentLang].steps;
+            for (let i = 1; i <= 4; i++) {
+                const circle = document.getElementById(`stepCircle${i}`);
+                const label = document.getElementById(`stepLabel${i}`);
+                label.textContent = labels[i - 1];
+
+                if (i <= activeStep && !isCancelled) {
+                    circle.className = 'w-8 h-8 rounded-full bg-forestGreen text-white flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-xs';
+                    label.className = 'text-[12px] font-bold text-forestDark mt-2 transition-colors';
+                } else {
+                    circle.className = 'w-8 h-8 rounded-full bg-pendingCircle text-[#8C8474] flex items-center justify-center transition-all duration-300 group-hover:scale-105';
+                    label.className = 'text-[12px] font-medium text-pendingText mt-2 transition-colors';
+                }
+            }
+        }
+
+        // Set Active Step Interactively
+        function setStep(stepNumber) {
+            if (isCancelled) return;
+            activeStep = stepNumber;
+            renderStepper();
+            updateActionButtons();
+            showToast(i18n[currentLang].toastStepUpdated + i18n[currentLang].steps[stepNumber - 1]);
+        }
+
+        // Update Bottom Buttons State
+        function updateActionButtons() {
+            const t = i18n[currentLang];
+            const completeBtn = document.getElementById('completeServiceBtn');
+            const completeText = document.getElementById('completeBtnText');
+            const cancelBtn = document.getElementById('cancelBookingBtn');
+            const cancelText = document.getElementById('cancelBtnText');
+
+            if (isCancelled) {
+                completeBtn.disabled = true;
+                completeBtn.className = 'w-full h-[52px] rounded-[16px] bg-pendingCircle text-mutedGray font-bold text-[16px] cursor-not-allowed';
+                completeText.textContent = t.completeBtn;
+
+                cancelBtn.disabled = true;
+                cancelBtn.className = 'w-full h-[52px] rounded-[16px] bg-red-50 border border-red-200 text-red-700 font-bold text-[16px] cursor-not-allowed';
+                cancelText.textContent = t.cancelledBtnDone;
+                return;
+            }
+
+            if (activeStep === 4) {
+                completeBtn.className = 'w-full h-[52px] rounded-[16px] bg-forestGreen text-white font-bold text-[16px] transition-all shadow-xs flex items-center justify-center gap-2';
+                completeText.textContent = t.completedBtnDone;
+            } else {
+                completeBtn.className = 'w-full h-[52px] rounded-[16px] bg-amberGold hover:bg-amberHover active:scale-[0.99] text-forestDark font-bold text-[16px] transition-all shadow-xs flex items-center justify-center gap-2';
+                completeText.textContent = t.completeBtn;
+            }
+            cancelText.textContent = t.cancelBtn;
+        }
+
+        // Handle Sending New Message
+        function handleSendMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            messages.push({
+                sender: 'user',
+                ar: text,
+                en: text,
+                customText: text
+            });
+
+            input.value = '';
+            renderMessages();
+
+            // Simulate realistic provider reply
+            const typingEl = document.getElementById('typingIndicator');
+            typingEl.classList.remove('hidden');
+            typingEl.classList.add('flex');
+
+            setTimeout(() => {
+                typingEl.classList.add('hidden');
+                typingEl.classList.remove('flex');
+
+                const randomIndex = Math.floor(Math.random() * i18n.ar.autoReplies.length);
+                messages.push({
+                    sender: 'provider',
+                    ar: i18n.ar.autoReplies[randomIndex],
+                    en: i18n.en.autoReplies[randomIndex]
+                });
+                renderMessages();
+            }, 1200);
+        }
+
+        // Mark Service Completed & Open Rating Prompt
+        function markServiceCompleted() {
+            if (isCancelled) return;
+            activeStep = 4;
+            renderStepper();
+            updateActionButtons();
+            showToast(i18n[currentLang].toastCompleted);
+
+            // Open Rating Modal
+            modalMode = 'rate';
+            const t = i18n[currentLang];
+            document.getElementById('modalTitle').textContent = t.modalRateTitle;
+            document.getElementById('modalDesc').innerHTML = `
+                <span>${t.modalRateDesc}</span>
+                <div class="flex justify-center gap-2 mt-3" id="starContainer">
+                    ${[1,2,3,4,5].map(num => `
+                        <button type="button" onclick="selectStar(${num})" class="star-btn text-2xl transition-transform hover:scale-110 ${num <= selectedRating ? 'text-amberGold' : 'text-pendingCircle'}">★</button>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('modalConfirmBtn').textContent = t.modalRateConfirm;
+            document.getElementById('modalConfirmBtn').className = 'flex-1 py-3 rounded-xl bg-forestGreen text-white font-bold text-sm hover:opacity-95 transition-opacity';
+            document.getElementById('modalDismissBtn').textContent = t.modalRateDismiss;
+
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function selectStar(rating) {
+            selectedRating = rating;
+            const stars = document.querySelectorAll('.star-btn');
+            stars.forEach((star, idx) => {
+                star.className = `star-btn text-2xl transition-transform hover:scale-110 ${idx < rating ? 'text-amberGold' : 'text-pendingCircle'}`;
+            });
+        }
+
+        // Open Cancel Confirmation Modal
+        function openCancelModal() {
+            if (isCancelled) return;
+            modalMode = 'cancel';
+            const t = i18n[currentLang];
+            document.getElementById('modalTitle').textContent = t.modalCancelTitle;
+            document.getElementById('modalDesc').textContent = t.modalCancelDesc;
+            document.getElementById('modalConfirmBtn').textContent = t.modalCancelConfirm;
+            document.getElementById('modalConfirmBtn').className = 'flex-1 py-3 rounded-xl bg-red-600 text-white font-bold text-sm hover:bg-red-700 transition-colors';
+            document.getElementById('modalDismissBtn').textContent = t.modalCancelDismiss;
+
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        function confirmModalAction() {
+            closeModal();
+            if (modalMode === 'cancel') {
+                isCancelled = true;
+                renderStepper();
+                updateActionButtons();
+                showToast(i18n[currentLang].toastCancelled);
+            } else if (modalMode === 'rate') {
+                showToast(currentLang === 'ar' ? `تم إرسال تقييمك (${selectedRating}/5) بنجاح!` : `Rating (${selectedRating}/5) submitted!`);
+            }
+        }
+
+        // Toggle Arabic / English
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const htmlEl = document.documentElement;
+            const bodyEl = document.body;
+            const backIcon = document.getElementById('backIcon');
+            const langBtn = document.getElementById('langToggleBtn');
+
+            if (currentLang === 'ar') {
+                htmlEl.setAttribute('dir', 'rtl');
+                htmlEl.setAttribute('lang', 'ar');
+                bodyEl.classList.remove('font-english');
+                bodyEl.classList.add('font-arabic');
+                backIcon.classList.remove('rotate-180');
+                langBtn.classList.remove('font-arabic');
+                langBtn.classList.add('font-english');
+            } else {
+                htmlEl.setAttribute('dir', 'ltr');
+                htmlEl.setAttribute('lang', 'en');
+                bodyEl.classList.remove('font-arabic');
+                bodyEl.classList.add('font-english');
+                backIcon.classList.add('rotate-180');
+                langBtn.classList.remove('font-english');
+                langBtn.classList.add('font-arabic');
+            }
+
+            const t = i18n[currentLang];
+            langBtn.textContent = t.langBtn;
+            document.getElementById('serviceTitle').textContent = t.title;
+            document.getElementById('bookingSubtitle').textContent = t.subtitle;
+            document.getElementById('providerInitial').textContent = t.providerInitial;
+            document.getElementById('providerName').textContent = t.providerName;
+            document.getElementById('providerMeta').textContent = t.providerMeta;
+            document.getElementById('licensedBadge').textContent = t.licensed;
+            document.getElementById('chatHeaderTitle').textContent = t.chatTitle;
+            document.getElementById('messageInput').placeholder = t.inputPlaceholder;
+            document.getElementById('typingText').textContent = t.typing;
+
+            renderStepper();
+            renderMessages();
+            updateActionButtons();
+        }
+
+        // Show Subtle Toast Notification
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+
+        // Initialize UI
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStepper();
+            renderMessages();
+            updateActionButtons();
+        });
+    </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

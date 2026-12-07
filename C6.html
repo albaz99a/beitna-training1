@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>لا يوجد مزودون متاحون الآن — بيتنا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            desktopBackdrop: '#DDE0E2',
+            sandBg: '#F3EFE4',
+            surfaceOffwhite: '#F8F5EE',
+            inkForest: '#132A24',
+            inkMuted: '#7A7463',
+            borderWarm: '#CFC6B4',
+            mintCircle: '#DCE8E2',
+            emeraldIcon: '#1E6B52',
+            goldPrimary: '#E5A124',
+            goldPrimaryHover: '#D49118'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+            jakarta: ['Plus Jakarta Sans', 'Tajawal', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       Design Tokens & Typography Rules
+    ========================================================================= */
+    :root {
+      --bg-backdrop: #DDE0E2;
+      --bg-sand: #F3EFE4;
+      --surface-card: #F8F5EE;
+      --ink-forest: #132A24;
+      --ink-muted: #7A7463;
+      --border-warm: #CFC6B4;
+      --mint-badge: #DCE8E2;
+      --emerald-icon: #1E6B52;
+      --gold-primary: #E5A124;
+      --gold-hover: #D49118;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-backdrop);
+      color: var(--ink-forest);
+      font-family: 'Tajawal', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.en-ui {
+      font-family: 'Plus Jakarta Sans', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .heading-ar {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .heading-en {
+      font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-state {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full flex justify-center items-stretch sm:py-6">
+
+  <!-- Centered 430px Mobile Frame over Soft Neutral Desktop Backdrop (#DDE0E2) -->
+  <div
+    id="mobileFrame"
+    class="w-full max-w-[430px] min-h-screen sm:min-h-[844px] bg-[#F3EFE4] sm:rounded-[34px] sm:border sm:border-[#E2DAC7] sm:shadow-[0_18px_46px_rgba(19,42,36,0.12)] px-5 pt-5 pb-7 flex flex-col justify-between relative overflow-x-hidden"
+  >
+    <!-- Top Navigation Bar:
+         In RTL: "English" pill on left, circular back button (>) on right.
+         In LTR: circular back button (<) on left, "العربية" pill on right. -->
+    <header class="flex items-center justify-between gap-2">
+      <button
+        id="langToggleBtn"
+        type="button"
+        class="h-10 px-5 rounded-full bg-[#F8F5EE] border border-[#CFC6B4] text-[#132A24] text-[14px] font-bold hover:bg-[#EFE9DA] active:scale-95 transition cursor-pointer shrink-0"
+      >
+        English
+      </button>
+
+      <button
+        id="backBtn"
+        type="button"
+        aria-label="رجوع"
+        class="w-[44px] h-[44px] rounded-full bg-[#F8F5EE] border border-[#CFC6B4] flex items-center justify-center text-[#132A24] hover:bg-[#EFE9DA] active:scale-95 transition cursor-pointer shrink-0"
+      >
+        <svg
+          id="backChevronIcon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </header>
+
+    <!-- =====================================================================
+         MAIN EMPTY / FALLBACK STATE: "لا يوجد مزودون متاحون الآن"
+    ===================================================================== -->
+    <main id="emptyStateView" class="flex-1 flex flex-col justify-between py-6 animate-state">
+      <!-- Centered Illustration + Headline + Helper Copy -->
+      <div class="my-auto flex flex-col items-center text-center px-2">
+        <!-- Soft Mint/Sage Circular Icon Badge (#DCE8E2) with Dark Green Group Icon -->
+        <div
+          class="w-[96px] h-[96px] rounded-full bg-[#DCE8E2] text-[#1E6B52] flex items-center justify-center mb-6 shadow-[0_6px_18px_rgba(30,107,82,0.08)]"
+          aria-hidden="true"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="42"
+            height="42"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+
+        <h1 id="emptyTitle" class="heading-ar text-[28px] leading-[1.25] text-[#132A24] mb-2.5">
+          لا يوجد مزودون متاحون الآن
+        </h1>
+
+        <p id="emptySubtitle" class="text-[14.5px] leading-[1.6] text-[#7A7463] font-medium max-w-[290px]">
+          جرّب الحجز العادي واختر موعداً لاحقاً، أو أعد المحاولة بعد قليل.
+        </p>
+
+        <!-- Dynamic Feedback Status Pill (Shown After Retry or Back Interaction) -->
+        <div
+          id="statusNoticeBox"
+          class="hidden mt-4 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] px-4 py-2.5 text-[12.5px] font-semibold text-[#132A24] max-w-[330px]"
+        ></div>
+      </div>
+
+      <!-- Bottom Action Buttons Stack: Primary Golden CTA + Secondary Cream/Outline CTA -->
+      <div class="space-y-3 pt-4">
+        <button
+          id="switchRegularBtn"
+          type="button"
+          class="w-full h-[54px] rounded-[18px] bg-[#E5A124] hover:bg-[#D49118] active:scale-[0.99] text-[#132A24] text-[16px] font-extrabold shadow-[0_6px_18px_rgba(229,161,36,0.24)] transition cursor-pointer"
+        >
+          تحويل إلى حجز عادي
+        </button>
+
+        <button
+          id="retryBtn"
+          type="button"
+          class="w-full h-[52px] rounded-[18px] bg-[#F8F5EE] border border-[#CFC6B4] hover:bg-[#EFE9DA] active:scale-[0.99] text-[#132A24] text-[15.5px] font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+        >
+          <svg
+            id="retrySpinnerIcon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="hidden"
+          >
+            <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+          </svg>
+          <span id="retryBtnLabel">إعادة المحاولة</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         REGULAR BOOKING SCHEDULE PREVIEW ("تحويل إلى حجز عادي")
+    ===================================================================== -->
+    <section id="regularScheduleView" class="hidden flex-1 flex flex-col justify-between py-5 animate-state">
+      <div class="space-y-4">
+        <div class="rounded-[20px] bg-[#DCE8E2]/80 border border-[#1E6B52]/20 px-4 py-3 flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#1E6B52] shrink-0"></span>
+          <p id="switchedBannerText" class="text-[13px] font-bold text-[#132A24]">
+            تم التحويل إلى الحجز العادي — اختر الموعد المناسب لك.
+          </p>
+        </div>
+
+        <div>
+          <h2 id="scheduleHeading" class="heading-ar text-[26px] leading-tight text-[#132A24] mb-1">
+            اختر موعداً لاحقاً
+          </h2>
+          <p id="scheduleSubheading" class="text-[14px] text-[#7A7463] font-medium">
+            مواعيد مضمونة مع مزودين مرخّصين بأسعار الحجز العادي.
+          </p>
+        </div>
+
+        <div id="slotsContainer" class="space-y-2.5"></div>
+      </div>
+
+      <div class="space-y-2.5 pt-4">
+        <button
+          id="confirmRegularSlotBtn"
+          type="button"
+          class="w-full h-[54px] rounded-[18px] bg-[#E5A124] hover:bg-[#D49118] active:scale-[0.99] text-[#132A24] text-[15.5px] font-extrabold transition cursor-pointer"
+        >
+          تأكيد موعد الحجز العادي
+        </button>
+
+        <button
+          id="backToEmptyFromScheduleBtn"
+          type="button"
+          class="w-full h-11 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] hover:bg-[#EFE9DA] text-[#132A24] text-[14px] font-bold transition cursor-pointer"
+        >
+          العودة إلى حالة عدم التوفر
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SIMULATED PROVIDERS FOUND VIEW (Optional via Retry Simulation)
+    ===================================================================== -->
+    <section id="foundProvidersView" class="hidden flex-1 flex flex-col justify-between py-5 animate-state">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="foundHeading" class="heading-ar text-[25px] leading-tight text-[#132A24]">
+            أصبح هناك مزودون متاحون
+          </h2>
+          <span id="foundCountBadge" class="px-3 py-1 rounded-full bg-[#DCE8E2] text-[#1E6B52] text-[12px] font-extrabold shrink-0">
+            2 مزودين
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <div class="rounded-[20px] bg-[#F8F5EE] border border-[#CFC6B4] p-4 flex items-center justify-between gap-3">
+            <div>
+              <p id="simProv1Name" class="font-extrabold text-[15.5px] text-[#132A24]">واحة العناية المنزلية</p>
+              <p id="simProv1Eta" class="text-[12.5px] text-[#7A7463] font-medium mt-0.5">يصل خلال ساعتين • ★ 4.9</p>
+            </div>
+            <span id="simProv1Price" class="font-extrabold text-[15px] text-[#1E6B52] shrink-0">195 د.إ</span>
+          </div>
+
+          <div class="rounded-[20px] bg-[#F8F5EE] border border-[#CFC6B4] p-4 flex items-center justify-between gap-3">
+            <div>
+              <p id="simProv2Name" class="font-extrabold text-[15.5px] text-[#132A24]">دار الإتقان السريعة</p>
+              <p id="simProv2Eta" class="text-[12.5px] text-[#7A7463] font-medium mt-0.5">يصل خلال 3 ساعات • ★ 4.8</p>
+            </div>
+            <span id="simProv2Price" class="font-extrabold text-[15px] text-[#1E6B52] shrink-0">180 د.إ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 pt-4">
+        <button
+          id="selectSimulatedProviderBtn"
+          type="button"
+          class="w-full h-[52px] rounded-[18px] bg-[#E5A124] hover:bg-[#D49118] text-[#132A24] text-[15px] font-extrabold transition cursor-pointer"
+        >
+          متابعة مع المزود المتاح
+        </button>
+        <button
+          id="returnEmptyFromFoundBtn"
+          type="button"
+          class="w-full h-11 rounded-[16px] bg-[#F8F5EE] border border-[#CFC6B4] hover:bg-[#EFE9DA] text-[#132A24] text-[14px] font-bold transition cursor-pointer"
+        >
+          العودة إلى الشاشة السابقة
+        </button>
+      </div>
+    </section>
+
+    <!-- Subtle Non-Blocking Toast Banner -->
+    <div
+      id="toastBanner"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[88%] max-w-[380px] bg-[#132A24] text-[#F3EFE4] text-[13px] font-semibold px-4 py-2.5 rounded-2xl shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200 z-50 text-center"
+    ></div>
+  </div>
+
+  <script>
+    /**
+     * Regular booking slots shown when switching from empty/fallback state.
+     */
+    const REGULAR_SLOTS = [
+      {
+        id: 'slot-1',
+        dayAr: 'غداً — الفترة الصباحية',
+        dayEn: 'Tomorrow — Morning Slot',
+        timeAr: '09:00 ص - 11:30 ص',
+        timeEn: '09:00 AM - 11:30 AM',
+        price: 150
+      },
+      {
+        id: 'slot-2',
+        dayAr: 'غداً — الفترة المسائية',
+        dayEn: 'Tomorrow — Evening Slot',
+        timeAr: '04:00 م - 06:30 م',
+        timeEn: '04:00 PM - 06:30 PM',
+        price: 150
+      },
+      {
+        id: 'slot-3',
+        dayAr: 'بعد غد — صباحاً',
+        dayEn: 'Day After — Morning',
+        timeAr: '10:00 ص - 12:30 م',
+        timeEn: '10:00 AM - 12:30 PM',
+        price: 145
+      }
+    ];
+
+    const COPY = {
+      ar: {
+        lang: 'ar',
+        dir: 'rtl',
+        docTitle: 'لا يوجد مزودون متاحون الآن — بيتنا',
+        toggleBtn: 'English',
+        backAria: 'رجوع',
+        emptyTitle: 'لا يوجد مزودون متاحون الآن',
+        emptySubtitle: 'جرّب الحجز العادي واختر موعداً لاحقاً، أو أعد المحاولة بعد قليل.',
+        switchRegularBtn: 'تحويل إلى حجز عادي',
+        retryBtn: 'إعادة المحاولة',
+        retryingBtn: 'جاري التحقق...',
+        switchedBanner: 'تم التحويل إلى الحجز العادي — اختر الموعد المناسب لك.',
+        scheduleHeading: 'اختر موعداً لاحقاً',
+        scheduleSubheading: 'مواعيد مضمونة مع مزودين مرخّصين بأسعار الحجز العادي.',
+        confirmRegularBtn: 'تأكيد موعد الحجز العادي',
+        backToEmptyBtn: 'العودة إلى حالة عدم التوفر',
+        foundHeading: 'أصبح هناك مزودون متاحون',
+        foundCount: '2 مزودين',
+        prov1Name: 'واحة العناية المنزلية',
+        prov1Eta: 'يصل خلال ساعتين • ★ 4.9',
+        prov1Price: '195 د.إ',
+        prov2Name: 'دار الإتقان السريعة',
+        prov2Eta: 'يصل خلال 3 ساعات • ★ 4.8',
+        prov2Price: '180 د.إ',
+        selectSimBtn: 'متابعة مع المزود المتاح',
+        returnEmptyBtn: 'العودة إلى الشاشة السابقة',
+        currency: 'د.إ',
+        backNotice: 'تم الضغط على «رجوع» — العودة إلى خطوة اختيار المزود.',
+        retryEmptyNotice: 'لا يزال لا يوجد مزودون متاحون الآن. يمكنك تجربة الحجز العادي أو المحاولة مرة أخرى.',
+        retryFoundNotice: 'تم العثور على مزودين متاحين بعد إعادة المحاولة.',
+        slotConfirmedToast: (day, time) => `تم اختيار موعد الحجز العادي: ${day} (${time}).`,
+        simSelectedToast: 'تم اختيار المزود المتاح بنجاح.'
+      },
+      en: {
+        lang: 'en',
+        dir: 'ltr',
+        docTitle: 'No Providers Available Right Now — Baytna',
+        toggleBtn: 'العربية',
+        backAria: 'Back',
+        emptyTitle: 'No providers available right now',
+        emptySubtitle: 'Try regular booking and pick a later time, or try again shortly.',
+        switchRegularBtn: 'Switch to Regular Booking',
+        retryBtn: 'Try Again',
+        retryingBtn: 'Checking...',
+        switchedBanner: 'Switched to Regular Booking — pick a time slot that works for you.',
+        scheduleHeading: 'Pick a later time',
+        scheduleSubheading: 'Guaranteed slots with licensed providers at standard booking rates.',
+        confirmRegularBtn: 'Confirm Regular Booking Slot',
+        backToEmptyBtn: 'Back to Empty State',
+        foundHeading: 'Providers are now available',
+        foundCount: '2 providers',
+        prov1Name: 'Oasis Home Care',
+        prov1Eta: 'Arrives within 2 hrs • ★ 4.9',
+        prov1Price: '195 AED',
+        prov2Name: 'Itqan Express Care',
+        prov2Eta: 'Arrives within 3 hrs • ★ 4.8',
+        prov2Price: '180 AED',
+        selectSimBtn: 'Continue with Available Provider',
+        returnEmptyBtn: 'Back to Previous Screen',
+        currency: 'AED',
+        backNotice: 'Back triggered — returning to provider selection.',
+        retryEmptyNotice: 'Still no providers available right now. You can switch to Regular Booking or try again.',
+        retryFoundNotice: 'Available providers found after retrying.',
+        slotConfirmedToast: (day, time) => `Regular booking slot selected: ${day} (${time}).`,
+        simSelectedToast: 'Available provider selected.'
+      }
+    };
+
+    const state = {
+      lang: 'ar',
+      view: 'empty', // 'empty' | 'schedule' | 'found'
+      selectedSlotId: 'slot-1',
+      isChecking: false,
+      retryAttempt: 0,
+      noticeText: ''
+    };
+
+    const dom = {
+      body: document.body,
+      langToggleBtn: document.getElementById('langToggleBtn'),
+      backBtn: document.getElementById('backBtn'),
+      backChevronIcon: document.getElementById('backChevronIcon'),
+      emptyStateView: document.getElementById('emptyStateView'),
+      emptyTitle: document.getElementById('emptyTitle'),
+      emptySubtitle: document.getElementById('emptySubtitle'),
+      statusNoticeBox: document.getElementById('statusNoticeBox'),
+      switchRegularBtn: document.getElementById('switchRegularBtn'),
+      retryBtn: document.getElementById('retryBtn'),
+      retrySpinnerIcon: document.getElementById('retrySpinnerIcon'),
+      retryBtnLabel: document.getElementById('retryBtnLabel'),
+      regularScheduleView: document.getElementById('regularScheduleView'),
+      switchedBannerText: document.getElementById('switchedBannerText'),
+      scheduleHeading: document.getElementById('scheduleHeading'),
+      scheduleSubheading: document.getElementById('scheduleSubheading'),
+      slotsContainer: document.getElementById('slotsContainer'),
+      confirmRegularSlotBtn: document.getElementById('confirmRegularSlotBtn'),
+      backToEmptyFromScheduleBtn: document.getElementById('backToEmptyFromScheduleBtn'),
+      foundProvidersView: document.getElementById('foundProvidersView'),
+      foundHeading: document.getElementById('foundHeading'),
+      foundCountBadge: document.getElementById('foundCountBadge'),
+      simProv1Name: document.getElementById('simProv1Name'),
+      simProv1Eta: document.getElementById('simProv1Eta'),
+      simProv1Price: document.getElementById('simProv1Price'),
+      simProv2Name: document.getElementById('simProv2Name'),
+      simProv2Eta: document.getElementById('simProv2Eta'),
+      simProv2Price: document.getElementById('simProv2Price'),
+      selectSimulatedProviderBtn: document.getElementById('selectSimulatedProviderBtn'),
+      returnEmptyFromFoundBtn: document.getElementById('returnEmptyFromFoundBtn'),
+      toastBanner: document.getElementById('toastBanner')
+    };
+
+    let toastTimer = null;
+    let retryTimer = null;
+
+    function showToast(msg) {
+      dom.toastBanner.textContent = msg;
+      dom.toastBanner.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      dom.toastBanner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        dom.toastBanner.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 2500);
+    }
+
+    function setNotice(text) {
+      state.noticeText = text || '';
+      if (state.noticeText) {
+        dom.statusNoticeBox.textContent = state.noticeText;
+        dom.statusNoticeBox.classList.remove('hidden');
+      } else {
+        dom.statusNoticeBox.textContent = '';
+        dom.statusNoticeBox.classList.add('hidden');
+      }
+    }
+
+    function setView(nextView) {
+      state.view = nextView;
+      dom.emptyStateView.classList.toggle('hidden', nextView !== 'empty');
+      dom.regularScheduleView.classList.toggle('hidden', nextView !== 'schedule');
+      dom.foundProvidersView.classList.toggle('hidden', nextView !== 'found');
+
+      if (nextView === 'schedule') {
+        renderSlots();
+      }
+    }
+
+    function renderSlots() {
+      const c = COPY[state.lang];
+      dom.slotsContainer.innerHTML = REGULAR_SLOTS.map((slot) => {
+        const active = slot.id === state.selectedSlotId;
+        const dayLabel = state.lang === 'ar' ? slot.dayAr : slot.dayEn;
+        const timeLabel = state.lang === 'ar' ? slot.timeAr : slot.timeEn;
+
+        return `
+          <button
+            type="button"
+            data-slot-id="${slot.id}"
+            class="slot-card-btn w-full rounded-[18px] p-3.5 border text-start flex items-center justify-between gap-2 transition cursor-pointer ${
+              active
+                ? 'bg-[#F8F5EE] border-2 border-[#1E6B52] shadow-xs'
+                : 'bg-[#F8F5EE] border-[#CFC6B4] hover:bg-[#EFE9DA]'
+            }"
+          >
+            <div>
+              <p class="font-extrabold text-[14.5px] text-[#132A24]">${dayLabel}</p>
+              <p class="text-[12.5px] text-[#7A7463] font-medium mt-0.5">${timeLabel}</p>
+            </div>
+            <span class="font-extrabold text-[14.5px] text-[#1E6B52] shrink-0">
+              ${slot.price} ${c.currency}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      dom.slotsContainer.querySelectorAll('.slot-card-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedSlotId = btn.getAttribute('data-slot-id') || 'slot-1';
+          renderSlots();
+        });
+      });
+    }
+
+    function applyLanguage(langCode) {
+      state.lang = langCode === 'en' ? 'en' : 'ar';
+      const c = COPY[state.lang];
+
+      document.documentElement.lang = c.lang;
+      document.documentElement.dir = c.dir;
+      document.title = c.docTitle;
+      dom.body.classList.toggle('en-ui', state.lang === 'en');
+
+      const headingCls = state.lang === 'en' ? 'heading-en' : 'heading-ar';
+      dom.emptyTitle.className = `${headingCls} text-[28px] leading-[1.25] text-[#132A24] mb-2.5`;
+      dom.scheduleHeading.className = `${headingCls} text-[26px] leading-tight text-[#132A24] mb-1`;
+      dom.foundHeading.className = `${headingCls} text-[25px] leading-tight text-[#132A24]`;
+
+      // RTL back chevron points right (>); LTR back chevron points left (<)
+      dom.backChevronIcon.innerHTML = state.lang === 'en'
+        ? '<polyline points="15 18 9 12 15 6"></polyline>'
+        : '<polyline points="9 18 15 12 9 6"></polyline>';
+
+      dom.langToggleBtn.textContent = c.toggleBtn;
+      dom.backBtn.setAttribute('aria-label', c.backAria);
+      dom.emptyTitle.textContent = c.emptyTitle;
+      dom.emptySubtitle.textContent = c.emptySubtitle;
+      dom.switchRegularBtn.textContent = c.switchRegularBtn;
+      dom.retryBtnLabel.textContent = state.isChecking ? c.retryingBtn : c.retryBtn;
+
+      dom.switchedBannerText.textContent = c.switchedBanner;
+      dom.scheduleHeading.textContent = c.scheduleHeading;
+      dom.scheduleSubheading.textContent = c.scheduleSubheading;
+      dom.confirmRegularSlotBtn.textContent = c.confirmRegularBtn;
+      dom.backToEmptyFromScheduleBtn.textContent = c.backToEmptyBtn;
+
+      dom.foundHeading.textContent = c.foundHeading;
+      dom.foundCountBadge.textContent = c.foundCount;
+      dom.simProv1Name.textContent = c.prov1Name;
+      dom.simProv1Eta.textContent = c.prov1Eta;
+      dom.simProv1Price.textContent = c.prov1Price;
+      dom.simProv2Name.textContent = c.prov2Name;
+      dom.simProv2Eta.textContent = c.prov2Eta;
+      dom.simProv2Price.textContent = c.prov2Price;
+      dom.selectSimulatedProviderBtn.textContent = c.selectSimBtn;
+      dom.returnEmptyFromFoundBtn.textContent = c.returnEmptyBtn;
+
+      if (state.view === 'schedule') {
+        renderSlots();
+      }
+    }
+
+    // Event Listeners
+    dom.langToggleBtn.addEventListener('click', () => {
+      applyLanguage(state.lang === 'ar' ? 'en' : 'ar');
+    });
+
+    dom.backBtn.addEventListener('click', () => {
+      const c = COPY[state.lang];
+      if (state.view !== 'empty') {
+        setView('empty');
+      } else {
+        setNotice(c.backNotice);
+        showToast(c.backNotice);
+      }
+    });
+
+    dom.switchRegularBtn.addEventListener('click', () => {
+      setNotice('');
+      setView('schedule');
+    });
+
+    dom.retryBtn.addEventListener('click', () => {
+      if (state.isChecking) return;
+      const c = COPY[state.lang];
+      state.isChecking = true;
+      state.retryAttempt += 1;
+      setNotice('');
+
+      dom.retryBtn.disabled = true;
+      dom.retrySpinnerIcon.classList.remove('hidden');
+      dom.retrySpinnerIcon.classList.add('animate-spin');
+      dom.retryBtnLabel.textContent = c.retryingBtn;
+
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(() => {
+        state.isChecking = false;
+        dom.retryBtn.disabled = false;
+        dom.retrySpinnerIcon.classList.add('hidden');
+        dom.retrySpinnerIcon.classList.remove('animate-spin');
+        dom.retryBtnLabel.textContent = COPY[state.lang].retryBtn;
+
+        // Every 2nd retry attempt simulates newly available providers; odd attempts stay empty
+        if (state.retryAttempt % 2 === 0) {
+          showToast(COPY[state.lang].retryFoundNotice);
+          setView('found');
+        } else {
+          setNotice(COPY[state.lang].retryEmptyNotice);
+          showToast(COPY[state.lang].retryEmptyNotice);
+        }
+      }, 950);
+    });
+
+    dom.confirmRegularSlotBtn.addEventListener('click', () => {
+      const c = COPY[state.lang];
+      const slot = REGULAR_SLOTS.find((s) => s.id === state.selectedSlotId) || REGULAR_SLOTS[0];
+      const dayLabel = state.lang === 'ar' ? slot.dayAr : slot.dayEn;
+      const timeLabel = state.lang === 'ar' ? slot.timeAr : slot.timeEn;
+      showToast(c.slotConfirmedToast(dayLabel, timeLabel));
+    });
+
+    dom.backToEmptyFromScheduleBtn.addEventListener('click', () => {
+      setView('empty');
+    });
+
+    dom.selectSimulatedProviderBtn.addEventListener('click', () => {
+      showToast(COPY[state.lang].simSelectedToast);
+    });
+
+    dom.returnEmptyFromFoundBtn.addEventListener('click', () => {
+      setView('empty');
+    });
+
+    // Initialize in Arabic RTL
+    applyLanguage('ar');
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

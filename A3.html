@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — الطلبات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Design Tokens matching Baytna visual identity */
+    :root {
+      --bg-outer: #e6e1d6;
+      --bg-screen: #f6f2e8;
+      --bg-card: #fdfbf6;
+      --bg-icon-soft: #e6efe9;
+      --green-dark: #0e3d2d;
+      --green-mid: #17523e;
+      --amber: #e69b22;
+      --amber-hover: #cf8512;
+      --amber-soft: #fdf2dc;
+      --amber-text: #a56908;
+      --sage-soft: #e3f0ea;
+      --sage-text: #1c6b4f;
+      --text-main: #18201c;
+      --text-muted: #68706b;
+      --border-soft: #e2dcd0;
+      --shadow-card: 0 6px 18px rgba(14, 61, 45, 0.05);
+      --shadow-screen: 0 20px 50px rgba(14, 38, 28, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 24px;
+    }
+
+    /* Standalone Mobile Screen Container */
+    .screen {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      min-height: 820px;
+      background-color: var(--bg-screen);
+      border-radius: 28px;
+      box-shadow: var(--shadow-screen);
+      border: 1px solid rgba(14, 61, 45, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scroll-content {
+      flex: 1;
+      padding: 20px 18px 96px;
+      overflow-y: auto;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .top-left-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-pill {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lang-pill:hover {
+      border-color: var(--green-dark);
+      background-color: #f3efe4;
+    }
+
+    .bell-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bell-btn:hover {
+      border-color: var(--green-dark);
+      background-color: #f3efe4;
+    }
+
+    .bell-dot {
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--amber);
+    }
+
+    .page-heading {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    /* Filter Chips Row */
+    .filters-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filters-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--green-mid);
+    }
+
+    .filter-chip.active {
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border-color: var(--green-dark);
+    }
+
+    /* Orders List */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-card {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      text-align: start;
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .order-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(14, 61, 45, 0.28);
+    }
+
+    .order-card:active {
+      transform: scale(0.99);
+    }
+
+    .order-header-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .order-id {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      direction: ltr;
+    }
+
+    .order-price {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      direction: ltr;
+    }
+
+    .order-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .order-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .status-badge.active {
+      background-color: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .status-badge.warranty {
+      background-color: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .status-badge.completed {
+      background-color: var(--sage-soft);
+      color: var(--sage-text);
+    }
+
+    .order-commission {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      background-color: var(--bg-card);
+      border: 1px dashed var(--border-soft);
+      border-radius: 18px;
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Fixed Bottom Navigation Bar */
+    .bottom-nav {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-soft);
+      padding: 8px 10px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-btn span {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .nav-btn.active {
+      background-color: var(--bg-icon-soft);
+      color: var(--green-dark);
+    }
+
+    .nav-btn.active span {
+      font-weight: 800;
+    }
+
+    /* Modal / Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 22, 18, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      z-index: 60;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--bg-card);
+      border-radius: 22px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.24);
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-soft);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .detail-grid {
+      background-color: var(--bg-screen);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .detail-key {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .detail-val {
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .actions-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .status-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .status-action-btn {
+      background-color: var(--bg-screen);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .status-action-btn:hover {
+      border-color: var(--green-dark);
+    }
+
+    .status-action-btn.selected {
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border-color: var(--green-dark);
+    }
+
+    .sheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .sheet-entry {
+      background-color: var(--bg-screen);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sheet-close-btn {
+      width: 100%;
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sheet-close-btn:hover {
+      background-color: var(--green-mid);
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" id="adminOrdersScreen">
+    <div class="scroll-content">
+      <!-- Header Bar -->
+      <header class="top-bar">
+        <div class="top-left-actions">
+          <button type="button" class="lang-pill" id="langBtn">English</button>
+          <button type="button" class="bell-btn" id="bellBtn" aria-label="Notifications">
+            <span class="bell-dot" id="bellDot"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </button>
+        </div>
+        <h1 class="page-heading" id="pageHeading">الطلبات</h1>
+      </header>
+
+      <!-- Filter Chips Row -->
+      <section class="filters-row" id="filtersRow" aria-label="Order Status Filters"></section>
+
+      <!-- Orders Cards List -->
+      <section class="orders-list" id="ordersList" aria-label="Orders List"></section>
+    </div>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation"></nav>
+  </main>
+
+  <!-- Order Detail & Status Update Sheet -->
+  <div class="sheet-backdrop" id="orderSheet" role="dialog" aria-modal="true" aria-labelledby="orderSheetTitle">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-top-row">
+        <h3 class="sheet-title" id="orderSheetTitle"></h3>
+        <span class="status-badge" id="orderSheetBadge"></span>
+      </div>
+      <div class="detail-grid" id="orderDetailGrid"></div>
+      <div class="actions-label" id="updateStatusLabel"></div>
+      <div class="status-actions" id="statusActionsRow"></div>
+      <button type="button" class="sheet-close-btn" id="orderSheetCloseBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Notifications & Section Alert Sheet -->
+  <div class="sheet-backdrop" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoSheetTitle">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="infoSheetTitle"></h3>
+      <p class="detail-key" id="infoSheetDesc" style="margin-bottom: 12px; line-height: 1.6;"></p>
+      <div class="sheet-list" id="infoSheetList"></div>
+      <button type="button" class="sheet-close-btn" id="infoSheetCloseBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      homeNav: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>`,
+      ordersNav: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+      providersNav: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+      payoutsNav: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>`,
+      moreNav: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5" fill="currentColor"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle><circle cx="19" cy="12" r="1.5" fill="currentColor"></circle></svg>`
+    };
+
+    const LOCALE = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        pageHeading: "الطلبات",
+        closeBtn: "إغلاق",
+        emptyMsg: "لا توجد طلبات مطابقة لهذا الفلتر حالياً.",
+        updateStatusLabel: "تغيير حالة الطلب:",
+        detailService: "الخدمة والأولوية",
+        detailPrice: "قيمة الطلب",
+        detailCommission: "عمولة المنصة",
+        detailStatus: "الحالة الحالية",
+        filters: [
+          { id: "all", label: "الكل" },
+          { id: "active", label: "نشطة" },
+          { id: "warranty", label: "ضمان" },
+          { id: "completed", label: "مكتملة" }
+        ],
+        statuses: {
+          active: "قيد التنفيذ",
+          warranty: "ضمان جارٍ",
+          completed: "مكتمل"
+        },
+        nav: [
+          { id: "home", label: "الرئيسية", icon: "homeNav" },
+          { id: "orders", label: "الطلبات", icon: "ordersNav" },
+          { id: "providers", label: "المزودون", icon: "providersNav" },
+          { id: "payouts", label: "التحويلات", icon: "payoutsNav" },
+          { id: "more", label: "المزيد", icon: "moreNav" }
+        ],
+        notificationsTitle: "الإشعارات",
+        notificationsDesc: "آخر تحديثات الطلبات على منصة بيتنا.",
+        notificationsList: [
+          { title: "الطلب BT-20418 قيد التنفيذ", meta: "الآن" },
+          { title: "الطلب BT-20416 ضمن فترة الضمان", meta: "منذ 30 دقيقة" },
+          { title: "اكتمل الطلب BT-20417", meta: "منذ ساعة" }
+        ],
+        tabAlertTitle: "تنقل الأقسام",
+        tabAlertDesc: (label) => `تم النقر على تبويب "${label}" مع الإبقاء على شاشة الطلبات نشطة.`
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        pageHeading: "Orders",
+        closeBtn: "Close",
+        emptyMsg: "No orders match this filter right now.",
+        updateStatusLabel: "Update order status:",
+        detailService: "Service & Urgency",
+        detailPrice: "Order Total",
+        detailCommission: "Platform Commission",
+        detailStatus: "Current Status",
+        filters: [
+          { id: "all", label: "All" },
+          { id: "active", label: "Active" },
+          { id: "warranty", label: "Warranty" },
+          { id: "completed", label: "Completed" }
+        ],
+        statuses: {
+          active: "In Progress",
+          warranty: "Under Warranty",
+          completed: "Completed"
+        },
+        nav: [
+          { id: "home", label: "Home", icon: "homeNav" },
+          { id: "orders", label: "Orders", icon: "ordersNav" },
+          { id: "providers", label: "Providers", icon: "providersNav" },
+          { id: "payouts", label: "Payouts", icon: "payoutsNav" },
+          { id: "more", label: "More", icon: "moreNav" }
+        ],
+        notificationsTitle: "Notifications",
+        notificationsDesc: "Recent order updates on Baytna.",
+        notificationsList: [
+          { title: "Order BT-20418 is In Progress", meta: "Just now" },
+          { title: "Order BT-20416 is Under Warranty", meta: "30m ago" },
+          { title: "Order BT-20417 Completed", meta: "1h ago" }
+        ],
+        tabAlertTitle: "Section Navigation",
+        tabAlertDesc: (label) => `Tapped "${label}" tab while keeping the Orders screen active.`
+      }
+    };
+
+    const initialOrders = [
+      {
+        id: "BT-20418",
+        priceAr: "180 د.إ",
+        priceEn: "180 AED",
+        subtitleAr: "تنظيف عميق · عادي",
+        subtitleEn: "Deep Cleaning · Standard",
+        commissionAr: "عمولة 45 د.إ",
+        commissionEn: "Commission 45 AED",
+        status: "active"
+      },
+      {
+        id: "BT-20417",
+        priceAr: "240 د.إ",
+        priceEn: "240 AED",
+        subtitleAr: "سباكة · مستعجل",
+        subtitleEn: "Plumbing · Urgent",
+        commissionAr: "عمولة 60 د.إ",
+        commissionEn: "Commission 60 AED",
+        status: "completed"
+      },
+      {
+        id: "BT-20416",
+        priceAr: "300 د.إ",
+        priceEn: "300 AED",
+        subtitleAr: "تكييف · عادي",
+        subtitleEn: "AC Maintenance · Standard",
+        commissionAr: "عمولة 75 د.إ",
+        commissionEn: "Commission 75 AED",
+        status: "warranty"
+      },
+      {
+        id: "BT-20415",
+        priceAr: "400 د.إ",
+        priceEn: "400 AED",
+        subtitleAr: "ما بعد البناء · عادي",
+        subtitleEn: "Post-Construction · Standard",
+        commissionAr: "عمولة 100 د.إ",
+        commissionEn: "Commission 100 AED",
+        status: "completed"
+      }
+    ];
+
+    const state = {
+      lang: "ar",
+      activeFilter: "all",
+      activeNav: "orders",
+      selectedOrderId: null,
+      orders: initialOrders,
+      hasUnread: true
+    };
+
+    function getOrderById(orderId) {
+      return state.orders.find((o) => o.id === orderId) || null;
+    }
+
+    function openOrderSheet(orderId) {
+      state.selectedOrderId = orderId;
+      renderOrderSheet();
+      document.getElementById("orderSheet").classList.add("open");
+    }
+
+    function closeOrderSheet() {
+      state.selectedOrderId = null;
+      document.getElementById("orderSheet").classList.remove("open");
+    }
+
+    function openInfoSheet(title, desc, list = []) {
+      const t = LOCALE[state.lang];
+      document.getElementById("infoSheetTitle").textContent = title;
+      document.getElementById("infoSheetDesc").textContent = desc;
+      document.getElementById("infoSheetCloseBtn").textContent = t.closeBtn;
+
+      const listEl = document.getElementById("infoSheetList");
+      listEl.innerHTML = "";
+      list.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "sheet-entry";
+        row.innerHTML = `<span>${item.title}</span><span>${item.meta}</span>`;
+        listEl.appendChild(row);
+      });
+
+      document.getElementById("infoSheet").classList.add("open");
+    }
+
+    function closeInfoSheet() {
+      document.getElementById("infoSheet").classList.remove("open");
+    }
+
+    function renderOrderSheet() {
+      const order = getOrderById(state.selectedOrderId);
+      if (!order) return;
+
+      const t = LOCALE[state.lang];
+      const isAr = state.lang === "ar";
+      const priceText = isAr ? order.priceAr : order.priceEn;
+      const subtitleText = isAr ? order.subtitleAr : order.subtitleEn;
+      const commissionText = isAr ? order.commissionAr : order.commissionEn;
+      const statusText = t.statuses[order.status];
+
+      document.getElementById("orderSheetTitle").textContent = order.id;
+      const badgeEl = document.getElementById("orderSheetBadge");
+      badgeEl.textContent = statusText;
+      badgeEl.className = `status-badge ${order.status}`;
+
+      document.getElementById("orderDetailGrid").innerHTML = `
+        <div class="detail-row">
+          <span class="detail-key">${t.detailService}</span>
+          <span class="detail-val">${subtitleText}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">${t.detailPrice}</span>
+          <span class="detail-val" style="direction:ltr;">${priceText}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">${t.detailCommission}</span>
+          <span class="detail-val">${commissionText}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">${t.detailStatus}</span>
+          <span class="detail-val">${statusText}</span>
+        </div>
+      `;
+
+      document.getElementById("updateStatusLabel").textContent = t.updateStatusLabel;
+      document.getElementById("orderSheetCloseBtn").textContent = t.closeBtn;
+
+      const actionsRow = document.getElementById("statusActionsRow");
+      actionsRow.innerHTML = "";
+
+      ["active", "warranty", "completed"].forEach((statusKey) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "status-action-btn" + (order.status === statusKey ? " selected" : "");
+        btn.textContent = t.statuses[statusKey];
+        btn.addEventListener("click", () => {
+          order.status = statusKey;
+          renderOrdersScreen();
+          renderOrderSheet();
+        });
+        actionsRow.appendChild(btn);
+      });
+    }
+
+    function renderOrdersScreen() {
+      const t = LOCALE[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("pageHeading").textContent = t.pageHeading;
+      document.getElementById("bellDot").style.display = state.hasUnread ? "block" : "none";
+
+      // Render filter chips
+      const filtersRow = document.getElementById("filtersRow");
+      filtersRow.innerHTML = "";
+      t.filters.forEach((filter) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "filter-chip" + (state.activeFilter === filter.id ? " active" : "");
+        chip.textContent = filter.label;
+        chip.setAttribute("aria-pressed", state.activeFilter === filter.id ? "true" : "false");
+        chip.addEventListener("click", () => {
+          state.activeFilter = filter.id;
+          renderOrdersScreen();
+        });
+        filtersRow.appendChild(chip);
+      });
+
+      // Filter and render order cards
+      const filteredOrders =
+        state.activeFilter === "all"
+          ? state.orders
+          : state.orders.filter((item) => item.status === state.activeFilter);
+
+      const ordersList = document.getElementById("ordersList");
+      ordersList.innerHTML = "";
+
+      if (filteredOrders.length === 0) {
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "empty-state";
+        emptyBox.textContent = t.emptyMsg;
+        ordersList.appendChild(emptyBox);
+      } else {
+        filteredOrders.forEach((order) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "order-card";
+          card.innerHTML = `
+            <div class="order-header-line">
+              <span class="order-id">${order.id}</span>
+              <span class="order-price">${isAr ? order.priceAr : order.priceEn}</span>
+            </div>
+            <div class="order-meta-line">
+              <span class="order-subtitle">${isAr ? order.subtitleAr : order.subtitleEn}</span>
+              <span class="status-badge ${order.status}">${t.statuses[order.status]}</span>
+            </div>
+            <div class="order-commission">${isAr ? order.commissionAr : order.commissionEn}</div>
+          `;
+          card.addEventListener("click", () => openOrderSheet(order.id));
+          ordersList.appendChild(card);
+        });
+      }
+
+      // Render fixed bottom navigation
+      const bottomNav = document.getElementById("bottomNav");
+      bottomNav.innerHTML = "";
+      t.nav.forEach((tab) => {
+        const isCurrentScreenTab = tab.id === "orders";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn" + (isCurrentScreenTab ? " active" : "");
+        btn.setAttribute("aria-current", isCurrentScreenTab ? "page" : "false");
+        btn.innerHTML = `
+          ${ICONS[tab.icon]}
+          <span>${tab.label}</span>
+        `;
+        btn.addEventListener("click", () => {
+          if (!isCurrentScreenTab) {
+            openInfoSheet(t.tabAlertTitle, t.tabAlertDesc(tab.label));
+          }
+        });
+        bottomNav.appendChild(btn);
+      });
+    }
+
+    // Event bindings
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderOrdersScreen();
+      if (state.selectedOrderId) {
+        renderOrderSheet();
+      }
+    });
+
+    document.getElementById("bellBtn").addEventListener("click", () => {
+      state.hasUnread = false;
+      renderOrdersScreen();
+      const t = LOCALE[state.lang];
+      openInfoSheet(t.notificationsTitle, t.notificationsDesc, t.notificationsList);
+    });
+
+    document.getElementById("orderSheetCloseBtn").addEventListener("click", closeOrderSheet);
+    document.getElementById("orderSheet").addEventListener("click", (e) => {
+      if (e.target.id === "orderSheet") {
+        closeOrderSheet();
+      }
+    });
+
+    document.getElementById("infoSheetCloseBtn").addEventListener("click", closeInfoSheet);
+    document.getElementById("infoSheet").addEventListener("click", (e) => {
+      if (e.target.id === "infoSheet") {
+        closeInfoSheet();
+      }
+    });
+
+    renderOrdersScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

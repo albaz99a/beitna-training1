@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ورقة إتمام الخدمة | Service Completion Form</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal for Arabic, Inter for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Base Typography & Theme Variables */
+    :root {
+      --bg-cream: #FAF6EC;
+      --border-taupe: #A89F8D;
+      --card-border: #CFC9BC;
+      --text-dark: #1F2224;
+      --text-muted: #6B6E70;
+      --text-ref: #7A7D80;
+      --mint-bg: #E6F0EC;
+      --mint-border: #3D7A68;
+      --mint-text: #245849;
+      --cta-gold: #F3A825;
+      --cta-gold-hover: #E59816;
+    }
+
+    body {
+      background-color: #EFECE4;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      color: var(--text-dark);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    /* Mobile Screen Container Simulation */
+    .phone-frame {
+      background-color: var(--bg-cream);
+      max-width: 420px;
+      width: 100%;
+      min-height: 100dvh;
+      box-shadow: 0 20px 50px rgba(31, 34, 36, 0.08);
+    }
+
+    @media (min-width: 480px) {
+      .phone-frame {
+        min-height: 820px;
+        border-radius: 28px;
+        border: 1px solid rgba(168, 159, 141, 0.35);
+      }
+    }
+
+    /* Card Styling */
+    .service-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(31, 34, 36, 0.04);
+    }
+
+    /* Dashed Signature Box */
+    .signature-box {
+      border: 1.5px dashed #B5B0A4;
+      border-radius: 14px;
+      background-color: #FFFFFF;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .signature-box:hover,
+    .signature-box.active {
+      border-color: #8C8678;
+      background-color: #FDFCF9;
+    }
+
+    /* Upload Button Styling */
+    .upload-zone {
+      background-color: var(--mint-bg);
+      border: 1.5px dashed var(--mint-border);
+      color: var(--mint-text);
+      border-radius: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .upload-zone:hover {
+      background-color: #DCEAE4;
+      transform: translateY(-1px);
+    }
+
+    .upload-zone:active {
+      transform: translateY(0);
+    }
+
+    /* Primary CTA Button */
+    .cta-button {
+      background-color: var(--cta-gold);
+      color: var(--text-dark);
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(243, 168, 37, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .cta-button:hover {
+      background-color: var(--cta-gold-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(243, 168, 37, 0.36);
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+    }
+
+    /* Custom Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-modal {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Toast Notification */
+    .toast-enter {
+      animation: toastIn 0.25s ease forwards;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -12px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    /* Prevent scrolling while signing on touch screens */
+    canvas#signatureCanvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center sm:py-6 px-0 sm:px-4">
+
+  <!-- Main Mobile Container -->
+  <main class="phone-frame relative flex flex-col justify-between px-5 pt-7 pb-7 overflow-hidden">
+
+    <!-- Top Floating Toast Notification -->
+    <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-max max-w-[90vw]"></div>
+
+    <!-- Upper & Middle Content -->
+    <div>
+      <!-- 1. Header Bar -->
+      <header class="flex items-center justify-between mb-6">
+        <!-- Back Button (Right in RTL, Left in LTR) -->
+        <button
+          id="backBtn"
+          type="button"
+          aria-label="رجوع"
+          class="w-10 h-10 rounded-full border border-[#A89F8D] bg-transparent hover:bg-[#EFE9DA] active:scale-95 transition flex items-center justify-center text-[#1F2224]"
+        >
+          <!-- Chevron Icon flips automatically with dir -->
+          <svg id="backChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Language Switcher Pill Button -->
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="px-5 py-1.5 rounded-full border border-[#A89F8D] bg-transparent hover:bg-[#EFE9DA] active:scale-95 transition text-sm font-semibold text-[#1F2224]"
+        >
+          English
+        </button>
+      </header>
+
+      <!-- 2. Main Heading & Subtitle -->
+      <section class="mb-5">
+        <h1 data-i18n="pageTitle" class="text-[24px] font-extrabold text-[#1F2224] leading-snug mb-1.5">
+          ورقة إتمام الخدمة
+        </h1>
+        <p data-i18n="pageSubtitle" class="text-[13.5px] font-medium text-[#6B6E70] leading-relaxed">
+          وقّع على الورقة بعد الانتهاء. تصل نسخة لك وللمزود داخل التطبيق.
+        </p>
+      </section>
+
+      <!-- 3. Service Completion Declaration Card -->
+      <section class="service-card p-5 mb-4">
+        <!-- Card Header -->
+        <div class="flex items-center justify-between pb-3.5 border-b border-[#ECE8DF]">
+          <h2 data-i18n="cardTitle" class="text-[16.5px] font-extrabold text-[#1F2224]">
+            إقرار إتمام خدمة
+          </h2>
+          <span class="text-[12.5px] font-semibold text-[#7A7D80] tracking-wide" dir="ltr">
+            BT-20418
+          </span>
+        </div>
+
+        <!-- Service Details Rows -->
+        <div class="py-3.5 space-y-3 text-[13.5px]">
+          <!-- Row 1: Service -->
+          <div class="flex items-center justify-between">
+            <span data-i18n="labelService" class="text-[#6B6E70] font-medium">الخدمة</span>
+            <span data-i18n="valService" class="text-[#1F2224] font-bold">تنظيف عميق</span>
+          </div>
+
+          <!-- Row 2: Provider -->
+          <div class="flex items-center justify-between">
+            <span data-i18n="labelProvider" class="text-[#6B6E70] font-medium">المزود</span>
+            <span data-i18n="valProvider" class="text-[#1F2224] font-bold">نظافة الخليج</span>
+          </div>
+
+          <!-- Row 3: Date -->
+          <div class="flex items-center justify-between">
+            <span data-i18n="labelDate" class="text-[#6B6E70] font-medium">التاريخ</span>
+            <span data-i18n="valDate" class="text-[#1F2224] font-bold">7 ديسمبر 2026</span>
+          </div>
+
+          <!-- Row 4: Amount -->
+          <div class="flex items-center justify-between">
+            <span data-i18n="labelAmount" class="text-[#6B6E70] font-medium">المبلغ</span>
+            <span data-i18n="valAmount" class="text-[#1F2224] font-bold">180 د.إ</span>
+          </div>
+        </div>
+
+        <!-- Declaration Statement -->
+        <p data-i18n="declarationText" class="text-[12px] text-[#6B6E70] font-medium mt-1 mb-3">
+          أقرّ بأن الخدمة المذكورة نُفّذت في عنواني.
+        </p>
+
+        <!-- Interactive Canvas Signature Pad -->
+        <div id="signatureWrapper" class="signature-box relative w-full h-[126px] overflow-hidden select-none">
+          <!-- Placeholder Text -->
+          <div id="signaturePlaceholder" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-200">
+            <span data-i18n="signHere" class="text-[13.5px] font-medium text-[#8C8F92]">وقّع هنا</span>
+          </div>
+
+          <!-- Drawing Canvas -->
+          <canvas id="signatureCanvas" class="w-full h-full block"></canvas>
+
+          <!-- Clear Signature Button (Hidden until user signs) -->
+          <button
+            id="clearSignBtn"
+            type="button"
+            class="hidden absolute bottom-2.5 left-2.5 rtl:left-2.5 ltr:right-2.5 ltr:left-auto px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#EAE4D7] border border-[#D4CEC0] text-[11.5px] font-bold text-[#4A4D50] transition flex items-center gap-1 shadow-xs"
+          >
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"></path>
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+            </svg>
+            <span data-i18n="clearBtn">مسح</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Upload Signed Copy Section -->
+      <section class="mb-6">
+        <input
+          type="file"
+          id="fileInput"
+          accept="image/*,.pdf"
+          class="hidden"
+        />
+
+        <!-- Default Upload Button -->
+        <button
+          id="uploadBtn"
+          type="button"
+          class="upload-zone w-full py-3.5 px-4 flex items-center justify-center gap-2.5 font-bold text-[14.5px]"
+        >
+          <!-- Upload Icon matching screenshot -->
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span data-i18n="uploadBtnText">رفع نسخة موقّعة</span>
+        </button>
+
+        <!-- Uploaded File Preview Pill (Shown when a file is selected) -->
+        <div
+          id="uploadedFileCard"
+          class="hidden mt-2.5 p-3 rounded-xl bg-[#E6F0EC] border border-[#3D7A68]/40 flex items-center justify-between gap-2"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-[#245849] text-white flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <polyline points="9 15 11 17 15 13"></polyline>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p id="uploadedFileName" class="text-[13px] font-bold text-[#1F2224] truncate"></p>
+              <p id="uploadedFileSize" class="text-[11px] text-[#245849] font-medium"></p>
+            </div>
+          </div>
+
+          <button
+            id="removeFileBtn"
+            type="button"
+            aria-label="إزالة الملف"
+            class="w-7 h-7 rounded-full hover:bg-[#245849]/15 text-[#245849] flex items-center justify-center transition shrink-0"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. Bottom Primary CTA Button -->
+    <footer class="pt-4">
+      <button
+        id="submitBtn"
+        type="button"
+        class="cta-button w-full py-3.5 px-5 font-extrabold text-[15.5px] text-center"
+      >
+        <span data-i18n="submitBtnText">إرسال الورقة</span>
+      </button>
+    </footer>
+
+    <!-- Confirmation Modal (Overlay inside mobile frame) -->
+    <div
+      id="successModal"
+      class="hidden fixed sm:absolute inset-0 z-40 bg-[#1F2224]/45 backdrop-blur-[2px] flex items-center justify-center p-5"
+    >
+      <div class="animate-modal bg-white w-full max-w-[360px] rounded-2xl border border-[#CFC9BC] p-6 text-center shadow-2xl">
+        <!-- Checkmark Badge -->
+        <div class="w-14 h-14 rounded-full bg-[#E6F0EC] text-[#245849] mx-auto mb-4 flex items-center justify-center border border-[#3D7A68]/30">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+
+        <h3 data-i18n="modalTitle" class="text-[19px] font-extrabold text-[#1F2224] mb-2">
+          تم إرسال الورقة بنجاح!
+        </h3>
+
+        <p data-i18n="modalDesc" class="text-[13.5px] text-[#6B6E70] leading-relaxed mb-4">
+          تم اعتماد وإرسال <span class="font-bold text-[#1F2224]">ورقة إتمام الخدمة (BT-20418)</span> بنجاح، وأُرسلت نسخة لك وللمزود داخل التطبيق.
+        </p>
+
+        <!-- Signature Thumbnail Preview inside Modal -->
+        <div id="modalSignaturePreviewWrap" class="hidden mb-4 p-2.5 rounded-xl bg-[#FAF6EC] border border-[#E2DDD0]">
+          <p data-i18n="modalSigLabel" class="text-[11px] font-semibold text-[#7A7D80] mb-1">التوقيع المعتمد</p>
+          <img id="modalSignatureImg" alt="التوقيع" class="max-h-14 mx-auto object-contain" />
+        </div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="cta-button w-full py-3 font-bold text-[14.5px]"
+        >
+          <span data-i18n="modalCloseBtn">تم</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      // ==========================================
+      // 1. Translations & Localization State
+      // ==========================================
+      const translations = {
+        ar: {
+          langSwitch: "English",
+          pageTitle: "ورقة إتمام الخدمة",
+          pageSubtitle: "وقّع على الورقة بعد الانتهاء. تصل نسخة لك وللمزود داخل التطبيق.",
+          cardTitle: "إقرار إتمام خدمة",
+          labelService: "الخدمة",
+          valService: "تنظيف عميق",
+          labelProvider: "المزود",
+          valProvider: "نظافة الخليج",
+          labelDate: "التاريخ",
+          valDate: "7 ديسمبر 2026",
+          labelAmount: "المبلغ",
+          valAmount: "180 د.إ",
+          declarationText: "أقرّ بأن الخدمة المذكورة نُفّذت في عنواني.",
+          signHere: "وقّع هنا",
+          clearBtn: "مسح",
+          uploadBtnText: "رفع نسخة موقّعة",
+          submitBtnText: "إرسال الورقة",
+          toastBack: "العودة إلى تفاصيل الطلب السابق...",
+          toastMissingSign: "يرجى التوقيع في المربع أو رفع نسخة موقّعة أولاً.",
+          toastFileUploaded: "تم إرفاق النسخة الموقّعة بنجاح.",
+          toastFileRemoved: "تمت إزالة الملف المرفق.",
+          modalTitle: "تم إرسال الورقة بنجاح!",
+          modalDesc: 'تم اعتماد وإرسال <span class="font-bold text-[#1F2224]">ورقة إتمام الخدمة (BT-20418)</span> بنجاح، وأُرسلت نسخة لك وللمزود داخل التطبيق.',
+          modalSigLabel: "التوقيع المعتمد",
+          modalCloseBtn: "تم"
+        },
+        en: {
+          langSwitch: "العربية",
+          pageTitle: "Service Completion Form",
+          pageSubtitle: "Sign the form upon completion. A copy will be sent to you and the provider in the app.",
+          cardTitle: "Service Completion Declaration",
+          labelService: "Service",
+          valService: "Deep Cleaning",
+          labelProvider: "Provider",
+          valProvider: "Gulf Cleaning",
+          labelDate: "Date",
+          valDate: "7 December 2026",
+          labelAmount: "Amount",
+          valAmount: "AED 180",
+          declarationText: "I confirm that the mentioned service was completed at my address.",
+          signHere: "Sign here",
+          clearBtn: "Clear",
+          uploadBtnText: "Upload signed copy",
+          submitBtnText: "Submit Form",
+          toastBack: "Navigating back to booking details...",
+          toastMissingSign: "Please sign inside the box or upload a signed copy first.",
+          toastFileUploaded: "Signed copy attached successfully.",
+          toastFileRemoved: "Attached file removed.",
+          modalTitle: "Form Submitted Successfully!",
+          modalDesc: '<span class="font-bold text-[#1F2224]">Service Completion Form (BT-20418)</span> has been approved and sent to both you and the provider in the app.',
+          modalSigLabel: "Verified Signature",
+          modalCloseBtn: "Done"
+        }
+      };
+
+      let currentLang = "ar";
+      let hasSignature = false;
+      let uploadedFile = null;
+
+      // DOM Elements
+      const htmlEl = document.documentElement;
+      const langToggleBtn = document.getElementById("langToggleBtn");
+      const backBtn = document.getElementById("backBtn");
+      const backChevron = document.getElementById("backChevron");
+      const toastContainer = document.getElementById("toastContainer");
+
+      // ==========================================
+      // 2. Toast Notification Helper
+      // ==========================================
+      let toastTimeout;
+      function showToast(message, type = "info") {
+        clearTimeout(toastTimeout);
+        const bgClass =
+          type === "warning"
+            ? "bg-[#1F2224] text-white border border-[#F3A825]/60"
+            : type === "success"
+            ? "bg-[#245849] text-white"
+            : "bg-[#1F2224] text-white";
+
+        toastContainer.innerHTML = `
+          <div class="toast-enter ${bgClass} px-4 py-2.5 rounded-full shadow-lg text-[12.5px] font-semibold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full ${type === "warning" ? "bg-[#F3A825]" : "bg-[#6EE7B7]"}"></span>
+            <span>${message}</span>
+          </div>
+        `;
+
+        toastTimeout = setTimeout(() => {
+          toastContainer.innerHTML = "";
+        }, 3000);
+      }
+
+      // ==========================================
+      // 3. Language & Direction Toggle
+      // ==========================================
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = translations[lang];
+        const isRTL = lang === "ar";
+
+        htmlEl.setAttribute("lang", lang);
+        htmlEl.setAttribute("dir", isRTL ? "rtl" : "ltr");
+        langToggleBtn.textContent = dict.langSwitch;
+
+        // Flip chevron direction: '>' points right in RTL (back), '<' points left in LTR (back)
+        backChevron.style.transform = isRTL ? "rotate(0deg)" : "rotate(180deg)";
+
+        // Update all translatable nodes
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            if (key === "modalDesc") {
+              el.innerHTML = dict[key];
+            } else {
+              el.textContent = dict[key];
+            }
+          }
+        });
+      }
+
+      langToggleBtn.addEventListener("click", () => {
+        applyLanguage(currentLang === "ar" ? "en" : "ar");
+      });
+
+      backBtn.addEventListener("click", () => {
+        showToast(translations[currentLang].toastBack, "info");
+      });
+
+      // ==========================================
+      // 4. Interactive Canvas Signature Pad
+      // ==========================================
+      const canvas = document.getElementById("signatureCanvas");
+      const signatureWrapper = document.getElementById("signatureWrapper");
+      const signaturePlaceholder = document.getElementById("signaturePlaceholder");
+      const clearSignBtn = document.getElementById("clearSignBtn");
+      const ctx = canvas.getContext("2d");
+
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function setupCanvasResolution() {
+        // Save existing drawing before resizing
+        const tempData = hasSignature ? canvas.toDataURL() : null;
+        const rect = signatureWrapper.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+
+        ctx.scale(dpr, dpr);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = "#1F2224";
+
+        if (tempData) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          };
+          img.src = tempData;
+        }
+      }
+
+      function getCoordinates(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startDrawing(e) {
+        if (e.cancelable) e.preventDefault();
+        isDrawing = true;
+        signatureWrapper.classList.add("active");
+        const { x, y } = getCoordinates(e);
+        lastX = x;
+        lastY = y;
+
+        // Draw a dot in case user just taps
+        ctx.beginPath();
+        ctx.arc(x, y, 1.1, 0, Math.PI * 2);
+        ctx.fillStyle = "#1F2224";
+        ctx.fill();
+
+        markAsSigned();
+      }
+
+      function draw(e) {
+        if (!isDrawing) return;
+        if (e.cancelable) e.preventDefault();
+        const { x, y } = getCoordinates(e);
+
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        lastX = x;
+        lastY = y;
+      }
+
+      function stopDrawing() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        signatureWrapper.classList.remove("active");
+      }
+
+      function markAsSigned() {
+        if (!hasSignature) {
+          hasSignature = true;
+          signaturePlaceholder.classList.add("opacity-0");
+          clearSignBtn.classList.remove("hidden");
+        }
+      }
+
+      function clearSignature() {
+        const rect = signatureWrapper.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        hasSignature = false;
+        signaturePlaceholder.classList.remove("opacity-0");
+        clearSignBtn.classList.add("hidden");
+      }
+
+      // Mouse Events
+      canvas.addEventListener("mousedown", startDrawing);
+      canvas.addEventListener("mousemove", draw);
+      window.addEventListener("mouseup", stopDrawing);
+
+      // Touch Events
+      canvas.addEventListener("touchstart", startDrawing, { passive: false });
+      canvas.addEventListener("touchmove", draw, { passive: false });
+      window.addEventListener("touchend", stopDrawing);
+
+      // Clear Button
+      clearSignBtn.addEventListener("click", clearSignature);
+
+      // Resize Handler
+      window.addEventListener("resize", setupCanvasResolution);
+      window.addEventListener("load", setupCanvasResolution);
+
+      // ==========================================
+      // 5. File Upload Handling
+      // ==========================================
+      const fileInput = document.getElementById("fileInput");
+      const uploadBtn = document.getElementById("uploadBtn");
+      const uploadedFileCard = document.getElementById("uploadedFileCard");
+      const uploadedFileName = document.getElementById("uploadedFileName");
+      const uploadedFileSize = document.getElementById("uploadedFileSize");
+      const removeFileBtn = document.getElementById("removeFileBtn");
+
+      uploadBtn.addEventListener("click", () => {
+        fileInput.click();
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        uploadedFile = file;
+        uploadedFileName.textContent = file.name;
+        const sizeKB = Math.max(1, Math.round(file.size / 1024));
+        uploadedFileSize.textContent = sizeKB >= 1024
+          ? `${(sizeKB / 1024).toFixed(1)} MB`
+          : `${sizeKB} KB`;
+
+        uploadedFileCard.classList.remove("hidden");
+        showToast(translations[currentLang].toastFileUploaded, "success");
+      });
+
+      removeFileBtn.addEventListener("click", () => {
+        uploadedFile = null;
+        fileInput.value = "";
+        uploadedFileCard.classList.add("hidden");
+        showToast(translations[currentLang].toastFileRemoved, "info");
+      });
+
+      // ==========================================
+      // 6. Form Submission & Confirmation Modal
+      // ==========================================
+      const submitBtn = document.getElementById("submitBtn");
+      const successModal = document.getElementById("successModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalSignaturePreviewWrap = document.getElementById("modalSignaturePreviewWrap");
+      const modalSignatureImg = document.getElementById("modalSignatureImg");
+
+      submitBtn.addEventListener("click", () => {
+        if (!hasSignature && !uploadedFile) {
+          showToast(translations[currentLang].toastMissingSign, "warning");
+          // Gentle visual highlight on signature box
+          signatureWrapper.classList.add("border-[#F3A825]");
+          setTimeout(() => signatureWrapper.classList.remove("border-[#F3A825]"), 900);
+          return;
+        }
+
+        // Show signature thumbnail if drawn on canvas
+        if (hasSignature) {
+          modalSignatureImg.src = canvas.toDataURL("image/png");
+          modalSignaturePreviewWrap.classList.remove("hidden");
+        } else {
+          modalSignaturePreviewWrap.classList.add("hidden");
+        }
+
+        successModal.classList.remove("hidden");
+      });
+
+      closeModalBtn.addEventListener("click", () => {
+        successModal.classList.add("hidden");
+      });
+
+      // Initialize Canvas immediately as well
+      setupCanvasResolution();
+    })();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — نظرة عامة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #e6e1d6;
+      --bg-screen: #f7f4eb;
+      --bg-card: #fdfbf6;
+      --bg-icon-soft: #e6efe9;
+      --green-dark: #0e3d2d;
+      --green-mid: #17523e;
+      --amber: #e69b22;
+      --amber-hover: #cf8512;
+      --amber-soft: #fdf2dc;
+      --amber-text: #a56908;
+      --rose-soft: #fae4e4;
+      --rose-text: #b43232;
+      --text-main: #18201c;
+      --text-muted: #68706b;
+      --border-soft: #e2dcd0;
+      --shadow-card: 0 6px 18px rgba(14, 61, 45, 0.05);
+      --shadow-screen: 0 20px 50px rgba(14, 38, 28, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 24px;
+    }
+
+    /* Mobile Screen Wrapper */
+    .screen {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      min-height: 820px;
+      background-color: var(--bg-screen);
+      border-radius: 28px;
+      box-shadow: var(--shadow-screen);
+      border: 1px solid rgba(14, 61, 45, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scroll-content {
+      flex: 1;
+      padding: 20px 18px 92px;
+      overflow-y: auto;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .top-left-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-pill {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-pill:hover {
+      border-color: var(--green-dark);
+      background-color: #f3efe4;
+    }
+
+    .bell-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .bell-btn:hover {
+      border-color: var(--green-dark);
+      background-color: #f3efe4;
+    }
+
+    .bell-dot {
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--amber);
+    }
+
+    .page-heading {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    /* 2x2 KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      text-align: start;
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(14, 61, 45, 0.28);
+    }
+
+    .kpi-card:active {
+      transform: scale(0.99);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--green-dark);
+      flex-shrink: 0;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      text-align: end;
+      direction: ltr;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    /* Attention List */
+    .attention-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .attention-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease;
+    }
+
+    .attention-item:hover {
+      border-color: rgba(14, 61, 45, 0.25);
+    }
+
+    .attention-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: start;
+    }
+
+    .attention-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .attention-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--bg-icon-soft);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .attention-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .attention-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .count-badge {
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background-color: var(--amber);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .chevron-icon {
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+
+    .attention-item.expanded .chevron-icon {
+      transform: rotate(90deg);
+      color: var(--green-dark);
+    }
+
+    .attention-drawer {
+      display: none;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .attention-item.expanded .attention-drawer {
+      display: block;
+    }
+
+    .drawer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .drawer-link-btn {
+      background-color: var(--bg-icon-soft);
+      color: var(--green-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-link-btn:hover {
+      background-color: #d7e6dc;
+    }
+
+    /* Recent Orders List */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-card {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      text-align: start;
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .order-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(14, 61, 45, 0.28);
+    }
+
+    .order-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .order-id {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      direction: ltr;
+    }
+
+    .order-amount {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      direction: ltr;
+    }
+
+    .order-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .order-service {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .status-pill.in-progress {
+      background-color: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .status-pill.due {
+      background-color: var(--rose-soft);
+      color: var(--rose-text);
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-soft);
+      padding: 8px 10px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-btn span {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .nav-btn.active {
+      background-color: var(--bg-icon-soft);
+      color: var(--green-dark);
+    }
+
+    .nav-btn.active span {
+      font-weight: 800;
+    }
+
+    /* Modal / Drawer Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 22, 18, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      z-index: 60;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--bg-card);
+      border-radius: 22px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.24);
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-soft);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .sheet-desc {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .sheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .sheet-entry {
+      background-color: var(--bg-screen);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sheet-close-btn {
+      width: 100%;
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sheet-close-btn:hover {
+      background-color: var(--green-mid);
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" id="adminOverviewScreen">
+    <div class="scroll-content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-left-actions">
+          <button type="button" class="lang-pill" id="langBtn">English</button>
+          <button type="button" class="bell-btn" id="bellBtn" aria-label="Notifications">
+            <span class="bell-dot" id="bellDot"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </button>
+        </div>
+        <h1 class="page-heading" id="pageHeading">نظرة عامة</h1>
+      </header>
+
+      <!-- 2x2 KPI Grid -->
+      <section class="kpi-grid" id="kpiGrid" aria-label="KPI Metrics"></section>
+
+      <!-- Attention Section -->
+      <section aria-labelledby="attentionHeading">
+        <h2 class="section-title" id="attentionHeading">يحتاج انتباهك</h2>
+        <div class="attention-list" id="attentionList"></div>
+      </section>
+
+      <!-- Recent Orders Section -->
+      <section aria-labelledby="ordersHeading">
+        <h2 class="section-title" id="ordersHeading">آخر الطلبات</h2>
+        <div class="orders-list" id="ordersList"></div>
+      </section>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation"></nav>
+  </main>
+
+  <!-- Interactive Details Sheet -->
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="sheetTitle"></h3>
+      <p class="sheet-desc" id="sheetDesc"></p>
+      <div class="sheet-list" id="sheetList"></div>
+      <button type="button" class="sheet-close-btn" id="sheetCloseBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      calendar: `<svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+      wallet: `<svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>`,
+      users: `<svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+      doc: `<svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`,
+      shield: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
+      homeNav: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>`,
+      ordersNav: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+      providersNav: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+      payoutsNav: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>`,
+      moreNav: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5" fill="currentColor"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle><circle cx="19" cy="12" r="1.5" fill="currentColor"></circle></svg>`
+    };
+
+    const DATA = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        pageHeading: "نظرة عامة",
+        attentionHeading: "يحتاج انتباهك",
+        ordersHeading: "آخر الطلبات",
+        closeBtn: "إغلاق",
+        reviewAction: "مراجعة العناصر",
+        kpis: [
+          {
+            id: "todayOrders",
+            label: "طلبات اليوم",
+            value: "48",
+            icon: "calendar",
+            desc: "إجمالي الطلبات المسجلة اليوم عبر كافة الإمارات.",
+            entries: [
+              { title: "دبي — 21 طلب", meta: "نشط" },
+              { title: "أبوظبي — 15 طلب", meta: "نشط" },
+              { title: "الشارقة والإمارات الشمالية — 12 طلب", meta: "نشط" }
+            ]
+          },
+          {
+            id: "monthlyCommission",
+            label: "عمولة الشهر",
+            value: "12,400 د.إ",
+            icon: "wallet",
+            desc: "صافي عمولات المنصة المحققة خلال الشهر الجاري.",
+            entries: [
+              { title: "التنظيف والصيانة", meta: "7,850 د.إ" },
+              { title: "المفروشات والتجديد", meta: "4,550 د.إ" }
+            ]
+          },
+          {
+            id: "activeProviders",
+            label: "مزودون نشطون",
+            value: "86",
+            icon: "users",
+            desc: "مزودو الخدمات المرخّصون والمتاحون لاستقبال الطلبات.",
+            entries: [
+              { title: "شركات معتمدة ومفعّلة", meta: "64 مزود" },
+              { title: "فنيون ومستقلون موثّقون", meta: "22 مزود" }
+            ]
+          },
+          {
+            id: "pendingDocs",
+            label: "أوراق للمراجعة",
+            value: "7",
+            icon: "doc",
+            desc: "نماذج إتمام وتراخيص مرفوعة بانتظار التدقيق الإداري.",
+            entries: [
+              { title: "إتمام طلب BT-20415", meta: "بانتظار التدقيق" },
+              { title: "إتمام طلب BT-20412", meta: "بانتظار التدقيق" }
+            ]
+          }
+        ],
+        attention: [
+          {
+            id: "completionDocs",
+            label: "أوراق إتمام بانتظار المراجعة",
+            count: 7,
+            icon: "doc",
+            summary: "7 تقارير وصور إتمام خدمة بانتظار اعتماد الأدمن قبل إغلاق الطلبات.",
+            entries: [
+              { title: "BT-20415 — تنظيف عميق", meta: "منذ 18 دقيقة" },
+              { title: "BT-20411 — صيانة تكييف", meta: "منذ 45 دقيقة" }
+            ]
+          },
+          {
+            id: "pendingProviders",
+            label: "مزودون بانتظار الاعتماد",
+            count: 2,
+            icon: "users",
+            summary: "ملفان جديدان لمزودي خدمات بانتظار التحقق من الرخصة والبيانات.",
+            entries: [
+              { title: "واحة الإمارات للصيانة", meta: "دبي" },
+              { title: "صفا للخدمات المنزلية", meta: "أبوظبي" }
+            ]
+          },
+          {
+            id: "duePayouts",
+            label: "تحويلات مستحقة",
+            count: 2,
+            icon: "wallet",
+            summary: "دفعتان مستحقتان للمزودين بعد تأكيد إنجاز الخدمات.",
+            entries: [
+              { title: "أناسيب الشرق", meta: "240 د.إ" },
+              { title: "نظافة الخليج", meta: "520 د.إ" }
+            ]
+          },
+          {
+            id: "warrantyClaims",
+            label: "طلبات ضمان",
+            count: 1,
+            icon: "shield",
+            summary: "طلب ضمان واحد مفتوح للمتابعة مع العميل والمزود.",
+            entries: [
+              { title: "BT-20398 — أعمال السباكة", meta: "قيد الفحص" }
+            ]
+          }
+        ],
+        orders: [
+          {
+            id: "BT-20418",
+            amount: "180 د.إ",
+            service: "تنظيف عميق - نظافة الخليج",
+            statusType: "in-progress",
+            statusLabel: "قيد التنفيذ",
+            emirate: "دبي",
+            client: "منصور الكعبي",
+            time: "اليوم، 09:15 ص"
+          },
+          {
+            id: "BT-20417",
+            amount: "240 د.إ",
+            service: "سباكة - أناسيب الشرق",
+            statusType: "due",
+            statusLabel: "مستحق",
+            emirate: "أبوظبي",
+            client: "سارة المنصوري",
+            time: "اليوم، 08:40 ص"
+          }
+        ],
+        notifications: {
+          title: "الإشعارات",
+          desc: "آخر التنبيهات الإدارية الفورية على منصة بيتنا.",
+          entries: [
+            { title: "تحديث حالة الطلب BT-20418", meta: "الآن" },
+            { title: "تحويل مستحق لـ أناسيب الشرق", meta: "منذ 25 دقيقة" },
+            { title: "طلب اعتماد مزود جديد", meta: "منذ ساعة" }
+          ]
+        },
+        nav: [
+          { id: "home", label: "الرئيسية", icon: "homeNav" },
+          { id: "orders", label: "الطلبات", icon: "ordersNav" },
+          { id: "providers", label: "المزودون", icon: "providersNav" },
+          { id: "payouts", label: "التحويلات", icon: "payoutsNav" },
+          { id: "more", label: "المزيد", icon: "moreNav" }
+        ]
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        pageHeading: "Overview",
+        attentionHeading: "Needs Your Attention",
+        ordersHeading: "Recent Orders",
+        closeBtn: "Close",
+        reviewAction: "Review items",
+        kpis: [
+          {
+            id: "todayOrders",
+            label: "Today's Orders",
+            value: "48",
+            icon: "calendar",
+            desc: "Total orders placed today across all emirates.",
+            entries: [
+              { title: "Dubai — 21 orders", meta: "Active" },
+              { title: "Abu Dhabi — 15 orders", meta: "Active" },
+              { title: "Sharjah & Northern Emirates — 12 orders", meta: "Active" }
+            ]
+          },
+          {
+            id: "monthlyCommission",
+            label: "Monthly Commission",
+            value: "12,400 AED",
+            icon: "wallet",
+            desc: "Net platform commission earned during the current month.",
+            entries: [
+              { title: "Cleaning & Maintenance", meta: "7,850 AED" },
+              { title: "Furniture & Renovation", meta: "4,550 AED" }
+            ]
+          },
+          {
+            id: "activeProviders",
+            label: "Active Providers",
+            value: "86",
+            icon: "users",
+            desc: "Licensed service providers currently active on the platform.",
+            entries: [
+              { title: "Approved companies", meta: "64 providers" },
+              { title: "Verified technicians", meta: "22 providers" }
+            ]
+          },
+          {
+            id: "pendingDocs",
+            label: "Docs to Review",
+            value: "7",
+            icon: "doc",
+            desc: "Completion sheets and documents awaiting admin review.",
+            entries: [
+              { title: "Order BT-20415 completion", meta: "Pending review" },
+              { title: "Order BT-20412 completion", meta: "Pending review" }
+            ]
+          }
+        ],
+        attention: [
+          {
+            id: "completionDocs",
+            label: "Completion sheets awaiting review",
+            count: 7,
+            icon: "doc",
+            summary: "7 service completion reports waiting for admin approval before closing.",
+            entries: [
+              { title: "BT-20415 — Deep Cleaning", meta: "18m ago" },
+              { title: "BT-20411 — AC Maintenance", meta: "45m ago" }
+            ]
+          },
+          {
+            id: "pendingProviders",
+            label: "Providers awaiting approval",
+            count: 2,
+            icon: "users",
+            summary: "2 new service providers awaiting license & profile verification.",
+            entries: [
+              { title: "Emirates Oasis Maintenance", meta: "Dubai" },
+              { title: "Safa Home Services", meta: "Abu Dhabi" }
+            ]
+          },
+          {
+            id: "duePayouts",
+            label: "Due payouts",
+            count: 2,
+            icon: "wallet",
+            summary: "2 provider payouts ready for settlement after service confirmation.",
+            entries: [
+              { title: "Anaseeb Al Sharq", meta: "240 AED" },
+              { title: "Gulf Cleaning", meta: "520 AED" }
+            ]
+          },
+          {
+            id: "warrantyClaims",
+            label: "Warranty claims",
+            count: 1,
+            icon: "shield",
+            summary: "1 open warranty request under review with client and provider.",
+            entries: [
+              { title: "BT-20398 — Plumbing Work", meta: "Under review" }
+            ]
+          }
+        ],
+        orders: [
+          {
+            id: "BT-20418",
+            amount: "180 AED",
+            service: "Deep Cleaning - Gulf Cleaning",
+            statusType: "in-progress",
+            statusLabel: "In Progress",
+            emirate: "Dubai",
+            client: "Mansoor Al Kaabi",
+            time: "Today, 09:15 AM"
+          },
+          {
+            id: "BT-20417",
+            amount: "240 AED",
+            service: "Plumbing - Anaseeb Al Sharq",
+            statusType: "due",
+            statusLabel: "Due",
+            emirate: "Abu Dhabi",
+            client: "Sara Al Mansoori",
+            time: "Today, 08:40 AM"
+          }
+        ],
+        notifications: {
+          title: "Notifications",
+          desc: "Latest admin alerts across Baytna.",
+          entries: [
+            { title: "Order BT-20418 status updated", meta: "Just now" },
+            { title: "Payout due for Anaseeb Al Sharq", meta: "25m ago" },
+            { title: "New provider approval request", meta: "1h ago" }
+          ]
+        },
+        nav: [
+          { id: "home", label: "Home", icon: "homeNav" },
+          { id: "orders", label: "Orders", icon: "ordersNav" },
+          { id: "providers", label: "Providers", icon: "providersNav" },
+          { id: "payouts", label: "Payouts", icon: "payoutsNav" },
+          { id: "more", label: "More", icon: "moreNav" }
+        ]
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      activeNav: "home",
+      expandedAttention: new Set(),
+      unreadNotifications: true
+    };
+
+    function openSheet(title, desc, entries = []) {
+      const t = DATA[state.lang];
+      document.getElementById("sheetTitle").textContent = title;
+      document.getElementById("sheetDesc").textContent = desc;
+      document.getElementById("sheetCloseBtn").textContent = t.closeBtn;
+
+      const listEl = document.getElementById("sheetList");
+      listEl.innerHTML = "";
+      entries.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "sheet-entry";
+        row.innerHTML = `<span>${item.title}</span><span>${item.meta}</span>`;
+        listEl.appendChild(row);
+      });
+
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+
+    function closeSheet() {
+      document.getElementById("sheetBackdrop").classList.remove("open");
+    }
+
+    function renderOverview() {
+      const t = DATA[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("pageHeading").textContent = t.pageHeading;
+      document.getElementById("attentionHeading").textContent = t.attentionHeading;
+      document.getElementById("ordersHeading").textContent = t.ordersHeading;
+      document.getElementById("bellDot").style.display = state.unreadNotifications ? "block" : "none";
+
+      // 1. Render 2x2 KPI Grid
+      const kpiGrid = document.getElementById("kpiGrid");
+      kpiGrid.innerHTML = "";
+      t.kpis.forEach((kpi) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "kpi-card";
+        btn.innerHTML = `
+          <div class="kpi-top">
+            <span class="kpi-label">${kpi.label}</span>
+            ${ICONS[kpi.icon]}
+          </div>
+          <div class="kpi-value">${kpi.value}</div>
+        `;
+        btn.addEventListener("click", () => {
+          openSheet(`${kpi.label} (${kpi.value})`, kpi.desc, kpi.entries);
+        });
+        kpiGrid.appendChild(btn);
+      });
+
+      // 2. Render Attention Section
+      const attentionList = document.getElementById("attentionList");
+      attentionList.innerHTML = "";
+      const chevronSymbol = state.lang === "ar" ? "‹" : "›";
+
+      t.attention.forEach((item) => {
+        const isExpanded = state.expandedAttention.has(item.id);
+        const card = document.createElement("div");
+        card.className = "attention-item" + (isExpanded ? " expanded" : "");
+
+        const rowBtn = document.createElement("button");
+        rowBtn.type = "button";
+        rowBtn.className = "attention-row";
+        rowBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+        rowBtn.innerHTML = `
+          <div class="attention-left">
+            <div class="attention-icon-box">${ICONS[item.icon].replace('class="kpi-icon"', 'width="19" height="19"')}</div>
+            <span class="attention-label">${item.label}</span>
+          </div>
+          <div class="attention-right">
+            <span class="count-badge">${item.count}</span>
+            <span class="chevron-icon" aria-hidden="true">${chevronSymbol}</span>
+          </div>
+        `;
+        rowBtn.addEventListener("click", () => {
+          if (state.expandedAttention.has(item.id)) {
+            state.expandedAttention.delete(item.id);
+          } else {
+            state.expandedAttention.add(item.id);
+          }
+          renderOverview();
+        });
+
+        const drawer = document.createElement("div");
+        drawer.className = "attention-drawer";
+        drawer.innerHTML = `
+          <div>${item.summary}</div>
+          <div class="drawer-actions">
+            <button type="button" class="drawer-link-btn">${t.reviewAction}</button>
+          </div>
+        `;
+        drawer.querySelector(".drawer-link-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          openSheet(item.label, item.summary, item.entries);
+        });
+
+        card.appendChild(rowBtn);
+        card.appendChild(drawer);
+        attentionList.appendChild(card);
+      });
+
+      // 3. Render Recent Orders
+      const ordersList = document.getElementById("ordersList");
+      ordersList.innerHTML = "";
+      t.orders.forEach((order) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "order-card";
+        card.innerHTML = `
+          <div class="order-top">
+            <span class="order-id">${order.id}</span>
+            <span class="order-amount">${order.amount}</span>
+          </div>
+          <div class="order-bottom">
+            <span class="order-service">${order.service}</span>
+            <span class="status-pill ${order.statusType}">${order.statusLabel}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          openSheet(
+            `${order.id} • ${order.amount}`,
+            `${order.service} (${order.statusLabel})`,
+            [
+              { title: state.lang === "ar" ? "العميل" : "Client", meta: order.client },
+              { title: state.lang === "ar" ? "الإمارة" : "Emirate", meta: order.emirate },
+              { title: state.lang === "ar" ? "الوقت" : "Time", meta: order.time }
+            ]
+          );
+        });
+        ordersList.appendChild(card);
+      });
+
+      // 4. Render Bottom Navigation
+      const bottomNav = document.getElementById("bottomNav");
+      bottomNav.innerHTML = "";
+      t.nav.forEach((tab) => {
+        const isActive = state.activeNav === tab.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn" + (isActive ? " active" : "");
+        btn.innerHTML = `
+          ${ICONS[tab.icon]}
+          <span>${tab.label}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.activeNav = tab.id;
+          renderOverview();
+          if (tab.id !== "home") {
+            openSheet(
+              tab.label,
+              state.lang === "ar"
+                ? `معاينة قسم "${tab.label}" ضمن لوحة أدمن بيتنا.`
+                : `Previewing "${tab.label}" section inside Baytna Admin.`
+            );
+          }
+        });
+        bottomNav.appendChild(btn);
+      });
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderOverview();
+    });
+
+    document.getElementById("bellBtn").addEventListener("click", () => {
+      state.unreadNotifications = false;
+      renderOverview();
+      const n = DATA[state.lang].notifications;
+      openSheet(n.title, n.desc, n.entries);
+    });
+
+    document.getElementById("sheetCloseBtn").addEventListener("click", closeSheet);
+    document.getElementById("sheetBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "sheetBackdrop") {
+        closeSheet();
+      }
+    });
+
+    renderOverview();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

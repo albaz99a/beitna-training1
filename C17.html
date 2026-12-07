@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>طلب ضمان — Warranty Request</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            backdrop: '#e8e6df',
+            surface: '#f7f4eb',
+            surfaceAlt: '#f9f6ee',
+            forest: '#0c3b2e',
+            forestSoft: '#123c30',
+            oliveGray: '#6e7368',
+            beigeCard: '#f2ede0',
+            mintBox: '#e5efeb',
+            mintBorder: '#7ca395',
+            oliveBorder: '#b5b8a8',
+            amberCta: '#f2a922',
+            amberHover: '#e59b14',
+            inkDark: '#1c241e',
+          },
+          fontFamily: {
+            arabic: ['"IBM Plex Sans Arabic"', '"Cairo"', 'sans-serif'],
+            sans: ['"IBM Plex Sans Arabic"', '"Cairo"', 'sans-serif'],
+          },
+          boxShadow: {
+            phone: '0 24px 60px -15px rgba(12, 59, 46, 0.16), 0 8px 20px -8px rgba(28, 36, 30, 0.08)',
+            cta: '0 8px 20px -6px rgba(242, 169, 34, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom styling for smooth mobile framing, progress bar transitions, and scrollbar refinement */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+      background-color: #e8e6df;
+      color: #1c241e;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+    }
+
+    .progress-fill {
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    .modal-card {
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Subtle custom scrollbar inside mobile frame on desktop */
+    .mobile-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .mobile-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .mobile-scroll::-webkit-scrollbar-thumb {
+      background: rgba(110, 115, 104, 0.28);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-backdrop flex items-center justify-center sm:p-5">
+  <!-- Mobile Viewport Frame -->
+  <div
+    id="mobileFrame"
+    class="w-full sm:w-[400px] max-w-full min-h-[100dvh] sm:min-h-0 sm:h-[820px] sm:max-h-[92dvh] bg-surface sm:rounded-[34px] sm:border-[6px] sm:border-[#dedad0] sm:shadow-phone flex flex-col relative overflow-hidden"
+  >
+    <!-- Scrollable Content Area -->
+    <main class="mobile-scroll flex-1 overflow-y-auto px-5 pt-5 pb-28">
+      <!-- Top Header Row -->
+      <header class="flex items-center justify-between mb-6">
+        <!-- In RTL: first child is Right side (Back button); in LTR: first child is Left side. We explicitly place Back and Language toggle cleanly using flex-row with logical ordering. -->
+        <button
+          id="backBtn"
+          type="button"
+          aria-label="رجوع"
+          class="w-11 h-11 rounded-full border border-oliveBorder bg-surfaceAlt hover:bg-beigeCard active:scale-95 transition flex items-center justify-center text-inkDark shrink-0 cursor-pointer"
+        >
+          <!-- Chevron pointing forward/back depending on RTL/LTR -->
+          <svg
+            id="backChevron"
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-5 h-5 stroke-[2.2]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Language Switcher Pill -->
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="h-10 px-5 rounded-full border border-oliveBorder bg-surfaceAlt hover:bg-beigeCard active:scale-95 transition text-[13.5px] font-semibold text-inkDark tracking-tight cursor-pointer"
+        >
+          English
+        </button>
+      </header>
+
+      <!-- Main Title & Subtitle -->
+      <section class="mb-5">
+        <h1
+          id="pageTitle"
+          class="text-[28px] leading-[1.25] font-extrabold text-forest mb-1.5"
+        >
+          طلب ضمان
+        </h1>
+        <p
+          id="pageSubtitle"
+          class="text-[14px] leading-[1.6] text-oliveGray font-normal"
+        >
+          أخبرنا بالمشكلة وسنتواصل مع المزود لحلها.
+        </p>
+      </section>
+
+      <!-- Warranty Period Card -->
+      <section
+        aria-labelledby="warrantyHeading"
+        class="bg-surfaceAlt border border-[#e7e1d2] rounded-[16px] p-4 mb-6 shadow-[0_2px_10px_rgba(12,59,46,0.03)]"
+      >
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2
+            id="warrantyHeading"
+            class="text-[14px] font-bold text-inkDark"
+          >
+            مدة الضمان
+          </h2>
+
+          <div class="flex items-center gap-2">
+            <span
+              id="warrantyStatusText"
+              class="text-[14px] font-bold text-forest tabular-nums"
+            >
+              بقي 5 أيام من 7
+            </span>
+
+            <!-- Subtle interactive cycle button to preview warranty status/days -->
+            <button
+              id="cycleWarrantyBtn"
+              type="button"
+              title="تبديل حالة الضمان التجريبية"
+              aria-label="تبديل حالة الضمان التجريبية"
+              class="w-6 h-6 rounded-full bg-beigeCard hover:bg-[#e5decb] text-forestSoft flex items-center justify-center transition cursor-pointer"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-3.5 h-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+                <path d="M21 3v5h-5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Track & Fill -->
+        <div
+          class="w-full h-2.5 rounded-full bg-beigeCard overflow-hidden mb-3"
+          role="progressbar"
+          id="warrantyProgressBar"
+          aria-valuemin="0"
+          aria-valuemax="7"
+          aria-valuenow="5"
+        >
+          <div
+            id="warrantyProgressFill"
+            class="progress-fill h-full rounded-full bg-forest"
+            style="width: 71.4285%;"
+          ></div>
+        </div>
+
+        <!-- Footnote -->
+        <p
+          id="warrantyFootnote"
+          class="text-[12px] leading-[1.55] text-oliveGray"
+        >
+          الضمان للصيانة (7 أيام) ومكافحة الحشرات (6 أشهر) فقط.
+        </p>
+      </section>
+
+      <!-- Problem Description Section -->
+      <section class="mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <label
+            id="problemLabel"
+            for="problemTextarea"
+            class="text-[14px] font-bold text-inkDark"
+          >
+            وصف المشكلة
+          </label>
+          <span
+            id="charCounter"
+            class="text-[11.5px] text-oliveGray tabular-nums"
+          >
+            0 / 500
+          </span>
+        </div>
+
+        <textarea
+          id="problemTextarea"
+          rows="4"
+          maxlength="500"
+          placeholder="مثال: التسريب ما زال موجوداً."
+          class="w-full min-h-[116px] rounded-[12px] border border-oliveBorder bg-surfaceAlt p-3.5 text-[14px] leading-[1.6] text-inkDark placeholder:text-oliveGray/80 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition resize-y"
+        ></textarea>
+
+        <!-- Inline validation / status feedback -->
+        <div
+          id="validationMessage"
+          class="hidden mt-2 text-[12.5px] font-medium rounded-[10px] px-3 py-2 flex items-center gap-2"
+          role="alert"
+        ></div>
+      </section>
+
+      <!-- File Attachment Section -->
+      <section class="mb-4">
+        <input
+          id="fileInput"
+          type="file"
+          multiple
+          accept="image/*,.pdf,.doc,.docx,.heic,.webp"
+          class="hidden"
+        />
+
+        <button
+          id="attachFileBtn"
+          type="button"
+          class="w-full py-3.5 px-4 rounded-[12px] border border-dashed border-mintBorder bg-mintBox hover:bg-[#dcebe4] active:scale-[0.99] transition flex items-center justify-center gap-2 text-forest font-bold text-[14px] cursor-pointer"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-4 h-4 stroke-[2.3]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 19V5"></path>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+          <span id="attachFileLabel">إرفاق ملف</span>
+        </button>
+
+        <!-- Attached File Chips List -->
+        <div id="attachedFilesList" class="mt-3 space-y-2"></div>
+      </section>
+
+      <!-- Toast / Info Banner inside scroll area for back button or warranty cycle notice -->
+      <div
+        id="toastBanner"
+        class="hidden mt-3 px-3.5 py-2.5 rounded-[12px] bg-beigeCard border border-oliveBorder/60 text-[12.5px] text-forestSoft font-medium flex items-center justify-between gap-2"
+      >
+        <span id="toastText"></span>
+        <button
+          id="closeToastBtn"
+          type="button"
+          class="text-oliveGray hover:text-inkDark text-xs font-bold px-1.5 py-0.5 cursor-pointer"
+          aria-label="إغلاق"
+        >
+          ✕
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Sticky Primary CTA Button -->
+    <div
+      class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-surface via-surface/95 to-surface/0 pt-4 pb-5 px-5"
+    >
+      <button
+        id="submitRequestBtn"
+        type="button"
+        class="w-full h-[52px] rounded-[14px] bg-amberCta hover:bg-amberHover active:scale-[0.99] transition text-inkDark font-bold text-[15.5px] shadow-cta flex items-center justify-center gap-2 cursor-pointer"
+      >
+        <span id="submitBtnLabel">إرسال الطلب</span>
+      </button>
+    </div>
+
+    <!-- Submission Confirmation Modal -->
+    <div
+      id="confirmationModal"
+      class="modal-backdrop hidden fixed sm:absolute inset-0 z-50 bg-inkDark/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div
+        class="modal-card w-full bg-surfaceAlt rounded-t-[24px] sm:rounded-[22px] border border-[#e3ddd0] p-5 shadow-2xl max-h-[88dvh] overflow-y-auto"
+      >
+        <!-- Top badge & close -->
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <div
+              class="w-10 h-10 rounded-full bg-mintBox border border-mintBorder/50 text-forest flex items-center justify-center shrink-0"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 stroke-[2.5]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3
+                id="modalTitle"
+                class="text-[17px] font-extrabold text-forest leading-snug"
+              >
+                تم إرسال طلب الضمان بنجاح
+              </h3>
+              <p
+                id="modalRefCode"
+                class="text-[12px] text-oliveGray font-medium tabular-nums"
+              >
+                رقم الطلب: #WR-84920
+              </p>
+            </div>
+          </div>
+
+          <button
+            id="modalCloseIconBtn"
+            type="button"
+            aria-label="إغلاق النافذة"
+            class="w-8 h-8 rounded-full bg-beigeCard hover:bg-[#e5decb] text-inkDark flex items-center justify-center text-sm font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <p
+          id="modalSubtitle"
+          class="text-[13px] text-oliveGray leading-relaxed mb-4"
+        >
+          سيقوم فريقنا بالتواصل مع مزود الخدمة وموافاتك بالتحديثات قريباً.
+        </p>
+
+        <!-- Summary Details Card -->
+        <div class="bg-surface rounded-[14px] border border-[#e7e1d2] p-3.5 space-y-3 mb-5 text-[13px]">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#ece6d8]">
+            <span id="summaryWarrantyLabel" class="text-oliveGray font-medium">
+              حالة الضمان
+            </span>
+            <span
+              id="summaryWarrantyValue"
+              class="font-bold text-forest tabular-nums"
+            >
+              بقي 5 أيام من 7
+            </span>
+          </div>
+
+          <div>
+            <span
+              id="summaryDescLabel"
+              class="block text-oliveGray font-medium mb-1"
+            >
+              وصف المشكلة
+            </span>
+            <p
+              id="summaryDescValue"
+              class="text-inkDark font-medium leading-relaxed break-words bg-surfaceAlt rounded-[10px] p-2.5 border border-[#ece6d8]"
+            ></p>
+          </div>
+
+          <div>
+            <span
+              id="summaryFilesLabel"
+              class="block text-oliveGray font-medium mb-1.5"
+            >
+              الملفات المرفقة
+            </span>
+            <div
+              id="summaryFilesValue"
+              class="flex flex-wrap gap-1.5 text-[12px]"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Modal Actions -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button
+            id="newRequestBtn"
+            type="button"
+            class="flex-1 h-11 rounded-[12px] bg-amberCta hover:bg-amberHover text-inkDark font-bold text-[14px] transition cursor-pointer"
+          >
+            تقديم طلب جديد
+          </button>
+          <button
+            id="doneModalBtn"
+            type="button"
+            class="sm:px-5 h-11 rounded-[12px] border border-oliveBorder bg-surface hover:bg-beigeCard text-inkDark font-semibold text-[14px] transition cursor-pointer"
+          >
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Application State & Localization Dictionaries
+    // =========================================================================
+    const state = {
+      lang: 'ar', // 'ar' (RTL) | 'en' (LTR)
+      warrantyPresets: [
+        { remaining: 5, total: 7 },
+        { remaining: 3, total: 7 },
+        { remaining: 7, total: 7 },
+        { remaining: 1, total: 7 },
+      ],
+      warrantyIndex: 0,
+      description: '',
+      attachedFiles: [], // Array of { id, name, size }
+      lastTicketNumber: 84920,
+    };
+
+    const i18n = {
+      ar: {
+        dir: 'rtl',
+        langAttr: 'ar',
+        toggleLabel: 'English',
+        backAria: 'رجوع',
+        pageTitle: 'طلب ضمان',
+        pageSubtitle: 'أخبرنا بالمشكلة وسنتواصل مع المزود لحلها.',
+        warrantyHeading: 'مدة الضمان',
+        warrantyStatus: (rem, tot) => `بقي ${rem} ${rem === 1 ? 'يوم' : 'أيام'} من ${tot}`,
+        warrantyFootnote: 'الضمان للصيانة (7 أيام) ومكافحة الحشرات (6 أشهر) فقط.',
+        cycleTitle: 'تبديل أيام الضمان المتبقية للمعاينة',
+        cycleNotice: (rem, tot) =>
+          `تم تحديث مدة الضمان التجريبية إلى ${rem} من ${tot} أيام.`,
+        backNotice: 'أنت الآن في شاشة طلب الضمان.',
+        problemLabel: 'وصف المشكلة',
+        problemPlaceholder: 'مثال: التسريب ما زال موجوداً.',
+        charCount: (len, max) => `${len} / ${max}`,
+        emptyDescError: 'يرجى كتابة وصف مختصر للمشكلة قبل إرسال الطلب.',
+        shortDescWarning: 'يُفضل إضافة تفاصيل أوضح (5 أحرف على الأقل) ليسهل على المزود معالجة المشكلة.',
+        attachFileLabel: 'إرفاق ملف',
+        removeFileAria: 'إزالة الملف',
+        noFilesText: 'لا توجد ملفات مرفقة',
+        fileSizeFormat: (bytes) => {
+          if (bytes < 1024) return `${bytes} بايت`;
+          if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} ك.ب`;
+          return `${(bytes / (1024 * 1024)).toFixed(1)} م.ب`;
+        },
+        submitBtnLabel: 'إرسال الطلب',
+        modalTitle: 'تم إرسال طلب الضمان بنجاح',
+        modalRefCode: (num) => `رقم الطلب: #WR-${num}`,
+        modalSubtitle: 'سيقوم فريقنا بالتواصل مع مزود الخدمة وموافاتك بالتحديثات قريباً.',
+        summaryWarrantyLabel: 'حالة الضمان',
+        summaryDescLabel: 'وصف المشكلة',
+        summaryFilesLabel: 'الملفات المرفقة',
+        newRequestBtn: 'تقديم طلب جديد',
+        doneModalBtn: 'إغلاق',
+      },
+      en: {
+        dir: 'ltr',
+        langAttr: 'en',
+        toggleLabel: 'العربية',
+        backAria: 'Back',
+        pageTitle: 'Warranty Request',
+        pageSubtitle: 'Tell us about the issue and we will reach out to the provider to resolve it.',
+        warrantyHeading: 'Warranty Period',
+        warrantyStatus: (rem, tot) => `${rem} of ${tot} ${rem === 1 ? 'day' : 'days'} left`,
+        warrantyFootnote: 'Warranty covers maintenance (7 days) and pest control (6 months) only.',
+        cycleTitle: 'Cycle remaining warranty days for preview',
+        cycleNotice: (rem, tot) =>
+          `Preview warranty period updated to ${rem} of ${tot} days.`,
+        backNotice: 'You are currently on the Warranty Request screen.',
+        problemLabel: 'Problem Description',
+        problemPlaceholder: 'Example: The leak is still there.',
+        charCount: (len, max) => `${len} / ${max}`,
+        emptyDescError: 'Please enter a brief description of the issue before submitting.',
+        shortDescWarning: 'Consider adding a bit more detail (at least 5 characters) so the provider can assist faster.',
+        attachFileLabel: 'Attach File',
+        removeFileAria: 'Remove file',
+        noFilesText: 'No files attached',
+        fileSizeFormat: (bytes) => {
+          if (bytes < 1024) return `${bytes} B`;
+          if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+          return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+        },
+        submitBtnLabel: 'Submit Request',
+        modalTitle: 'Warranty Request Submitted',
+        modalRefCode: (num) => `Ticket #: WR-${num}`,
+        modalSubtitle: 'Our team will contact the service provider and keep you updated shortly.',
+        summaryWarrantyLabel: 'Warranty Status',
+        summaryDescLabel: 'Problem Description',
+        summaryFilesLabel: 'Attached Files',
+        newRequestBtn: 'Submit Another',
+        doneModalBtn: 'Close',
+      },
+    };
+
+    // =========================================================================
+    // DOM Element References
+    // =========================================================================
+    const els = {
+      html: document.documentElement,
+      backBtn: document.getElementById('backBtn'),
+      backChevron: document.getElementById('backChevron'),
+      langToggleBtn: document.getElementById('langToggleBtn'),
+      pageTitle: document.getElementById('pageTitle'),
+      pageSubtitle: document.getElementById('pageSubtitle'),
+      warrantyHeading: document.getElementById('warrantyHeading'),
+      warrantyStatusText: document.getElementById('warrantyStatusText'),
+      cycleWarrantyBtn: document.getElementById('cycleWarrantyBtn'),
+      warrantyProgressBar: document.getElementById('warrantyProgressBar'),
+      warrantyProgressFill: document.getElementById('warrantyProgressFill'),
+      warrantyFootnote: document.getElementById('warrantyFootnote'),
+      problemLabel: document.getElementById('problemLabel'),
+      charCounter: document.getElementById('charCounter'),
+      problemTextarea: document.getElementById('problemTextarea'),
+      validationMessage: document.getElementById('validationMessage'),
+      fileInput: document.getElementById('fileInput'),
+      attachFileBtn: document.getElementById('attachFileBtn'),
+      attachFileLabel: document.getElementById('attachFileLabel'),
+      attachedFilesList: document.getElementById('attachedFilesList'),
+      toastBanner: document.getElementById('toastBanner'),
+      toastText: document.getElementById('toastText'),
+      closeToastBtn: document.getElementById('closeToastBtn'),
+      submitRequestBtn: document.getElementById('submitRequestBtn'),
+      submitBtnLabel: document.getElementById('submitBtnLabel'),
+      confirmationModal: document.getElementById('confirmationModal'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalRefCode: document.getElementById('modalRefCode'),
+      modalSubtitle: document.getElementById('modalSubtitle'),
+      summaryWarrantyLabel: document.getElementById('summaryWarrantyLabel'),
+      summaryWarrantyValue: document.getElementById('summaryWarrantyValue'),
+      summaryDescLabel: document.getElementById('summaryDescLabel'),
+      summaryDescValue: document.getElementById('summaryDescValue'),
+      summaryFilesLabel: document.getElementById('summaryFilesLabel'),
+      summaryFilesValue: document.getElementById('summaryFilesValue'),
+      newRequestBtn: document.getElementById('newRequestBtn'),
+      doneModalBtn: document.getElementById('doneModalBtn'),
+      modalCloseIconBtn: document.getElementById('modalCloseIconBtn'),
+    };
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+    function t() {
+      return i18n[state.lang];
+    }
+
+    function getCurrentWarranty() {
+      return state.warrantyPresets[state.warrantyIndex];
+    }
+
+    function showToast(message) {
+      els.toastText.textContent = message;
+      els.toastBanner.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      els.toastBanner.classList.add('hidden');
+    }
+
+    function showValidation(message, type = 'error') {
+      els.validationMessage.textContent = message;
+      els.validationMessage.classList.remove(
+        'hidden',
+        'bg-red-50',
+        'text-red-700',
+        'border',
+        'border-red-200',
+        'bg-amber-50',
+        'text-amber-900',
+        'border-amber-200'
+      );
+
+      if (type === 'error') {
+        els.validationMessage.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+      } else {
+        els.validationMessage.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+      }
+    }
+
+    function hideValidation() {
+      els.validationMessage.classList.add('hidden');
+      els.validationMessage.textContent = '';
+    }
+
+    // =========================================================================
+    // Render & UI Synchronization
+    // =========================================================================
+    function applyLanguageDirection() {
+      const dict = t();
+      els.html.setAttribute('lang', dict.langAttr);
+      els.html.setAttribute('dir', dict.dir);
+
+      // Update chevron direction:
+      // In RTL, a right-pointing chevron (>) visually acts as a back/next arrow matching the screenshot.
+      // In LTR, a left-pointing chevron (<) is natural for Back.
+      if (state.lang === 'ar') {
+        els.backChevron.innerHTML = '<polyline points="9 18 15 12 9 6"></polyline>';
+      } else {
+        els.backChevron.innerHTML = '<polyline points="15 18 9 12 15 6"></polyline>';
+      }
+
+      els.backBtn.setAttribute('aria-label', dict.backAria);
+      els.langToggleBtn.textContent = dict.toggleLabel;
+      els.pageTitle.textContent = dict.pageTitle;
+      els.pageSubtitle.textContent = dict.pageSubtitle;
+      els.warrantyHeading.textContent = dict.warrantyHeading;
+      els.cycleWarrantyBtn.setAttribute('title', dict.cycleTitle);
+      els.cycleWarrantyBtn.setAttribute('aria-label', dict.cycleTitle);
+      els.warrantyFootnote.textContent = dict.warrantyFootnote;
+      els.problemLabel.textContent = dict.problemLabel;
+      els.problemTextarea.setAttribute('placeholder', dict.problemPlaceholder);
+      els.attachFileLabel.textContent = dict.attachFileLabel;
+      els.submitBtnLabel.textContent = dict.submitBtnLabel;
+
+      // Modal strings
+      els.modalTitle.textContent = dict.modalTitle;
+      els.modalSubtitle.textContent = dict.modalSubtitle;
+      els.summaryWarrantyLabel.textContent = dict.summaryWarrantyLabel;
+      els.summaryDescLabel.textContent = dict.summaryDescLabel;
+      els.summaryFilesLabel.textContent = dict.summaryFilesLabel;
+      els.newRequestBtn.textContent = dict.newRequestBtn;
+      els.doneModalBtn.textContent = dict.doneModalBtn;
+      els.modalCloseIconBtn.setAttribute('aria-label', dict.doneModalBtn);
+
+      renderWarranty();
+      renderCharCounter();
+      renderAttachedFiles();
+    }
+
+    function renderWarranty() {
+      const dict = t();
+      const { remaining, total } = getCurrentWarranty();
+      const pct = Math.max(0, Math.min(100, (remaining / total) * 100));
+
+      els.warrantyStatusText.textContent = dict.warrantyStatus(remaining, total);
+      els.warrantyProgressBar.setAttribute('aria-valuenow', String(remaining));
+      els.warrantyProgressBar.setAttribute('aria-valuemax', String(total));
+      els.warrantyProgressFill.style.width = `${pct}%`;
+    }
+
+    function renderCharCounter() {
+      const dict = t();
+      const maxLen = els.problemTextarea.maxLength || 500;
+      const currentLen = state.description.length;
+      els.charCounter.textContent = dict.charCount(currentLen, maxLen);
+    }
+
+    function renderAttachedFiles() {
+      const dict = t();
+      els.attachedFilesList.innerHTML = '';
+
+      if (state.attachedFiles.length === 0) return;
+
+      state.attachedFiles.forEach((file) => {
+        const chip = document.createElement('div');
+        chip.className =
+          'flex items-center justify-between gap-2.5 bg-surfaceAlt border border-[#e2dccd] rounded-[11px] px-3 py-2 text-[12.5px]';
+
+        const leftInfo = document.createElement('div');
+        leftInfo.className = 'flex items-center gap-2 min-w-0';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className =
+          'w-7 h-7 rounded-[8px] bg-mintBox text-forest flex items-center justify-center shrink-0 font-bold text-xs';
+        iconSpan.textContent = '📎';
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'min-w-0';
+
+        const nameEl = document.createElement('p');
+        nameEl.className = 'font-semibold text-inkDark truncate';
+        nameEl.textContent = file.name;
+
+        const sizeEl = document.createElement('p');
+        sizeEl.className = 'text-[11px] text-oliveGray tabular-nums';
+        sizeEl.textContent = dict.fileSizeFormat(file.size);
+
+        textWrap.appendChild(nameEl);
+        textWrap.appendChild(sizeEl);
+        leftInfo.appendChild(iconSpan);
+        leftInfo.appendChild(textWrap);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className =
+          'w-7 h-7 rounded-full hover:bg-beigeCard text-oliveGray hover:text-red-700 flex items-center justify-center text-xs font-bold shrink-0 transition cursor-pointer';
+        removeBtn.setAttribute('aria-label', `${dict.removeFileAria}: ${file.name}`);
+        removeBtn.textContent = '✕';
+        removeBtn.addEventListener('click', () => {
+          state.attachedFiles = state.attachedFiles.filter((item) => item.id !== file.id);
+          renderAttachedFiles();
+        });
+
+        chip.appendChild(leftInfo);
+        chip.appendChild(removeBtn);
+        els.attachedFilesList.appendChild(chip);
+      });
+    }
+
+    // =========================================================================
+    // Event Handlers
+    // =========================================================================
+    els.langToggleBtn.addEventListener('click', () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      hideToast();
+      applyLanguageDirection();
+    });
+
+    els.backBtn.addEventListener('click', () => {
+      showToast(t().backNotice);
+    });
+
+    els.closeToastBtn.addEventListener('click', hideToast);
+
+    els.cycleWarrantyBtn.addEventListener('click', () => {
+      state.warrantyIndex = (state.warrantyIndex + 1) % state.warrantyPresets.length;
+      const { remaining, total } = getCurrentWarranty();
+      renderWarranty();
+      showToast(t().cycleNotice(remaining, total));
+    });
+
+    els.problemTextarea.addEventListener('input', (e) => {
+      state.description = e.target.value;
+      renderCharCounter();
+      if (state.description.trim().length > 0) {
+        hideValidation();
+      }
+    });
+
+    els.attachFileBtn.addEventListener('click', () => {
+      els.fileInput.click();
+    });
+
+    els.fileInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      files.forEach((file) => {
+        const uniqueId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        state.attachedFiles.push({
+          id: uniqueId,
+          name: file.name,
+          size: file.size,
+        });
+      });
+
+      // Reset input value so selecting the same file again still triggers 'change'
+      els.fileInput.value = '';
+      renderAttachedFiles();
+    });
+
+    function openConfirmationModal() {
+      const dict = t();
+      const { remaining, total } = getCurrentWarranty();
+      state.lastTicketNumber += 1;
+
+      els.modalRefCode.textContent = dict.modalRefCode(state.lastTicketNumber);
+      els.summaryWarrantyValue.textContent = dict.warrantyStatus(remaining, total);
+      els.summaryDescValue.textContent = state.description.trim();
+
+      els.summaryFilesValue.innerHTML = '';
+      if (state.attachedFiles.length === 0) {
+        const emptyBadge = document.createElement('span');
+        emptyBadge.className = 'text-oliveGray italic';
+        emptyBadge.textContent = dict.noFilesText;
+        els.summaryFilesValue.appendChild(emptyBadge);
+      } else {
+        state.attachedFiles.forEach((file) => {
+          const pill = document.createElement('span');
+          pill.className =
+            'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mintBox border border-mintBorder/50 text-forest font-semibold';
+          pill.textContent = `📎 ${file.name}`;
+          els.summaryFilesValue.appendChild(pill);
+        });
+      }
+
+      els.confirmationModal.classList.remove('hidden');
+    }
+
+    function closeConfirmationModal() {
+      els.confirmationModal.classList.add('hidden');
+    }
+
+    function resetFormState() {
+      state.description = '';
+      state.attachedFiles = [];
+      els.problemTextarea.value = '';
+      hideValidation();
+      hideToast();
+      renderCharCounter();
+      renderAttachedFiles();
+      closeConfirmationModal();
+    }
+
+    els.submitRequestBtn.addEventListener('click', () => {
+      const dict = t();
+      const trimmed = state.description.trim();
+
+      if (!trimmed) {
+        showValidation(dict.emptyDescError, 'error');
+        els.problemTextarea.focus();
+        return;
+      }
+
+      if (trimmed.length < 5) {
+        showValidation(dict.shortDescWarning, 'warning');
+        els.problemTextarea.focus();
+        return;
+      }
+
+      hideValidation();
+      openConfirmationModal();
+    });
+
+    els.newRequestBtn.addEventListener('click', resetFormState);
+    els.doneModalBtn.addEventListener('click', closeConfirmationModal);
+    els.modalCloseIconBtn.addEventListener('click', closeConfirmationModal);
+
+    // Close modal on backdrop click
+    els.confirmationModal.addEventListener('click', (e) => {
+      if (e.target === els.confirmationModal) {
+        closeConfirmationModal();
+      }
+    });
+
+    // =========================================================================
+    // Initial Render
+    // =========================================================================
+    applyLanguageDirection();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

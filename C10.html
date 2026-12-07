@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>تأكيد الحجز - Booking Confirmation</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cairo & IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F9F4E8',
+            forest: '#164A3B',
+            sageHalo: '#DCE8E2',
+            amberGold: '#F3A928',
+            amberHover: '#E59B1B',
+            tanBorder: '#9A8C78',
+            cardBorder: '#EAE3D5',
+            charcoal: '#1A2421',
+            mutedGray: '#6F736E'
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'IBM Plex Sans Arabic', 'sans-serif'],
+            english: ['IBM Plex Sans Arabic', 'Cairo', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle animations matching mobile native feel */
+    @keyframes haloPulse {
+      0% { transform: scale(0.82); opacity: 0; }
+      60% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes circlePop {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes drawCheck {
+      0% { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .animate-halo {
+      animation: haloPulse 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-circle {
+      animation: circlePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+    }
+
+    .animate-check-path {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: drawCheck 0.55s cubic-bezier(0.65, 0, 0.35, 1) 0.38s forwards;
+    }
+
+    /* Hide scrollbars inside mobile frame for clean aesthetics */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth bottom drawer transition */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-[#EDE6D6] min-h-screen flex items-center justify-center p-0 sm:p-4 font-arabic text-charcoal antialiased selection:bg-amberGold/30">
+
+  <!-- Mobile-First Responsive Container -->
+  <main id="app-frame" class="relative w-full sm:max-w-[400px] min-h-screen sm:min-h-[780px] sm:max-h-[840px] bg-cream sm:rounded-[36px] sm:shadow-[0_24px_60px_-15px_rgba(22,74,59,0.16)] sm:border sm:border-[#E5DEC9] flex flex-col justify-between overflow-hidden transition-all duration-300">
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-2 transition-all duration-300">
+      <div class="bg-forest text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 text-amberGold shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span id="toast-text">تم نسخ رقم الحجز: BT-20418</span>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Confirmation Screen (Default) -->
+    <div id="confirmation-view" class="flex-1 flex flex-col justify-between px-6 pt-7 pb-8 transition-opacity duration-300">
+      
+      <!-- Top Bar: Language Toggle Pill (Anchored top-left visually in both RTL & LTR like the screenshot) -->
+      <div class="w-full flex items-center justify-end" id="top-bar-wrapper">
+        <button
+          id="lang-toggle-btn"
+          type="button"
+          onclick="toggleLanguage()"
+          aria-label="Switch Language"
+          class="px-5 py-2 rounded-full bg-[#FDFBF7] hover:bg-white active:scale-95 border border-tanBorder/80 text-charcoal text-sm font-semibold tracking-wide shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 cursor-pointer"
+        >
+          English
+        </button>
+      </div>
+
+      <!-- Center Content Section -->
+      <div class="flex flex-col items-center text-center my-auto py-6">
+        
+        <!-- Circular Checkmark Icon with Soft Sage/Mint Halo Ring -->
+        <div class="relative w-32 h-32 rounded-full bg-sageHalo flex items-center justify-center mb-7 animate-halo">
+          <div class="w-[94px] h-[94px] rounded-full bg-forest flex items-center justify-center shadow-sm animate-circle">
+            <svg class="w-11 h-11 text-white" viewBox="0 0 36 36" fill="none">
+              <path
+                class="animate-check-path"
+                d="M9.5 18.5L15.2 24.2L26.8 12.2"
+                stroke="currentColor"
+                stroke-width="3.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Bold Heading -->
+        <h1 id="main-heading" class="text-[28px] sm:text-[30px] font-extrabold text-charcoal tracking-tight leading-snug mb-3">
+          تم تأكيد حجزك
+        </h1>
+
+        <!-- Subtitle Text -->
+        <p id="main-subtitle" class="text-[14.5px] leading-[1.7] text-mutedGray max-w-[295px] font-medium mb-8">
+          أرسلنا الطلب إلى نظافة الخليج، ويمكنك مراسلته من داخل التطبيق.
+        </p>
+
+        <!-- Booking Number Card (Interactive Copy-to-Clipboard) -->
+        <button
+          id="booking-code-card"
+          type="button"
+          onclick="copyBookingCode()"
+          title="اضغط لنسخ رقم الحجز"
+          class="group w-full bg-[#FDFCFA] hover:bg-white active:scale-[0.99] border border-cardBorder rounded-[22px] py-5 px-6 shadow-[0_2px_10px_rgba(26,36,33,0.02)] transition-all duration-200 cursor-pointer flex flex-col items-center justify-center relative"
+        >
+          <span id="booking-label" class="text-xs font-medium text-mutedGray mb-1.5">
+            رقم الحجز
+          </span>
+          <div class="flex items-center justify-center gap-2" dir="ltr">
+            <span id="booking-code" class="text-[22px] font-extrabold text-charcoal tracking-wider font-english">
+              BT-20418
+            </span>
+            <!-- Subtle copy icon indicator -->
+            <svg class="w-4 h-4 text-mutedGray/60 group-hover:text-forest transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- Bottom Action Buttons Stacked Vertically -->
+      <div class="w-full flex flex-col gap-3.5 pt-2">
+        <!-- Primary Solid Warm Amber/Gold Pill Button -->
+        <button
+          id="btn-details"
+          type="button"
+          onclick="openDetailsDrawer()"
+          class="w-full py-3.5 px-6 rounded-full bg-amberGold hover:bg-amberHover active:scale-[0.98] text-charcoal font-bold text-[16px] shadow-[0_4px_14px_rgba(243,169,40,0.28)] transition-all duration-200 cursor-pointer"
+        >
+          تفاصيل الحجز
+        </button>
+
+        <!-- Secondary White Pill Button with Thin Dark/Tan Border -->
+        <button
+          id="btn-home"
+          type="button"
+          onclick="switchToHomeView()"
+          class="w-full py-3.5 px-6 rounded-full bg-[#FDFCFA] hover:bg-white active:scale-[0.98] border border-tanBorder text-charcoal font-bold text-[15.5px] transition-all duration-200 cursor-pointer"
+        >
+          العودة للرئيسية
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 2: Simulated Home Screen Preview (Triggered by "Back to Home") -->
+    <div id="home-view" class="hidden flex-1 flex flex-col justify-between px-6 pt-7 pb-8">
+      <div>
+        <!-- Top Header -->
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <p id="home-welcome" class="text-xs text-mutedGray font-medium">مرحباً بك مجدداً</p>
+            <h2 id="home-title" class="text-xl font-extrabold text-charcoal">الخدمات المنزلية</h2>
+          </div>
+          <button
+            type="button"
+            onclick="toggleLanguage()"
+            id="home-lang-btn"
+            class="px-4 py-1.5 rounded-full bg-[#FDFBF7] border border-tanBorder/80 text-charcoal text-xs font-semibold cursor-pointer"
+          >
+            English
+          </button>
+        </div>
+
+        <!-- Active Booking Banner Card -->
+        <div class="bg-forest text-white rounded-3xl p-5 mb-6 shadow-md relative overflow-hidden">
+          <div class="flex items-center justify-between mb-3">
+            <span id="home-active-badge" class="text-[11px] font-bold bg-amberGold text-charcoal px-3 py-1 rounded-full">
+              حجز مؤكد
+            </span>
+            <span class="text-xs font-english text-sageHalo font-semibold" dir="ltr">#BT-20418</span>
+          </div>
+          <h3 id="home-service-name" class="text-lg font-bold mb-1">نظافة الخليج - باقة التنظيف الشامل</h3>
+          <p id="home-service-time" class="text-xs text-sageHalo/90 mb-4">اليوم • 04:00 مساءً</p>
+          <button
+            type="button"
+            onclick="switchToConfirmationView()"
+            id="home-return-confirm-btn"
+            class="w-full py-2.5 px-4 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold backdrop-blur-sm transition-colors cursor-pointer"
+          >
+            العودة لشاشة تأكيد الحجز
+          </button>
+        </div>
+
+        <!-- Quick Categories Grid -->
+        <h4 id="home-categories-title" class="text-sm font-bold text-charcoal mb-3">خدمات أخرى متاحة</h4>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-[#FDFCFA] border border-cardBorder rounded-2xl p-4 flex flex-col items-start gap-2">
+            <div class="w-9 h-9 rounded-xl bg-sageHalo flex items-center justify-center text-forest font-bold">✨</div>
+            <span id="cat-1" class="text-sm font-bold text-charcoal">تنظيف بالساعة</span>
+            <span id="cat-1-sub" class="text-[11px] text-mutedGray">يبدأ من 35 د.إ</span>
+          </div>
+          <div class="bg-[#FDFCFA] border border-cardBorder rounded-2xl p-4 flex flex-col items-start gap-2">
+            <div class="w-9 h-9 rounded-xl bg-amberGold/20 flex items-center justify-center text-charcoal font-bold">❄️</div>
+            <span id="cat-2" class="text-sm font-bold text-charcoal">صيانة المكيفات</span>
+            <span id="cat-2-sub" class="text-[11px] text-mutedGray">فحص وتنظيف شامل</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Return Action -->
+      <button
+        type="button"
+        onclick="switchToConfirmationView()"
+        id="home-bottom-back-btn"
+        class="w-full py-3.5 px-6 rounded-full bg-amberGold hover:bg-amberHover text-charcoal font-bold text-[15px] shadow-sm transition-all cursor-pointer"
+      >
+        عرض إيصال التأكيد
+      </button>
+    </div>
+
+    <!-- SLIDE-UP MODAL / DRAWER: Booking Details & In-App Chat -->
+    <div id="details-modal" class="fixed sm:absolute inset-0 z-40 hidden">
+      <!-- Backdrop -->
+      <div id="drawer-backdrop" onclick="closeDetailsDrawer()" class="drawer-backdrop absolute inset-0 bg-charcoal/45 backdrop-blur-[2px] opacity-0"></div>
+      
+      <!-- Slide-up Sheet -->
+      <div id="drawer-panel" class="drawer-panel absolute bottom-0 inset-x-0 bg-[#FDFCFA] rounded-t-[30px] shadow-2xl border-t border-cardBorder max-h-[86%] flex flex-col translate-y-full">
+        
+        <!-- Drag Handle & Header -->
+        <div class="pt-3 pb-3 px-6 border-b border-cardBorder flex flex-col items-center">
+          <div class="w-11 h-1.5 rounded-full bg-cardBorder mb-3"></div>
+          <div class="w-full flex items-center justify-between">
+            <h3 id="drawer-title" class="text-lg font-extrabold text-charcoal">تفاصيل الحجز</h3>
+            <button
+              type="button"
+              onclick="closeDetailsDrawer()"
+              aria-label="Close"
+              class="w-8 h-8 rounded-full bg-cream hover:bg-cardBorder/60 flex items-center justify-center text-charcoal transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Drawer Body -->
+        <div class="p-6 overflow-y-auto no-scrollbar space-y-5">
+          
+          <!-- Provider & Status Card -->
+          <div class="bg-cream/80 border border-cardBorder rounded-2xl p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-forest text-white flex items-center justify-center font-bold text-base shrink-0">
+                ن خ
+              </div>
+              <div>
+                <p id="drawer-provider-name" class="font-bold text-charcoal text-sm">نظافة الخليج</p>
+                <p id="drawer-service-type" class="text-xs text-mutedGray">تنظيف منزلي شامل (4 ساعات)</p>
+              </div>
+            </div>
+            <span id="drawer-status-pill" class="px-3 py-1 rounded-full bg-sageHalo text-forest text-xs font-bold">
+              مؤكد
+            </span>
+          </div>
+
+          <!-- Key Booking Info Grid -->
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between py-2 border-b border-cardBorder/70">
+              <span id="lbl-code" class="text-mutedGray">رقم الحجز</span>
+              <span class="font-bold font-english text-charcoal" dir="ltr">BT-20418</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-cardBorder/70">
+              <span id="lbl-date" class="text-mutedGray">التاريخ والوقت</span>
+              <span id="val-date" class="font-semibold text-charcoal">الأحد، 6 ديسمبر • 04:00 م</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-cardBorder/70">
+              <span id="lbl-location" class="text-mutedGray">الموقع</span>
+              <span id="val-location" class="font-semibold text-charcoal">المنهل، أبوظبي</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span id="lbl-total" class="text-mutedGray">الإجمالي المقدر</span>
+              <span id="val-total" class="font-extrabold text-forest">180.00 د.إ</span>
+            </div>
+          </div>
+
+          <!-- In-App Messaging Box (Referenced in subtitle) -->
+          <div class="bg-cream rounded-2xl p-4 border border-cardBorder">
+            <div class="flex items-center justify-between mb-3">
+              <span id="chat-header" class="text-xs font-bold text-forest flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                مراسلة نظافة الخليج مباشرة
+              </span>
+            </div>
+
+            <!-- Messages History -->
+            <div id="chat-messages" class="space-y-2 max-h-28 overflow-y-auto no-scrollbar mb-3 text-xs">
+              <div class="bg-white border border-cardBorder/80 text-charcoal px-3.5 py-2 rounded-2xl rounded-tr-sm w-fit max-w-[85%]">
+                <span id="initial-provider-msg">أهلاً بك! تم استلام طلبك بنجاح وسيتواجد فريقنا في الموعد المحدد.</span>
+              </div>
+            </div>
+
+            <!-- Message Input -->
+            <form onsubmit="sendChatMessage(event)" class="flex items-center gap-2">
+              <input
+                id="chat-input"
+                type="text"
+                placeholder="اكتب رسالتك لمزود الخدمة..."
+                class="flex-1 bg-white border border-cardBorder rounded-full px-4 py-2 text-xs text-charcoal placeholder:text-mutedGray/70 focus:outline-none focus:border-forest"
+              />
+              <button
+                type="submit"
+                id="chat-send-btn"
+                class="px-4 py-2 rounded-full bg-forest hover:bg-forest/90 text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+              >
+                إرسال
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Application State
+    let currentLang = 'ar';
+
+    // Bilingual Content Dictionary
+    const translations = {
+      ar: {
+        dir: 'rtl',
+        langToggle: 'English',
+        heading: 'تم تأكيد حجزك',
+        subtitle: 'أرسلنا الطلب إلى نظافة الخليج، ويمكنك مراسلته من داخل التطبيق.',
+        bookingLabel: 'رقم الحجز',
+        btnDetails: 'تفاصيل الحجز',
+        btnHome: 'العودة للرئيسية',
+        toastCopied: 'تم نسخ رقم الحجز: BT-20418',
+        drawerTitle: 'تفاصيل الحجز',
+        providerName: 'نظافة الخليج',
+        serviceType: 'تنظيف منزلي شامل (4 ساعات)',
+        statusPill: 'مؤكد',
+        lblCode: 'رقم الحجز',
+        lblDate: 'التاريخ والوقت',
+        valDate: 'الأحد، 6 ديسمبر • 04:00 م',
+        lblLocation: 'الموقع',
+        valLocation: 'المنهل، أبوظبي',
+        lblTotal: 'الإجمالي المقدر',
+        valTotal: '180.00 د.إ',
+        chatHeader: 'مراسلة نظافة الخليج مباشرة',
+        initialMsg: 'أهلاً بك! تم استلام طلبك بنجاح وسيتواجد فريقنا في الموعد المحدد.',
+        chatPlaceholder: 'اكتب رسالتك لمزود الخدمة...',
+        chatSend: 'إرسال',
+        autoReply: 'شكراً لتواصلك معنا! تم إرفاق ملاحظتك مع تفاصيل الطلب.',
+        homeWelcome: 'مرحباً بك مجدداً',
+        homeTitle: 'الخدمات المنزلية',
+        homeActiveBadge: 'حجز مؤكد',
+        homeServiceName: 'نظافة الخليج - باقة التنظيف الشامل',
+        homeServiceTime: 'اليوم • 04:00 مساءً',
+        homeReturnConfirm: 'العودة لشاشة تأكيد الحجز',
+        homeCategoriesTitle: 'خدمات أخرى متاحة',
+        cat1: 'تنظيف بالساعة',
+        cat1Sub: 'يبدأ من 35 د.إ',
+        cat2: 'صيانة المكيفات',
+        cat2Sub: 'فحص وتنظيف شامل',
+        homeBottomBack: 'عرض إيصال التأكيد'
+      },
+      en: {
+        dir: 'ltr',
+        langToggle: 'العربية',
+        heading: 'Your Booking is Confirmed',
+        subtitle: "We've sent the request to Gulf Cleaning, and you can message them inside the app.",
+        bookingLabel: 'Booking Number',
+        btnDetails: 'Booking Details',
+        btnHome: 'Back to Home',
+        toastCopied: 'Booking number copied: BT-20418',
+        drawerTitle: 'Booking Details',
+        providerName: 'Gulf Cleaning',
+        serviceType: 'Deep Home Cleaning (4 Hours)',
+        statusPill: 'Confirmed',
+        lblCode: 'Booking Number',
+        lblDate: 'Date & Time',
+        valDate: 'Sun, Dec 6 • 04:00 PM',
+        lblLocation: 'Location',
+        valLocation: 'Al Manhal, Abu Dhabi',
+        lblTotal: 'Estimated Total',
+        valTotal: 'AED 180.00',
+        chatHeader: 'Message Gulf Cleaning Directly',
+        initialMsg: 'Welcome! Your request has been received and our team will arrive on schedule.',
+        chatPlaceholder: 'Write a message to provider...',
+        chatSend: 'Send',
+        autoReply: 'Thanks for reaching out! Your note has been attached to the booking.',
+        homeWelcome: 'Welcome back',
+        homeTitle: 'Home Services',
+        homeActiveBadge: 'Confirmed Booking',
+        homeServiceName: 'Gulf Cleaning - Deep Cleaning Package',
+        homeServiceTime: 'Today • 04:00 PM',
+        homeReturnConfirm: 'Back to Booking Confirmation',
+        homeCategoriesTitle: 'Other Available Services',
+        cat1: 'Hourly Cleaning',
+        cat1Sub: 'Starts from AED 35',
+        cat2: 'AC Maintenance',
+        cat2Sub: 'Full inspection & wash',
+        homeBottomBack: 'View Confirmation Receipt'
+      }
+    };
+
+    // Toggle between Arabic (RTL) and English (LTR)
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      const t = translations[currentLang];
+
+      // Update document direction and font family
+      document.documentElement.dir = t.dir;
+      document.documentElement.lang = currentLang;
+      document.body.classList.toggle('font-arabic', currentLang === 'ar');
+      document.body.classList.toggle('font-english', currentLang === 'en');
+
+      // Keep top language button aligned cleanly
+      const topBar = document.getElementById('top-bar-wrapper');
+      if (currentLang === 'ar') {
+        // In RTL, justify-end places the pill on the visual left (matching the screenshot)
+        topBar.classList.remove('justify-start');
+        topBar.classList.add('justify-end');
+      } else {
+        // In LTR, justify-start keeps it on the top-left
+        topBar.classList.remove('justify-end');
+        topBar.classList.add('justify-start');
+      }
+
+      // Update all UI strings
+      document.getElementById('lang-toggle-btn').textContent = t.langToggle;
+      document.getElementById('home-lang-btn').textContent = t.langToggle;
+      document.getElementById('main-heading').textContent = t.heading;
+      document.getElementById('main-subtitle').textContent = t.subtitle;
+      document.getElementById('booking-label').textContent = t.bookingLabel;
+      document.getElementById('btn-details').textContent = t.btnDetails;
+      document.getElementById('btn-home').textContent = t.btnHome;
+
+      // Update Drawer strings
+      document.getElementById('drawer-title').textContent = t.drawerTitle;
+      document.getElementById('drawer-provider-name').textContent = t.providerName;
+      document.getElementById('drawer-service-type').textContent = t.serviceType;
+      document.getElementById('drawer-status-pill').textContent = t.statusPill;
+      document.getElementById('lbl-code').textContent = t.lblCode;
+      document.getElementById('lbl-date').textContent = t.lblDate;
+      document.getElementById('val-date').textContent = t.valDate;
+      document.getElementById('lbl-location').textContent = t.lblLocation;
+      document.getElementById('val-location').textContent = t.valLocation;
+      document.getElementById('lbl-total').textContent = t.lblTotal;
+      document.getElementById('val-total').textContent = t.valTotal;
+      document.getElementById('chat-header').lastChild.textContent = ' ' + t.chatHeader;
+      document.getElementById('initial-provider-msg').textContent = t.initialMsg;
+      document.getElementById('chat-input').placeholder = t.chatPlaceholder;
+      document.getElementById('chat-send-btn').textContent = t.chatSend;
+
+      // Update Home View strings
+      document.getElementById('home-welcome').textContent = t.homeWelcome;
+      document.getElementById('home-title').textContent = t.homeTitle;
+      document.getElementById('home-active-badge').textContent = t.homeActiveBadge;
+      document.getElementById('home-service-name').textContent = t.homeServiceName;
+      document.getElementById('home-service-time').textContent = t.homeServiceTime;
+      document.getElementById('home-return-confirm-btn').textContent = t.homeReturnConfirm;
+      document.getElementById('home-categories-title').textContent = t.homeCategoriesTitle;
+      document.getElementById('cat-1').textContent = t.cat1;
+      document.getElementById('cat-1-sub').textContent = t.cat1Sub;
+      document.getElementById('cat-2').textContent = t.cat2;
+      document.getElementById('cat-2-sub').textContent = t.cat2Sub;
+      document.getElementById('home-bottom-back-btn').textContent = t.homeBottomBack;
+    }
+
+    // Copy Booking Code with fallback execCommand & Toast Feedback
+    let toastTimeout;
+    function copyBookingCode() {
+      const code = 'BT-20418';
+      const tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Fallback handled silently
+      }
+      document.body.removeChild(tempInput);
+
+      showToast(translations[currentLang].toastCopied);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = message;
+
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    // Open Booking Details Drawer
+    function openDetailsDrawer() {
+      const modal = document.getElementById('details-modal');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+
+      modal.classList.remove('hidden');
+      // Trigger reflow for smooth transition
+      void modal.offsetWidth;
+      backdrop.classList.remove('opacity-0');
+      backdrop.classList.add('opacity-100');
+      panel.classList.remove('translate-y-full');
+      panel.classList.add('translate-y-0');
+    }
+
+    // Close Booking Details Drawer
+    function closeDetailsDrawer() {
+      const modal = document.getElementById('details-modal');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+
+      backdrop.classList.remove('opacity-100');
+      backdrop.classList.add('opacity-0');
+      panel.classList.remove('translate-y-0');
+      panel.classList.add('translate-y-full');
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 320);
+    }
+
+    // In-App Chat Simulation inside Drawer
+    function sendChatMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const messagesContainer = document.getElementById('chat-messages');
+
+      // Append user message bubble
+      const userBubble = document.createElement('div');
+      userBubble.className = 'bg-forest text-white px-3.5 py-2 rounded-2xl w-fit max-w-[85%] ms-auto';
+      userBubble.textContent = text;
+      messagesContainer.appendChild(userBubble);
+
+      input.value = '';
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+      // Simulated provider acknowledgment reply
+      setTimeout(() => {
+        const replyBubble = document.createElement('div');
+        replyBubble.className = 'bg-white border border-cardBorder/80 text-charcoal px-3.5 py-2 rounded-2xl w-fit max-w-[85%]';
+        replyBubble.textContent = translations[currentLang].autoReply;
+        messagesContainer.appendChild(replyBubble);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, 650);
+    }
+
+    // Switch between Confirmation View and Simulated Home View
+    function switchToHomeView() {
+      document.getElementById('confirmation-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+    }
+
+    function switchToConfirmationView() {
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('confirmation-view').classList.remove('hidden');
+    }
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

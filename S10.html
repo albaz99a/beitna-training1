@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — الطلبات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Orders Screen v2 Design System
+    ========================================================================= */
+    :root {
+      --bg-outer: #DDE0E2;
+      --bg-canvas: #F3EFE4;
+      --bg-surface: #FBF9F4;
+      --bg-surface-hover: #F8F5ED;
+      --bg-seg-track: #E7DEC9;
+      --bg-nav-pill: #DCEAE4;
+
+      --bg-pill-new: #F6E6C2;
+      --bg-pill-urgent: #F4D3CE;
+      --bg-pill-active: #DCEAE4;
+      --bg-pill-completed: #E3E7E4;
+
+      --ink-forest: #144E3A;
+      --ink-heading: #142E25;
+      --ink-primary: #1F2924;
+      --ink-muted: #6E6A60;
+      --ink-seg-inactive: #4B473E;
+      --ink-pill-new: #8C5A00;
+      --ink-pill-urgent: #B83B2E;
+      --ink-pill-active: #144E3A;
+      --ink-pill-completed: #3F4A44;
+      --ink-white: #FFFFFF;
+
+      --border-control: #C5BCAA;
+      --border-card: #EAE3D5;
+      --border-nav: #E6DFD1;
+
+      --switch-on: #144E3A;
+      --switch-off: #C5BCAA;
+      --cta-amber: #EBA42B;
+      --cta-amber-hover: #D8921E;
+
+      --frame-shadow: 0 22px 54px rgba(20, 46, 37, 0.14);
+      --card-shadow: 0 4px 14px rgba(31, 41, 36, 0.035);
+      --seg-shadow: 0 2px 6px rgba(31, 41, 36, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered Mobile Screen Frame
+    ========================================================================= */
+    .mobile-screen-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 84px;
+    }
+
+    @media (min-width: 460px) {
+      body {
+        padding: 18px 12px;
+        align-items: flex-start;
+      }
+
+      .mobile-screen-frame {
+        min-height: 840px;
+        border-radius: 28px;
+        border: 1px solid var(--border-card);
+        box-shadow: var(--frame-shadow);
+        overflow: hidden;
+      }
+    }
+
+    .screen-content {
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* =========================================================================
+       Top Utility Row: Pill Toggle on Top-Left (in RTL) Reading "English"
+    ========================================================================= */
+    .top-utility-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-control);
+      border-radius: 999px;
+      padding: 7px 19px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--ink-forest);
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Full-Width Outlined Notifications Button ("الإشعارات" / "Notifications")
+    ========================================================================= */
+    .notifications-action-btn {
+      width: 100%;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-control);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .notifications-action-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: #b5ab96;
+    }
+
+    .notifications-action-btn:active {
+      transform: scale(0.992);
+    }
+
+    .unread-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--ink-pill-urgent);
+      flex-shrink: 0;
+    }
+
+    .unread-indicator.is-hidden {
+      display: none;
+    }
+
+    /* =========================================================================
+       Availability Toggle Card ("متاح لاستقبال الطلبات")
+    ========================================================================= */
+    .availability-toggle-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .availability-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: start;
+    }
+
+    .availability-heading {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .availability-caption {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .toggle-switch-btn {
+      position: relative;
+      width: 52px;
+      height: 30px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--switch-on);
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .toggle-switch-btn:not(.is-on) {
+      background-color: var(--switch-off);
+    }
+
+    .toggle-switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--ink-white);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[dir="rtl"] .toggle-switch-btn.is-on .toggle-switch-thumb {
+      transform: translateX(0);
+    }
+
+    html[dir="rtl"] .toggle-switch-btn:not(.is-on) .toggle-switch-thumb {
+      transform: translateX(22px);
+    }
+
+    html[dir="ltr"] .toggle-switch-btn.is-on .toggle-switch-thumb {
+      transform: translateX(22px);
+    }
+
+    html[dir="ltr"] .toggle-switch-btn:not(.is-on) .toggle-switch-thumb {
+      transform: translateX(0);
+    }
+
+    /* =========================================================================
+       Section Heading ("الطلبات" / "Orders")
+    ========================================================================= */
+    .section-main-title {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-heading);
+      line-height: 1.28;
+      text-align: start;
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       Segmented Tab Bar ("جديدة" | "نشطة" | "مكتملة")
+    ========================================================================= */
+    .segmented-bar {
+      background-color: var(--bg-seg-track);
+      border-radius: 16px;
+      padding: 4px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .segmented-tab {
+      background-color: transparent;
+      color: var(--ink-seg-inactive);
+      border: none;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .segmented-tab.is-active {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-weight: 800;
+      box-shadow: var(--seg-shadow);
+    }
+
+    /* =========================================================================
+       Order Cards Stack
+    ========================================================================= */
+    .orders-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-item-card {
+      width: 100%;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      text-align: start;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.13s ease;
+    }
+
+    .order-item-card:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-control);
+    }
+
+    .order-item-card:active {
+      transform: scale(0.992);
+    }
+
+    .order-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .order-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .order-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .order-price {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .order-badge {
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .order-badge.is-new {
+      background-color: var(--bg-pill-new);
+      color: var(--ink-pill-new);
+    }
+
+    .order-badge.is-urgent {
+      background-color: var(--bg-pill-urgent);
+      color: var(--ink-pill-urgent);
+    }
+
+    .order-badge.is-active {
+      background-color: var(--bg-pill-active);
+      color: var(--ink-pill-active);
+    }
+
+    .order-badge.is-completed {
+      background-color: var(--bg-pill-completed);
+      color: var(--ink-pill-completed);
+    }
+
+    /* =========================================================================
+       Fixed Bottom Navigation Bar Inside Mobile Frame
+    ========================================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-nav);
+      padding: 8px 10px 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      z-index: 40;
+    }
+
+    @media (min-width: 460px) {
+      .bottom-nav {
+        border-bottom-left-radius: 28px;
+        border-bottom-right-radius: 28px;
+      }
+    }
+
+    .bottom-nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 2px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      color: var(--ink-muted);
+      transition: color 0.15s ease;
+    }
+
+    .bottom-nav-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-pill-box {
+      width: 56px;
+      height: 32px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background-color: transparent;
+      color: var(--ink-muted);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .bottom-nav-btn.is-active .nav-pill-box {
+      background-color: var(--bg-nav-pill);
+      color: var(--ink-forest);
+    }
+
+    .nav-btn-label {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .bottom-nav-btn.is-active .nav-btn-label {
+      color: var(--ink-forest);
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       Toast Banner Inside Mobile Viewport
+    ========================================================================= */
+    .toast-note {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      width: calc(100% - 36px);
+      max-width: 394px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(20, 78, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-note.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Modal Sheets (Notifications, Order Details & Secondary Tab Preview)
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 46, 37, 0.46);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 416px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(20, 46, 37, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-control);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-heading);
+    }
+
+    .sheet-subtext {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .sheet-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .notif-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: start;
+    }
+
+    .notif-card.is-unread {
+      border-color: var(--ink-forest);
+      background-color: #f7faf8;
+    }
+
+    .notif-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .notif-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .notif-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .notif-body {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .detail-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .detail-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .detail-key {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .detail-val {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+      line-height: 1.4;
+    }
+
+    .sheet-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sheet-amber-btn {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-primary);
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(235, 164, 43, 0.24);
+    }
+
+    .sheet-amber-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .sheet-neutral-btn {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-neutral-btn:hover {
+      background-color: #ebe4d5;
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-screen-frame" id="baytnaProviderOrdersV2">
+    <div class="screen-content">
+      <!-- Top Utility Row: Pill Toggle on Top-Left (in RTL) Reading "English" -->
+      <div class="top-utility-row">
+        <button type="button" class="lang-pill-btn" id="langToggleBtn">English</button>
+      </div>
+
+      <!-- Full-Width Outlined Notifications Button -->
+      <button type="button" class="notifications-action-btn" id="notificationsBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span id="notificationsBtnLabel">الإشعارات</span>
+        <span class="unread-indicator" id="unreadIndicator" aria-hidden="true"></span>
+      </button>
+
+      <!-- Availability Toggle Card -->
+      <section class="availability-toggle-card" aria-label="حالة التوفر لاستقبال الطلبات">
+        <div class="availability-copy">
+          <h2 class="availability-heading" id="availabilityHeading">متاح لاستقبال الطلبات</h2>
+          <p class="availability-caption" id="availabilityCaption">أوقفه عند الانشغال.</p>
+        </div>
+
+        <button
+          type="button"
+          class="toggle-switch-btn is-on"
+          id="availabilitySwitch"
+          role="switch"
+          aria-checked="true"
+          aria-label="متاح لاستقبال الطلبات"
+        >
+          <span class="toggle-switch-thumb" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <!-- Main Section Heading ("الطلبات") -->
+      <h1 class="section-main-title" id="sectionMainTitle">الطلبات</h1>
+
+      <!-- Segmented Tab Bar ("جديدة" | "نشطة" | "مكتملة") -->
+      <div class="segmented-bar" role="tablist" aria-label="تصنيف الطلبات">
+        <button type="button" class="segmented-tab is-active" id="tabNew" role="tab" aria-selected="true"></button>
+        <button type="button" class="segmented-tab" id="tabActive" role="tab" aria-selected="false"></button>
+        <button type="button" class="segmented-tab" id="tabCompleted" role="tab" aria-selected="false"></button>
+      </div>
+
+      <!-- Request Cards Stack -->
+      <section class="orders-stack" id="ordersStack" aria-label="قائمة الطلبات"></section>
+    </div>
+
+    <!-- Bottom Navigation Bar (RTL Right-to-Left: الطلبات | خدماتي | رصيدي | حسابي) -->
+    <nav class="bottom-nav" id="bottomNavBar" aria-label="التنقل السفلي"></nav>
+  </main>
+
+  <!-- Toast Banner Inside Mobile Frame -->
+  <div class="toast-note" id="toastNote" role="status" aria-live="polite"></div>
+
+  <!-- Notifications Modal Sheet -->
+  <div class="modal-backdrop" id="notificationsModal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head-row">
+        <h2 class="sheet-heading" id="notifModalTitle"></h2>
+        <span class="order-badge is-active" id="notifUnreadPill"></span>
+      </div>
+      <p class="sheet-subtext" id="notifModalSub"></p>
+
+      <div class="sheet-stack" id="notifCardsList"></div>
+
+      <div class="sheet-btns">
+        <button type="button" class="sheet-amber-btn" id="markAllReadBtn"></button>
+        <button type="button" class="sheet-neutral-btn" id="closeNotifModalBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Details Modal Sheet -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head-row">
+        <h2 class="sheet-heading" id="orderModalTitle"></h2>
+        <span class="order-badge" id="orderModalBadge"></span>
+      </div>
+      <p class="sheet-subtext" id="orderModalSub"></p>
+
+      <div class="detail-card" id="orderModalDetails"></div>
+
+      <div class="sheet-btns" id="orderModalActions"></div>
+    </div>
+  </div>
+
+  <!-- Secondary Bottom Nav Overview Sheet -->
+  <div class="modal-backdrop" id="navOverviewModal" role="dialog" aria-modal="true" aria-labelledby="navOverviewTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head-row">
+        <h2 class="sheet-heading" id="navOverviewTitle"></h2>
+        <span class="order-badge is-active" id="navOverviewBadge"></span>
+      </div>
+      <p class="sheet-subtext" id="navOverviewSub"></p>
+
+      <div class="detail-card" id="navOverviewRows"></div>
+
+      <div class="sheet-btns">
+        <button type="button" class="sheet-amber-btn" id="returnToOrdersBtn"></button>
+        <button type="button" class="sheet-neutral-btn" id="closeNavOverviewBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_ORDERS = [
+      {
+        id: "req-1",
+        tab: "new",
+        badgeType: "is-new",
+        title: { ar: "تنظيف عميق", en: "Deep Cleaning" },
+        meta: { ar: "الاثنين 7 · 10:00 ص · المرور", en: "Mon 7 · 10:00 AM · Al Muroor" },
+        price: { ar: "180 د.إ", en: "AED 180" },
+        badge: { ar: "جديد", en: "New" },
+        address: { ar: "شارع المرور، أبوظبي", en: "Al Muroor St, Abu Dhabi" },
+        schedule: { ar: "الاثنين 7 · 10:00 ص", en: "Mon 7 · 10:00 AM" },
+        payout: { ar: "135 د.إ (بعد عمولة 25%)", en: "AED 135 (after 25% fee)" },
+        notes: {
+          ar: "تنظيف عميق للمنزل مع تعقيم الأرضيات والأسطح.",
+          en: "Deep home cleaning including floor and surface sanitization."
+        }
+      },
+      {
+        id: "req-2",
+        tab: "new",
+        badgeType: "is-urgent",
+        title: { ar: "تنظيف نوافذ", en: "Window Cleaning" },
+        meta: { ar: "اليوم · خلال ساعتين · الخالدية", en: "Today · Within 2 hrs · Al Khalidiyah" },
+        price: { ar: "240 د.إ", en: "AED 240" },
+        badge: { ar: "مستعجل", en: "Urgent" },
+        address: { ar: "الخالدية، أبوظبي", en: "Al Khalidiyah, Abu Dhabi" },
+        schedule: { ar: "اليوم · خلال ساعتين", en: "Today · Within 2 hrs" },
+        payout: { ar: "180 د.إ (بعد عمولة 25%)", en: "AED 180 (after 25% fee)" },
+        notes: {
+          ar: "طلب عاجل لتنظيف النوافذ الداخلية والخارجية في الخالدية.",
+          en: "Urgent interior and exterior window cleaning in Al Khalidiyah."
+        }
+      },
+      {
+        id: "req-3",
+        tab: "new",
+        badgeType: "is-active",
+        title: { ar: "تنظيف مطبخ", en: "Kitchen Cleaning" },
+        meta: { ar: "الأحد 6 · 2:00 م - المرور", en: "Sun 6 · 2:00 PM - Al Muroor" },
+        price: { ar: "150 د.إ", en: "AED 150" },
+        badge: { ar: "نشط", en: "Active" },
+        address: { ar: "المرور، أبوظبي", en: "Al Muroor, Abu Dhabi" },
+        schedule: { ar: "الأحد 6 · 2:00 م", en: "Sun 6 · 2:00 PM" },
+        payout: { ar: "112.50 د.إ (بعد عمولة 25%)", en: "AED 112.50 (after 25% fee)" },
+        notes: {
+          ar: "إزالة الدهون وتنظيف الأسطح والشفاط في المطبخ.",
+          en: "Degreasing and cleaning kitchen surfaces and range hood."
+        }
+      },
+      {
+        id: "req-4",
+        tab: "active",
+        badgeType: "is-active",
+        title: { ar: "صيانة تكييف وتنظيف فلاتر", en: "AC Servicing & Filter Cleaning" },
+        meta: { ar: "اليوم · 4:30 م · المنهل", en: "Today · 4:30 PM · Al Manhal" },
+        price: { ar: "210 د.إ", en: "AED 210" },
+        badge: { ar: "نشط", en: "Active" },
+        address: { ar: "المنهل، أبوظبي", en: "Al Manhal, Abu Dhabi" },
+        schedule: { ar: "اليوم · 4:30 م", en: "Today · 4:30 PM" },
+        payout: { ar: "157.50 د.إ (بعد عمولة 25%)", en: "AED 157.50 (after 25% fee)" },
+        notes: {
+          ar: "فحص التبريد وتنظيف الفلاتر لوحدتين في المنهل.",
+          en: "Cooling check and filter cleaning for two units in Al Manhal."
+        }
+      },
+      {
+        id: "req-5",
+        tab: "completed",
+        badgeType: "is-completed",
+        title: { ar: "تنظيف مفروشات غرفة معيشة", en: "Living Room Upholstery Cleaning" },
+        meta: { ar: "الجمعة 4 · 11:00 ص · الخالدية", en: "Fri 4 · 11:00 AM · Al Khalidiyah" },
+        price: { ar: "195 د.إ", en: "AED 195" },
+        badge: { ar: "مكتمل", en: "Completed" },
+        address: { ar: "الخالدية، أبوظبي", en: "Al Khalidiyah, Abu Dhabi" },
+        schedule: { ar: "الجمعة 4 · 11:00 ص", en: "Fri 4 · 11:00 AM" },
+        payout: { ar: "146.25 د.إ (بعد انتهاء الضمان)", en: "AED 146.25 (after warranty)" },
+        notes: {
+          ar: "تم توقيع ورقة الإتمام من العميل والطلب بانتظار انتهاء فترة الضمان.",
+          en: "Completion sheet signed by customer; payout releases after warranty."
+        }
+      }
+    ];
+
+    const INITIAL_NOTIFICATIONS = [
+      {
+        id: "notif-1",
+        unread: true,
+        time: { ar: "منذ 10 دقائق", en: "10m ago" },
+        title: { ar: "طلب مستعجل: تنظيف نوافذ", en: "Urgent Request: Window Cleaning" },
+        body: { ar: "اليوم · خلال ساعتين · الخالدية — بقيمة 240 د.إ.", en: "Today · Within 2 hrs · Al Khalidiyah — AED 240." }
+      },
+      {
+        id: "notif-2",
+        unread: true,
+        time: { ar: "منذ 45 دقيقة", en: "45m ago" },
+        title: { ar: "طلب جديد في المرور", en: "New Request in Al Muroor" },
+        body: { ar: "تنظيف عميق — الاثنين 7 · 10:00 ص — بقيمة 180 د.إ.", en: "Deep Cleaning — Mon 7 · 10:00 AM — AED 180." }
+      },
+      {
+        id: "notif-3",
+        unread: false,
+        time: { ar: "أمس", en: "Yesterday" },
+        title: { ar: "مواعيد تحويل المستحقات", en: "Payout Schedule Reminder" },
+        body: { ar: "تُحوّل المستحقات إلى حساب الرخصة التجارية بعد انتهاء الضمان.", en: "Payouts transfer to your trade license account after warranty ends." }
+      }
+    ];
+
+    const NAV_ITEMS = [
+      {
+        id: "orders",
+        ar: "الطلبات",
+        en: "Orders",
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><circle cx="4" cy="6" r="1.2" fill="currentColor"></circle><circle cx="4" cy="12" r="1.2" fill="currentColor"></circle><circle cx="4" cy="18" r="1.2" fill="currentColor"></circle></svg>`
+      },
+      {
+        id: "services",
+        ar: "خدماتي",
+        en: "My Services",
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>`
+      },
+      {
+        id: "balance",
+        ar: "رصيدي",
+        en: "My Balance",
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>`
+      },
+      {
+        id: "account",
+        ar: "حسابي",
+        en: "Account",
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`
+      }
+    ];
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        docTitle: "بيتنا — الطلبات",
+        langBtn: "English",
+        notificationsBtn: "الإشعارات",
+        availabilityHeading: "متاح لاستقبال الطلبات",
+        availabilityCaption: "أوقفه عند الانشغال.",
+        availOnToast: "تم تفعيل حالة «متاح لاستقبال الطلبات».",
+        availOffToast: "تم إيقاف استقبال الطلبات المؤقتة؛ يمكنك تفعيله عند الجاهزية.",
+        sectionTitle: "الطلبات",
+        tabNew: "جديدة",
+        tabActive: "نشطة",
+        tabCompleted: "مكتملة",
+        emptyTabText: "لا توجد طلبات في هذا التبويب حالياً.",
+        notifTitle: "الإشعارات",
+        notifSub: "تنبيهات الطلبات الجديدة وحالة المستحقات في بيتنا.",
+        unreadBadge: (n) => `${n} غير مقروءة`,
+        readAllBadge: "مقروءة بالكامل",
+        markAllReadBtn: "تحديد الكل كمقروء",
+        markAllReadToast: "تم تحديد جميع الإشعارات كمقروءة.",
+        closeBtn: "إغلاق",
+        orderSub: "تفاصيل الطلب والمنطقة والمستحقات المتوقعة.",
+        lblAddress: "العنوان",
+        lblSchedule: "الموعد",
+        lblPrice: "السعر",
+        lblPayout: "صافي المستحقات",
+        lblNotes: "ملاحظات",
+        acceptBtn: "قبول الطلب",
+        startBtn: "بدء التنفيذ",
+        completeBtn: "إتمام وورقة الإتمام",
+        acceptedToast: (t) => `تم قبول طلب «${t}» ونقله إلى تبويب «نشطة».`,
+        startedToast: (t) => `بدأ تنفيذ طلب «${t}».`,
+        completedToast: (t) => `تم إتمام طلب «${t}» ونقله إلى «مكتملة».`,
+        navBadge: "معاينة القسم",
+        navSub: "عرض سريع لقسم المزود ضمن لوحة بيتنا.",
+        backToOrdersBtn: "العودة إلى الطلبات",
+        navDetails: {
+          services: {
+            title: "خدماتي",
+            rows: [
+              { k: "الفئات المفعّلة", v: "التنظيف · الصيانة" },
+              { k: "نطاق التغطية", v: "أبوظبي (المرور، الخالدية، المنهل)" },
+              { k: "حالة الرخصة", v: "معتمدة" }
+            ]
+          },
+          balance: {
+            title: "رصيدي",
+            rows: [
+              { k: "مستحقات بعد الضمان", v: "478.75 د.إ" },
+              { k: "بانتظار فترة الضمان", v: "146.25 د.إ" },
+              { k: "عمولة بيتنا", v: "25% لكل طلب" }
+            ]
+          },
+          account: {
+            title: "حسابي",
+            rows: [
+              { k: "الحساب البنكي", v: "بنك الإمارات دبي الوطني" },
+              { k: "حالة التوفر", v: "متاح لاستقبال الطلبات" },
+              { k: "اللغة", v: "العربية (RTL)" }
+            ]
+          }
+        }
+      },
+      en: {
+        dir: "ltr",
+        docTitle: "Baytna — Orders",
+        langBtn: "العربية",
+        notificationsBtn: "Notifications",
+        availabilityHeading: "Available for Requests",
+        availabilityCaption: "Pause when busy.",
+        availOnToast: "You are now available to receive new requests.",
+        availOffToast: "Request availability paused; turn back on when ready.",
+        sectionTitle: "Orders",
+        tabNew: "New",
+        tabActive: "Active",
+        tabCompleted: "Completed",
+        emptyTabText: "No orders in this tab right now.",
+        notifTitle: "Notifications",
+        notifSub: "Recent request alerts and payout status updates on Baytna.",
+        unreadBadge: (n) => `${n} unread`,
+        readAllBadge: "All read",
+        markAllReadBtn: "Mark All as Read",
+        markAllReadToast: "All notifications marked as read.",
+        closeBtn: "Close",
+        orderSub: "Request details, Abu Dhabi location, and payout breakdown.",
+        lblAddress: "Location",
+        lblSchedule: "Schedule",
+        lblPrice: "Price",
+        lblPayout: "Estimated Payout",
+        lblNotes: "Notes",
+        acceptBtn: "Accept Request",
+        startBtn: "Start Request",
+        completeBtn: "Complete & Completion Sheet",
+        acceptedToast: (t) => `Accepted "${t}" and moved to Active.`,
+        startedToast: (t) => `Started "${t}".`,
+        completedToast: (t) => `Completed "${t}" and moved to Completed.`,
+        navBadge: "Section Preview",
+        navSub: "Quick overview of this provider section inside Baytna.",
+        backToOrdersBtn: "Back to Orders",
+        navDetails: {
+          services: {
+            title: "My Services",
+            rows: [
+              { k: "Active Categories", v: "Cleaning · Maintenance" },
+              { k: "Service Areas", v: "Abu Dhabi (Al Muroor, Al Khalidiyah, Al Manhal)" },
+              { k: "License Status", v: "Verified" }
+            ]
+          },
+          balance: {
+            title: "My Balance",
+            rows: [
+              { k: "Post-Warranty Payouts", v: "AED 478.75" },
+              { k: "In Warranty Window", v: "AED 146.25" },
+              { k: "Baytna Commission", v: "25% per order" }
+            ]
+          },
+          account: {
+            title: "Account",
+            rows: [
+              { k: "Bank Account", v: "Emirates NBD" },
+              { k: "Availability", v: "Available for Requests" },
+              { k: "Language", v: "English (LTR)" }
+            ]
+          }
+        }
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      available: true,
+      activeTab: "new", // "new" | "active" | "completed"
+      activeNav: "orders",
+      orders: INITIAL_ORDERS.map((o) => ({ ...o })),
+      notifications: INITIAL_NOTIFICATIONS.map((n) => ({ ...n })),
+      selectedOrderId: null
+    };
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      const el = document.getElementById("toastNote");
+      el.textContent = message;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2500);
+    }
+
+    function updateUnreadIndicator() {
+      const count = state.notifications.filter((n) => n.unread).length;
+      document.getElementById("unreadIndicator").classList.toggle("is-hidden", count === 0);
+    }
+
+    function renderSegmentedTabs() {
+      const c = COPY[state.lang];
+      const tabs = [
+        { el: document.getElementById("tabNew"), key: "new", label: c.tabNew },
+        { el: document.getElementById("tabActive"), key: "active", label: c.tabActive },
+        { el: document.getElementById("tabCompleted"), key: "completed", label: c.tabCompleted }
+      ];
+
+      tabs.forEach(({ el, key, label }) => {
+        el.textContent = label;
+        const selected = state.activeTab === key;
+        el.classList.toggle("is-active", selected);
+        el.setAttribute("aria-selected", selected ? "true" : "false");
+      });
+    }
+
+    function renderOrdersList() {
+      const c = COPY[state.lang];
+      const stackEl = document.getElementById("ordersStack");
+      stackEl.innerHTML = "";
+
+      const list = state.orders.filter((item) => item.tab === state.activeTab);
+      if (list.length === 0) {
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "order-item-card";
+        emptyBox.style.justifyContent = "center";
+        emptyBox.style.color = "var(--ink-muted)";
+        emptyBox.textContent = c.emptyTabText;
+        stackEl.appendChild(emptyBox);
+        return;
+      }
+
+      list.forEach((order) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "order-item-card";
+        card.innerHTML = `
+          <div class="order-info-col">
+            <h3 class="order-title">${order.title[state.lang]}</h3>
+            <p class="order-meta">${order.meta[state.lang]}</p>
+            <p class="order-price">${order.price[state.lang]}</p>
+          </div>
+          <span class="order-badge ${order.badgeType}">${order.badge[state.lang]}</span>
+        `;
+        card.addEventListener("click", () => openOrderModal(order.id));
+        stackEl.appendChild(card);
+      });
+    }
+
+    function renderBottomNav() {
+      const navEl = document.getElementById("bottomNavBar");
+      navEl.innerHTML = "";
+
+      /* In RTL, CSS grid flows right-to-left automatically when dir="rtl",
+         and left-to-right when dir="ltr". Keeping NAV_ITEMS in order
+         [orders, services, balance, account] renders الطلبات | خدماتي | رصيدي | حسابي
+         from right to left in RTL and Orders | My Services | My Balance | Account in LTR. */
+      NAV_ITEMS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = state.activeNav === item.id;
+        btn.className = "bottom-nav-btn" + (isActive ? " is-active" : "");
+        if (isActive) {
+          btn.setAttribute("aria-current", "page");
+        }
+        btn.innerHTML = `
+          <span class="nav-pill-box" aria-hidden="true">${item.icon}</span>
+          <span class="nav-btn-label">${item[state.lang]}</span>
+        `;
+        btn.addEventListener("click", () => handleBottomNavClick(item.id));
+        navEl.appendChild(btn);
+      });
+    }
+
+    function openNotificationsModal() {
+      const c = COPY[state.lang];
+      const unread = state.notifications.filter((n) => n.unread).length;
+
+      document.getElementById("notifModalTitle").textContent = c.notifTitle;
+      document.getElementById("notifUnreadPill").textContent =
+        unread > 0 ? c.unreadBadge(unread) : c.readAllBadge;
+      document.getElementById("notifModalSub").textContent = c.notifSub;
+      document.getElementById("markAllReadBtn").textContent = c.markAllReadBtn;
+      document.getElementById("closeNotifModalBtn").textContent = c.closeBtn;
+
+      const listEl = document.getElementById("notifCardsList");
+      listEl.innerHTML = "";
+
+      state.notifications.forEach((n) => {
+        const card = document.createElement("div");
+        card.className = "notif-card" + (n.unread ? " is-unread" : "");
+        card.innerHTML = `
+          <div class="notif-top">
+            <span class="notif-title">${n.title[state.lang]}</span>
+            <span class="notif-time">${n.time[state.lang]}</span>
+          </div>
+          <p class="notif-body">${n.body[state.lang]}</p>
+        `;
+        listEl.appendChild(card);
+      });
+
+      document.getElementById("notificationsModal").classList.add("is-open");
+    }
+
+    function closeNotificationsModal() {
+      document.getElementById("notificationsModal").classList.remove("is-open");
+    }
+
+    function openOrderModal(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      state.selectedOrderId = orderId;
+
+      const c = COPY[state.lang];
+      const title = order.title[state.lang];
+
+      document.getElementById("orderModalTitle").textContent = title;
+      const badgeEl = document.getElementById("orderModalBadge");
+      badgeEl.textContent = order.badge[state.lang];
+      badgeEl.className = `order-badge ${order.badgeType}`;
+      document.getElementById("orderModalSub").textContent = c.orderSub;
+
+      document.getElementById("orderModalDetails").innerHTML = `
+        <div class="detail-line">
+          <span class="detail-key">${c.lblAddress}</span>
+          <span class="detail-val">${order.address[state.lang]}</span>
+        </div>
+        <div class="detail-line">
+          <span class="detail-key">${c.lblSchedule}</span>
+          <span class="detail-val">${order.schedule[state.lang]}</span>
+        </div>
+        <div class="detail-line">
+          <span class="detail-key">${c.lblPrice}</span>
+          <span class="detail-val">${order.price[state.lang]}</span>
+        </div>
+        <div class="detail-line">
+          <span class="detail-key">${c.lblPayout}</span>
+          <span class="detail-val">${order.payout[state.lang]}</span>
+        </div>
+        <div class="detail-line">
+          <span class="detail-key">${c.lblNotes}</span>
+          <span class="detail-val">${order.notes[state.lang]}</span>
+        </div>
+      `;
+
+      const actionsEl = document.getElementById("orderModalActions");
+      actionsEl.innerHTML = "";
+
+      const primaryBtn = document.createElement("button");
+      primaryBtn.type = "button";
+      primaryBtn.className = "sheet-amber-btn";
+
+      if (order.tab === "new") {
+        primaryBtn.textContent = c.acceptBtn;
+        primaryBtn.addEventListener("click", () => {
+          order.tab = "active";
+          order.badgeType = "is-active";
+          order.badge = { ar: "نشط", en: "Active" };
+          state.activeTab = "active";
+          closeOrderModal();
+          renderSegmentedTabs();
+          renderOrdersList();
+          showToast(c.acceptedToast(title));
+        });
+      } else if (order.tab === "active") {
+        primaryBtn.textContent = c.startBtn;
+        primaryBtn.addEventListener("click", () => {
+          order.tab = "completed";
+          order.badgeType = "is-completed";
+          order.badge = { ar: "مكتمل", en: "Completed" };
+          state.activeTab = "completed";
+          closeOrderModal();
+          renderSegmentedTabs();
+          renderOrdersList();
+          showToast(c.completedToast(title));
+        });
+      } else {
+        primaryBtn.textContent = c.completeBtn;
+        primaryBtn.addEventListener("click", () => {
+          closeOrderModal();
+          showToast(c.completedToast(title));
+        });
+      }
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "sheet-neutral-btn";
+      closeBtn.textContent = c.closeBtn;
+      closeBtn.addEventListener("click", closeOrderModal);
+
+      actionsEl.appendChild(primaryBtn);
+      actionsEl.appendChild(closeBtn);
+
+      document.getElementById("orderModal").classList.add("is-open");
+    }
+
+    function closeOrderModal() {
+      state.selectedOrderId = null;
+      document.getElementById("orderModal").classList.remove("is-open");
+    }
+
+    function handleBottomNavClick(navId) {
+      if (navId === "orders") {
+        state.activeNav = "orders";
+        renderBottomNav();
+        return;
+      }
+
+      const c = COPY[state.lang];
+      const info = c.navDetails[navId];
+      if (!info) return;
+
+      document.getElementById("navOverviewTitle").textContent = info.title;
+      document.getElementById("navOverviewBadge").textContent = c.navBadge;
+      document.getElementById("navOverviewSub").textContent = c.navSub;
+      document.getElementById("returnToOrdersBtn").textContent = c.backToOrdersBtn;
+      document.getElementById("closeNavOverviewBtn").textContent = c.closeBtn;
+
+      document.getElementById("navOverviewRows").innerHTML = info.rows
+        .map(
+          (r) => `
+          <div class="detail-line">
+            <span class="detail-key">${r.k}</span>
+            <span class="detail-val">${r.v}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("navOverviewModal").classList.add("is-open");
+    }
+
+    function closeNavOverviewModal() {
+      document.getElementById("navOverviewModal").classList.remove("is-open");
+    }
+
+    function renderScreen() {
+      const c = COPY[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+      document.title = c.docTitle;
+
+      document.getElementById("langToggleBtn").textContent = c.langBtn;
+      document.getElementById("notificationsBtnLabel").textContent = c.notificationsBtn;
+      document.getElementById("availabilityHeading").textContent = c.availabilityHeading;
+      document.getElementById("availabilityCaption").textContent = c.availabilityCaption;
+      document.getElementById("sectionMainTitle").textContent = c.sectionTitle;
+
+      const sw = document.getElementById("availabilitySwitch");
+      sw.classList.toggle("is-on", state.available);
+      sw.setAttribute("aria-checked", state.available ? "true" : "false");
+      sw.setAttribute("aria-label", c.availabilityHeading);
+
+      updateUnreadIndicator();
+      renderSegmentedTabs();
+      renderOrdersList();
+      renderBottomNav();
+    }
+
+    // Event Bindings
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderScreen();
+    });
+
+    document.getElementById("notificationsBtn").addEventListener("click", openNotificationsModal);
+    document.getElementById("closeNotifModalBtn").addEventListener("click", closeNotificationsModal);
+
+    document.getElementById("markAllReadBtn").addEventListener("click", () => {
+      state.notifications.forEach((n) => {
+        n.unread = false;
+      });
+      updateUnreadIndicator();
+      openNotificationsModal();
+      showToast(COPY[state.lang].markAllReadToast);
+    });
+
+    document.getElementById("availabilitySwitch").addEventListener("click", () => {
+      state.available = !state.available;
+      renderScreen();
+      showToast(state.available ? COPY[state.lang].availOnToast : COPY[state.lang].availOffToast);
+    });
+
+    document.getElementById("tabNew").addEventListener("click", () => {
+      state.activeTab = "new";
+      renderSegmentedTabs();
+      renderOrdersList();
+    });
+
+    document.getElementById("tabActive").addEventListener("click", () => {
+      state.activeTab = "active";
+      renderSegmentedTabs();
+      renderOrdersList();
+    });
+
+    document.getElementById("tabCompleted").addEventListener("click", () => {
+      state.activeTab = "completed";
+      renderSegmentedTabs();
+      renderOrdersList();
+    });
+
+    document.getElementById("returnToOrdersBtn").addEventListener("click", () => {
+      state.activeNav = "orders";
+      closeNavOverviewModal();
+      renderBottomNav();
+    });
+
+    document.getElementById("closeNavOverviewBtn").addEventListener("click", closeNavOverviewModal);
+
+    ["notificationsModal", "orderModal", "navOverviewModal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) {
+          if (id === "notificationsModal") closeNotificationsModal();
+          else if (id === "orderModal") closeOrderModal();
+          else closeNavOverviewModal();
+        }
+      });
+    });
+
+    renderScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — التنبيهات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Admin Notifications Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #E9E4DA;
+      --bg-screen: #F4EFE4;
+      --bg-card: #FAF7F0;
+      --bg-card-read: #F5F0E4;
+
+      --ink-title: #162B22;
+      --ink-primary: #1A241E;
+      --ink-muted: #76736A;
+      --ink-white: #FFFFFF;
+
+      --border-screen-edge: #D6CEBC;
+      --border-control: #968B6B;
+      --border-card: #E5DEC9;
+      --border-card-active: #C8BEA4;
+
+      /* Notification Icon Badge Tokens */
+      --badge-sage-bg: #DFECE6;
+      --badge-sage-fg: #1E5641;
+      --badge-rose-bg: #F3D8D5;
+      --badge-rose-fg: #B54B43;
+      --badge-amber-bg: #F6E7C1;
+      --badge-amber-fg: #9A7722;
+
+      --screen-shadow: 0 22px 54px rgba(22, 43, 34, 0.12);
+      --card-shadow: 0 4px 14px rgba(26, 36, 30, 0.035);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    /* =========================================================================
+       Mobile Screen Container (max-width: 430px, min-height: 100vh)
+    ========================================================================= */
+    .mobile-screen {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--bg-screen);
+      border-inline-end: 1px solid var(--border-screen-edge);
+      box-shadow: var(--screen-shadow);
+      padding: 20px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* =========================================================================
+       Top Header Bar:
+       RTL: Right -> 38px circular "<" back button + bold title "التنبيهات"
+            Left  -> pill button "English"
+    ========================================================================= */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .header-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: transparent;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: rgba(150, 139, 107, 0.14);
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink-title);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-pill-btn {
+      background-color: transparent;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: rgba(150, 139, 107, 0.14);
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Stacked Notification Cards (16px Radius, #FAF7F0, 1px solid #E5DEC9)
+    ========================================================================= */
+    .notifications-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .notif-card {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 15px 15px;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .notif-card:hover {
+      transform: translateY(-1.5px);
+      border-color: var(--border-card-active);
+      box-shadow: 0 8px 18px rgba(26, 36, 30, 0.06);
+    }
+
+    .notif-card:active {
+      transform: scale(0.99);
+    }
+
+    .notif-card.is-read {
+      background-color: var(--bg-card-read);
+      opacity: 0.86;
+    }
+
+    /* Timestamp on far end (left in RTL, right in LTR) */
+    .notif-timestamp {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      direction: ltr;
+    }
+
+    /* Middle text + right-side icon badge */
+    .notif-main-group {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    html[dir="ltr"] .notif-main-group {
+      justify-content: flex-start;
+    }
+
+    .notif-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      text-align: start;
+    }
+
+    .notif-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .notif-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .unread-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--badge-sage-fg);
+      flex-shrink: 0;
+    }
+
+    .notif-card.is-read .unread-indicator {
+      display: none;
+    }
+
+    .notif-subtitle {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.35;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: right;
+    }
+
+    html[dir="ltr"] .notif-subtitle {
+      text-align: left;
+    }
+
+    /* Square Rounded Badge (42px x 42px, 12px Radius) */
+    .notif-icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .notif-icon-badge.sage {
+      background-color: var(--badge-sage-bg);
+      color: var(--badge-sage-fg);
+    }
+
+    .notif-icon-badge.rose {
+      background-color: var(--badge-rose-bg);
+      color: var(--badge-rose-fg);
+    }
+
+    .notif-icon-badge.amber {
+      background-color: var(--badge-amber-bg);
+      color: var(--badge-amber-fg);
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      width: calc(100% - 32px);
+      max-width: 394px;
+      background-color: var(--ink-title);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(22, 43, 34, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Detail Inspection Bottom Sheet Modal
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 43, 34, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(22, 43, 34, 0.25);
+      animation: sheetSlide 0.2s ease;
+    }
+
+    @keyframes sheetSlide {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-card);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-title);
+      line-height: 1.35;
+    }
+
+    .sheet-time-chip {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background-color: var(--bg-screen);
+      border: 1px solid var(--border-card);
+      border-radius: 999px;
+      padding: 3px 10px;
+      flex-shrink: 0;
+    }
+
+    .detail-box {
+      background-color: var(--bg-screen);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .detail-label {
+      color: var(--ink-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+      line-height: 1.45;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .action-primary-btn {
+      width: 100%;
+      background-color: var(--badge-sage-fg);
+      color: var(--ink-white);
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .action-primary-btn:hover {
+      background-color: #174332;
+    }
+
+    .action-secondary-btn {
+      width: 100%;
+      background-color: var(--bg-screen);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-secondary-btn:hover {
+      background-color: #ece5d5;
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-screen" id="adminNotificationsScreen">
+    <!-- Top Header: Right -> "<" circle + "التنبيهات"; Left -> "English" pill -->
+    <header class="top-header">
+      <div class="header-right-group">
+        <button type="button" class="back-circle-btn" id="backBtn" aria-label="رجوع">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <h1 class="page-title" id="pageTitle">التنبيهات</h1>
+      </div>
+      <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+    </header>
+
+    <!-- Five Stacked Notification Cards -->
+    <section class="notifications-list" id="notificationsList" aria-label="قائمة التنبيهات"></section>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Notification Detail & Quick Actions Sheet -->
+  <div class="sheet-backdrop" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitleText">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-top-row">
+        <div class="sheet-title-group">
+          <div class="notif-icon-badge" id="sheetIconBadge"></div>
+          <h2 class="sheet-title" id="sheetTitleText"></h2>
+        </div>
+        <span class="sheet-time-chip" id="sheetTimeChip"></span>
+      </div>
+
+      <div class="detail-box" id="sheetDetailBox"></div>
+
+      <div class="sheet-actions" id="sheetActions"></div>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      users: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+      doc: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="14" y2="17"></line></svg>`,
+      shield: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
+      wallet: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>`,
+      warning: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`
+    };
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        pageTitle: "التنبيهات",
+        backToast: "تم الرجوع إلى الشاشة السابقة.",
+        lblSummary: "الملخص",
+        lblTime: "الوقت",
+        lblStatus: "الحالة",
+        lblNotes: "التفاصيل",
+        statusUnread: "غير مقروء",
+        statusRead: "تمت المراجعة",
+        markReadBtn: "تمييز كمقروء",
+        openActionBtn: "فتح الإجراء المرتبط",
+        markAllReadBtn: "تمييز الكل كمقروء",
+        resetAllBtn: "إعادة تعيين التنبيهات",
+        closeBtn: "إغلاق",
+        markedReadToast: (title) => `تم تمييز «${title}» كمقروء.`,
+        actionToast: (title) => `تم فتح الإجراء المرتبط بـ «${title}».`,
+        allReadToast: "تم تمييز جميع التنبيهات كمقروءة.",
+        resetToast: "تمت إعادة ضبط حالة التنبيهات."
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        pageTitle: "Notifications",
+        backToast: "Returned to previous screen.",
+        lblSummary: "Summary",
+        lblTime: "Time",
+        lblStatus: "Status",
+        lblNotes: "Details",
+        statusUnread: "Unread",
+        statusRead: "Reviewed",
+        markReadBtn: "Mark as Read",
+        openActionBtn: "Open Linked Action",
+        markAllReadBtn: "Mark All as Read",
+        resetAllBtn: "Reset Notifications",
+        closeBtn: "Close",
+        markedReadToast: (title) => `Marked "${title}" as read.`,
+        actionToast: (title) => `Opened linked action for "${title}".`,
+        allReadToast: "All notifications marked as read.",
+        resetToast: "Notifications state reset."
+      }
+    };
+
+    const initialNotifications = [
+      {
+        id: "provider-approval",
+        icon: "users",
+        badgeTone: "sage",
+        titleAr: "مزود جديد بانتظار الاعتماد",
+        titleEn: "New Provider Pending Approval",
+        subtitleAr: "واحة الإمارات",
+        subtitleEn: "Oasis Emirates",
+        timeAr: "الآن",
+        timeEn: "Just now",
+        notesAr: "رفع المزود ملف الرخصة التجارية والبيانات البنكية بانتظار مراجعة واعتماد فريق بيتنا.",
+        notesEn: "Provider submitted trade license and banking details awaiting Baytna admin approval.",
+        read: false
+      },
+      {
+        id: "completion-sheet",
+        icon: "doc",
+        badgeTone: "sage",
+        titleAr: "ورقة إتمام جديدة",
+        titleEn: "New Completion Sheet",
+        subtitleAr: "BT-20418",
+        subtitleEn: "BT-20418",
+        timeAr: "9:40",
+        timeEn: "9:40",
+        notesAr: "تم رفع ورقة إتمام الخدمة للطلب BT-20418 بعد إنهاء العمل الميداني.",
+        notesEn: "Service completion sheet uploaded for order BT-20418 after on-site work.",
+        read: false
+      },
+      {
+        id: "warranty-claim",
+        icon: "shield",
+        badgeTone: "rose",
+        titleAr: "طلب ضمان جديد",
+        titleEn: "New Warranty Claim",
+        subtitleAr: "تكييف · BT-20405",
+        subtitleEn: "AC · BT-20405",
+        timeAr: "9:10",
+        timeEn: "9:10",
+        notesAr: "فتح العميل طلب ضمان لفئة التكييف للطلب BT-20405 بسبب ضعف التبريد بعد الصيانة.",
+        notesEn: "Customer submitted a warranty claim under AC for order BT-20405 due to weak cooling.",
+        read: false
+      },
+      {
+        id: "due-payout",
+        icon: "wallet",
+        badgeTone: "amber",
+        titleAr: "تحويل مستحق",
+        titleEn: "Payout Due",
+        subtitleAr: "810 د.إ · نظافة الخليج",
+        subtitleEn: "810 AED · Gulf Cleaning",
+        timeAr: "أمس",
+        timeEn: "Yesterday",
+        notesAr: "المبلغ الصافي المستحق للتحويل إلى مزود نظافة الخليج هو 810 د.إ بعد خصم العمولة.",
+        notesEn: "Net payout due to Gulf Cleaning is 810 AED after platform commission deduction.",
+        read: false
+      },
+      {
+        id: "expiring-license",
+        icon: "warning",
+        badgeTone: "rose",
+        titleAr: "رخصة تنتهي قريباً",
+        titleEn: "License Expiring Soon",
+        subtitleAr: "أنابيب الشرق",
+        subtitleEn: "Eastern Pipes",
+        timeAr: "أمس",
+        timeEn: "Yesterday",
+        notesAr: "تنتهي صلاحية الرخصة المهنية لمزود أنابيب الشرق قريباً؛ يُرجى متابعة التجديد.",
+        notesEn: "Trade license for Eastern Pipes is expiring soon; follow up on renewal.",
+        read: false
+      }
+    ];
+
+    const state = {
+      lang: "ar",
+      items: initialNotifications,
+      selectedId: null
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2400);
+    }
+
+    function getItem(id) {
+      return state.items.find((item) => item.id === id) || null;
+    }
+
+    function openDetailSheet(id) {
+      state.selectedId = id;
+      renderDetailSheet();
+      document.getElementById("detailSheet").classList.add("is-open");
+    }
+
+    function closeDetailSheet() {
+      state.selectedId = null;
+      document.getElementById("detailSheet").classList.remove("is-open");
+    }
+
+    function renderDetailSheet() {
+      const item = getItem(state.selectedId);
+      if (!item) return;
+
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+      const title = isAr ? item.titleAr : item.titleEn;
+      const subtitle = isAr ? item.subtitleAr : item.subtitleEn;
+      const time = isAr ? item.timeAr : item.timeEn;
+      const notes = isAr ? item.notesAr : item.notesEn;
+
+      const badgeEl = document.getElementById("sheetIconBadge");
+      badgeEl.className = `notif-icon-badge ${item.badgeTone}`;
+      badgeEl.innerHTML = ICONS[item.icon];
+
+      document.getElementById("sheetTitleText").textContent = title;
+      document.getElementById("sheetTimeChip").textContent = time;
+
+      document.getElementById("sheetDetailBox").innerHTML = `
+        <div class="detail-row">
+          <span class="detail-label">${c.lblSummary}</span>
+          <span class="detail-value" style="direction:ltr;">${subtitle}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">${c.lblTime}</span>
+          <span class="detail-value">${time}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">${c.lblStatus}</span>
+          <span class="detail-value">${item.read ? c.statusRead : c.statusUnread}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">${c.lblNotes}</span>
+          <span class="detail-value">${notes}</span>
+        </div>
+      `;
+
+      const actionsEl = document.getElementById("sheetActions");
+      actionsEl.innerHTML = "";
+
+      if (!item.read) {
+        const readBtn = document.createElement("button");
+        readBtn.type = "button";
+        readBtn.className = "action-primary-btn";
+        readBtn.textContent = c.markReadBtn;
+        readBtn.addEventListener("click", () => {
+          item.read = true;
+          renderNotificationsScreen();
+          renderDetailSheet();
+          showToast(c.markedReadToast(title));
+        });
+        actionsEl.appendChild(readBtn);
+      }
+
+      const linkedBtn = document.createElement("button");
+      linkedBtn.type = "button";
+      linkedBtn.className = "action-secondary-btn";
+      linkedBtn.textContent = c.openActionBtn;
+      linkedBtn.addEventListener("click", () => {
+        item.read = true;
+        renderNotificationsScreen();
+        closeDetailSheet();
+        showToast(c.actionToast(title));
+      });
+      actionsEl.appendChild(linkedBtn);
+
+      const hasUnread = state.items.some((x) => !x.read);
+      if (hasUnread) {
+        const markAllBtn = document.createElement("button");
+        markAllBtn.type = "button";
+        markAllBtn.className = "action-secondary-btn";
+        markAllBtn.textContent = c.markAllReadBtn;
+        markAllBtn.addEventListener("click", () => {
+          state.items.forEach((x) => {
+            x.read = true;
+          });
+          renderNotificationsScreen();
+          renderDetailSheet();
+          showToast(c.allReadToast);
+        });
+        actionsEl.appendChild(markAllBtn);
+      } else {
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "action-secondary-btn";
+        resetBtn.textContent = c.resetAllBtn;
+        resetBtn.addEventListener("click", () => {
+          state.items.forEach((x) => {
+            x.read = false;
+          });
+          renderNotificationsScreen();
+          renderDetailSheet();
+          showToast(c.resetToast);
+        });
+        actionsEl.appendChild(resetBtn);
+      }
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "action-secondary-btn";
+      closeBtn.textContent = c.closeBtn;
+      closeBtn.addEventListener("click", closeDetailSheet);
+      actionsEl.appendChild(closeBtn);
+    }
+
+    function renderNotificationsScreen() {
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+
+      document.getElementById("pageTitle").textContent = c.pageTitle;
+      document.getElementById("langBtn").textContent = c.langBtn;
+
+      const listEl = document.getElementById("notificationsList");
+      listEl.innerHTML = "";
+
+      state.items.forEach((item) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "notif-card" + (item.read ? " is-read" : "");
+
+        const titleText = isAr ? item.titleAr : item.titleEn;
+        const subtitleText = isAr ? item.subtitleAr : item.subtitleEn;
+        const timeText = isAr ? item.timeAr : item.timeEn;
+
+        card.innerHTML = `
+          <span class="notif-timestamp">${timeText}</span>
+          <div class="notif-main-group">
+            <div class="notif-text-col">
+              <div class="notif-title-row">
+                <span class="notif-title">${titleText}</span>
+                <span class="unread-indicator" aria-hidden="true"></span>
+              </div>
+              <span class="notif-subtitle">${subtitleText}</span>
+            </div>
+            <div class="notif-icon-badge ${item.badgeTone}">${ICONS[item.icon]}</div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openDetailSheet(item.id));
+        listEl.appendChild(card);
+      });
+    }
+
+    // Event Bindings
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderNotificationsScreen();
+      if (state.selectedId) {
+        renderDetailSheet();
+      }
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    document.getElementById("detailSheet").addEventListener("click", (e) => {
+      if (e.target.id === "detailSheet") {
+        closeDetailSheet();
+      }
+    });
+
+    renderNotificationsScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

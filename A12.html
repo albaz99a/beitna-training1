@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — الإعدادات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Admin Settings Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-canvas: #E6E2D8;
+      --bg-screen: #F6F1E4;
+      --bg-field: #FAF7F0;
+      --bg-chip-active: #E6EFEA;
+
+      --ink-primary: #18211C;
+      --ink-muted: #7B786F;
+      --ink-forest: #0E4A37;
+      --ink-white: #FFFFFF;
+
+      --border-olive: #8C8265;
+      --border-control: #C8BFA6;
+      --border-soft: #DFD7C3;
+
+      --cta-amber: #E79C24;
+      --cta-amber-hover: #D68C17;
+
+      --screen-shadow: 0 22px 54px rgba(14, 74, 55, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px 12px 32px;
+    }
+
+    /* =========================================================================
+       Mobile Screen Frame
+    ========================================================================= */
+    .settings-frame {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      min-height: 820px;
+      background-color: var(--bg-screen);
+      border-radius: 28px;
+      padding: 20px 16px 24px;
+      box-shadow: var(--screen-shadow);
+      border: 1px solid rgba(140, 130, 101, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .settings-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================================
+       Top Header:
+       RTL: Right -> circular "<" back button + bold title "الإعدادات"
+            Left  -> pill button "English"
+    ========================================================================= */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .header-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--bg-field);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-olive);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: #f0eadc;
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .page-title {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-field);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-olive);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: #f0eadc;
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Section Blocks ("عام" & "مدة الضمان")
+    ========================================================================= */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      text-align: start;
+    }
+
+    .section-helper-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-top: -6px;
+      text-align: start;
+    }
+
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      text-align: start;
+    }
+
+    .setting-input {
+      width: 100%;
+      background-color: var(--bg-field);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-control);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: start;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .setting-input:hover {
+      border-color: var(--border-olive);
+    }
+
+    .setting-input:focus {
+      background-color: #ffffff;
+      border-color: var(--ink-forest);
+      box-shadow: 0 0 0 3px rgba(14, 74, 55, 0.08);
+    }
+
+    /* Emirates Picker Trigger Button Styled as Input Box */
+    .emirates-trigger-btn {
+      width: 100%;
+      background-color: var(--bg-field);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-control);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: start;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .emirates-trigger-btn:hover {
+      border-color: var(--border-olive);
+      background-color: #fdfbf6;
+    }
+
+    .emirates-trigger-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-forest);
+      background-color: var(--bg-chip-active);
+      border-radius: 999px;
+      padding: 2px 10px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       Bottom Primary CTA Button ("حفظ الإعدادات")
+    ========================================================================= */
+    .bottom-cta-wrap {
+      position: sticky;
+      bottom: 8px;
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 15;
+    }
+
+    .save-cta-btn {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-primary);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(231, 156, 36, 0.25);
+      transition: background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .save-cta-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .save-cta-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Toast Banner with Optional Reset Action
+    ========================================================================= */
+    .toast-bar {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      width: calc(100% - 32px);
+      max-width: 388px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 14px 32px rgba(14, 74, 55, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-bar.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-reset-btn {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--ink-white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .toast-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.26);
+    }
+
+    /* =========================================================================
+       UAE Emirates Selector Modal
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 33, 28, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-field);
+      border: 1.5px solid var(--border-olive);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(14, 74, 55, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-control);
+      margin: 0 auto 14px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      margin-bottom: 4px;
+    }
+
+    .modal-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .emirates-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .emirate-option-btn {
+      width: 100%;
+      background-color: var(--bg-screen);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-control);
+      border-radius: 13px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .emirate-option-btn.is-enabled {
+      background-color: var(--bg-chip-active);
+      border-color: var(--ink-forest);
+      color: var(--ink-forest);
+    }
+
+    .check-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid var(--border-olive);
+      background-color: #ffffff;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .emirate-option-btn.is-enabled .check-badge {
+      background-color: var(--ink-forest);
+      border-color: var(--ink-forest);
+      color: #ffffff;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-apply-btn {
+      width: 100%;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-reset-btn {
+      width: 100%;
+      background-color: var(--bg-screen);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-control);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="settings-frame" id="adminSettingsScreen">
+    <div class="settings-content">
+      <!-- Top Header: Right -> "<" circle + "الإعدادات"; Left -> "English" pill -->
+      <header class="top-header">
+        <div class="header-right-group">
+          <button type="button" class="back-circle-btn" id="backBtn" aria-label="رجوع">&lt;</button>
+          <h1 class="page-title" id="pageTitle">الإعدادات</h1>
+        </div>
+        <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+      </header>
+
+      <!-- Section 1: عام / General -->
+      <section class="section-block" aria-labelledby="generalSectionTitle">
+        <h2 class="section-heading" id="generalSectionTitle">عام</h2>
+
+        <div class="field-item">
+          <label class="field-label" for="commissionInput" id="lblCommission">عمولة بيتنا (%)</label>
+          <input type="text" inputmode="decimal" class="setting-input" id="commissionInput" value="25" />
+        </div>
+
+        <div class="field-item">
+          <label class="field-label" for="urgentWindowInput" id="lblUrgentWindow">نافذة قبول الطلب المستعجل (دقائق)</label>
+          <input type="text" inputmode="numeric" class="setting-input" id="urgentWindowInput" value="10" />
+        </div>
+
+        <div class="field-item">
+          <span class="field-label" id="lblEmirates">الإمارات المفعّلة</span>
+          <button type="button" class="emirates-trigger-btn" id="openEmiratesBtn" aria-haspopup="dialog">
+            <span id="emiratesSummaryText">7 إمارات</span>
+            <span class="emirates-trigger-badge" id="emiratesPickerBadge">تحديد الإمارات</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 2: مدة الضمان / Warranty Period -->
+      <section class="section-block" aria-labelledby="warrantySectionTitle">
+        <h2 class="section-heading" id="warrantySectionTitle">مدة الضمان</h2>
+        <p class="section-helper-note" id="warrantyHelperNote">الخدمات بلا ضمان يتاح مبلغها للتحويل بعد تأكيد العميل.</p>
+
+        <div id="warrantyFieldsContainer"></div>
+      </section>
+    </div>
+
+    <!-- Bottom Primary CTA Button -->
+    <div class="bottom-cta-wrap">
+      <button type="button" class="save-cta-btn" id="saveSettingsBtn">حفظ الإعدادات</button>
+    </div>
+  </main>
+
+  <!-- Toast Banner with Undo/Reset Option -->
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite">
+    <span id="toastMessageText"></span>
+    <button type="button" class="toast-reset-btn" id="toastResetBtn"></button>
+  </div>
+
+  <!-- UAE Emirates Multi-Select Modal -->
+  <div class="modal-backdrop" id="emiratesModal" role="dialog" aria-modal="true" aria-labelledby="emiratesModalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-grip"></div>
+      <h2 class="modal-title" id="emiratesModalTitle"></h2>
+      <p class="modal-desc" id="emiratesModalDesc"></p>
+      <div class="emirates-grid" id="emiratesGrid"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-apply-btn" id="applyEmiratesBtn"></button>
+        <button type="button" class="modal-reset-btn" id="selectAllEmiratesBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UAE_EMIRATES = [
+      { id: "abudhabi", ar: "أبوظبي", en: "Abu Dhabi" },
+      { id: "dubai", ar: "دبي", en: "Dubai" },
+      { id: "sharjah", ar: "الشارقة", en: "Sharjah" },
+      { id: "ajman", ar: "عجمان", en: "Ajman" },
+      { id: "umm-al-quwain", ar: "أم القيوين", en: "Umm Al Quwain" },
+      { id: "ras-al-khaimah", ar: "رأس الخيمة", en: "Ras Al Khaimah" },
+      { id: "fujairah", ar: "الفجيرة", en: "Fujairah" }
+    ];
+
+    const DEFAULT_WARRANTIES = [
+      { key: "maintenance", labelAr: "الصيانة", labelEn: "Maintenance", valueAr: "7 أيام", valueEn: "7 days" },
+      { key: "pest", labelAr: "مكافحة الحشرات", labelEn: "Pest Control", valueAr: "6 أشهر", valueEn: "6 months" },
+      { key: "cleaning", labelAr: "التنظيف", labelEn: "Cleaning", valueAr: "بدون ضمان", valueEn: "No warranty" },
+      { key: "furniture", labelAr: "المفروشات", labelEn: "Furniture", valueAr: "بدون ضمان", valueEn: "No warranty" },
+      { key: "clothing", labelAr: "الملابس", labelEn: "Clothing & Laundry", valueAr: "بدون ضمان", valueEn: "No warranty" },
+      { key: "cars", labelAr: "السيارات", labelEn: "Car Care", valueAr: "بدون ضمان", valueEn: "No warranty" },
+      { key: "renovation", labelAr: "التجديد", labelEn: "Renovation", valueAr: "بدون ضمان", valueEn: "No warranty" }
+    ];
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        pageTitle: "الإعدادات",
+        generalTitle: "عام",
+        lblCommission: "عمولة بيتنا (%)",
+        lblUrgentWindow: "نافذة قبول الطلب المستعجل (دقائق)",
+        lblEmirates: "الإمارات المفعّلة",
+        emiratesPickerBadge: "اختيار الإمارات",
+        warrantyTitle: "مدة الضمان",
+        warrantyNote: "الخدمات بلا ضمان يتاح مبلغها للتحويل بعد تأكيد العميل.",
+        saveBtn: "حفظ الإعدادات",
+        savedToast: "تم حفظ إعدادات بيتنا بنجاح.",
+        resetToastBtn: "استعادة الافتراضي",
+        resetDoneToast: "تمت استعادة الإعدادات الافتراضية.",
+        backToast: "العودة إلى لوحة التحكم.",
+        emiratesModalTitle: "الإمارات المفعّلة في بيتنا",
+        emiratesModalDesc: "اختر الإمارات المتاحة لتقديم الخدمات المنزلية على المنصة.",
+        applyEmiratesBtn: "اعتماد الاختيار",
+        selectAllEmiratesBtn: "تفعيل جميع الإمارات (7)",
+        formatEmiratesCount: (n) => (n === 7 ? "7 إمارات" : `${n} من 7 إمارات`)
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        pageTitle: "Settings",
+        generalTitle: "General",
+        lblCommission: "Baytna Commission (%)",
+        lblUrgentWindow: "Urgent Order Acceptance Window (mins)",
+        lblEmirates: "Enabled Emirates",
+        emiratesPickerBadge: "Select Emirates",
+        warrantyTitle: "Warranty Period",
+        warrantyNote: "For services without warranty, the payout becomes available after client confirmation.",
+        saveBtn: "Save Settings",
+        savedToast: "Baytna settings saved successfully.",
+        resetToastBtn: "Reset Default",
+        resetDoneToast: "Default settings restored.",
+        backToast: "Returning to admin dashboard.",
+        emiratesModalTitle: "Enabled UAE Emirates",
+        emiratesModalDesc: "Choose which UAE emirates are active for home services on Baytna.",
+        applyEmiratesBtn: "Apply Selection",
+        selectAllEmiratesBtn: "Enable All Emirates (7)",
+        formatEmiratesCount: (n) => (n === 7 ? "7 Emirates" : `${n} of 7 Emirates`)
+      }
+    };
+
+    function cloneDefaults() {
+      return {
+        commission: "25",
+        urgentWindow: "10",
+        enabledEmirates: UAE_EMIRATES.map((e) => e.id),
+        warranties: DEFAULT_WARRANTIES.map((w) => ({ ...w }))
+      };
+    }
+
+    const state = {
+      lang: "ar",
+      values: cloneDefaults(),
+      hasSavedOnce: false
+    };
+
+    let toastTimer = null;
+
+    function showToast(message, showReset = false) {
+      const bar = document.getElementById("toastBar");
+      const msgEl = document.getElementById("toastMessageText");
+      const resetBtn = document.getElementById("toastResetBtn");
+      const c = COPY[state.lang];
+
+      msgEl.textContent = message;
+      resetBtn.textContent = c.resetToastBtn;
+      resetBtn.style.display = showReset ? "inline-block" : "none";
+
+      bar.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        bar.classList.remove("is-shown");
+      }, 3600);
+    }
+
+    function syncFormInputsToState() {
+      state.values.commission = document.getElementById("commissionInput").value.trim() || "25";
+      state.values.urgentWindow = document.getElementById("urgentWindowInput").value.trim() || "10";
+      const isAr = state.lang === "ar";
+      state.values.warranties.forEach((w) => {
+        const inputEl = document.getElementById(`warranty-${w.key}`);
+        if (inputEl) {
+          const val = inputEl.value.trim();
+          if (isAr) {
+            w.valueAr = val;
+          } else {
+            w.valueEn = val;
+          }
+        }
+      });
+    }
+
+    function renderWarrantyInputs() {
+      const container = document.getElementById("warrantyFieldsContainer");
+      const isAr = state.lang === "ar";
+      container.innerHTML = "";
+
+      state.values.warranties.forEach((w) => {
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "field-item";
+        itemDiv.style.marginBottom = "12px";
+
+        const labelText = isAr ? w.labelAr : w.labelEn;
+        const inputVal = isAr ? w.valueAr : w.valueEn;
+
+        itemDiv.innerHTML = `
+          <label class="field-label" for="warranty-${w.key}">${labelText}</label>
+          <input type="text" class="setting-input" id="warranty-${w.key}" value="${inputVal}" />
+        `;
+
+        const inputEl = itemDiv.querySelector("input");
+        inputEl.addEventListener("input", () => {
+          if (state.lang === "ar") {
+            w.valueAr = inputEl.value;
+          } else {
+            w.valueEn = inputEl.value;
+          }
+        });
+
+        container.appendChild(itemDiv);
+      });
+    }
+
+    function renderSettingsScreen() {
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("pageTitle").textContent = c.pageTitle;
+      document.getElementById("generalSectionTitle").textContent = c.generalTitle;
+      document.getElementById("lblCommission").textContent = c.lblCommission;
+      document.getElementById("lblUrgentWindow").textContent = c.lblUrgentWindow;
+      document.getElementById("lblEmirates").textContent = c.lblEmirates;
+      document.getElementById("emiratesPickerBadge").textContent = c.emiratesPickerBadge;
+      document.getElementById("warrantySectionTitle").textContent = c.warrantyTitle;
+      document.getElementById("warrantyHelperNote").textContent = c.warrantyNote;
+      document.getElementById("saveSettingsBtn").textContent = c.saveBtn;
+
+      document.getElementById("commissionInput").value = state.values.commission;
+      document.getElementById("urgentWindowInput").value = state.values.urgentWindow;
+      document.getElementById("emiratesSummaryText").textContent = c.formatEmiratesCount(
+        state.values.enabledEmirates.length
+      );
+
+      renderWarrantyInputs();
+    }
+
+    function renderEmiratesModal() {
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.getElementById("emiratesModalTitle").textContent = c.emiratesModalTitle;
+      document.getElementById("emiratesModalDesc").textContent = c.emiratesModalDesc;
+      document.getElementById("applyEmiratesBtn").textContent = c.applyEmiratesBtn;
+      document.getElementById("selectAllEmiratesBtn").textContent = c.selectAllEmiratesBtn;
+
+      const grid = document.getElementById("emiratesGrid");
+      grid.innerHTML = "";
+
+      UAE_EMIRATES.forEach((em) => {
+        const isChecked = state.values.enabledEmirates.includes(em.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "emirate-option-btn" + (isChecked ? " is-enabled" : "");
+        btn.innerHTML = `
+          <span>${isAr ? em.ar : em.en}</span>
+          <span class="check-badge">✓</span>
+        `;
+        btn.addEventListener("click", () => {
+          if (state.values.enabledEmirates.includes(em.id)) {
+            if (state.values.enabledEmirates.length > 1) {
+              state.values.enabledEmirates = state.values.enabledEmirates.filter((x) => x !== em.id);
+            }
+          } else {
+            state.values.enabledEmirates.push(em.id);
+          }
+          renderEmiratesModal();
+          renderSettingsScreen();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function openEmiratesModal() {
+      syncFormInputsToState();
+      renderEmiratesModal();
+      document.getElementById("emiratesModal").classList.add("is-open");
+    }
+
+    function closeEmiratesModal() {
+      document.getElementById("emiratesModal").classList.remove("is-open");
+    }
+
+    // Event Bindings
+    document.getElementById("langBtn").addEventListener("click", () => {
+      syncFormInputsToState();
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderSettingsScreen();
+      if (document.getElementById("emiratesModal").classList.contains("is-open")) {
+        renderEmiratesModal();
+      }
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast, false);
+    });
+
+    document.getElementById("commissionInput").addEventListener("input", (e) => {
+      state.values.commission = e.target.value;
+    });
+
+    document.getElementById("urgentWindowInput").addEventListener("input", (e) => {
+      state.values.urgentWindow = e.target.value;
+    });
+
+    document.getElementById("openEmiratesBtn").addEventListener("click", openEmiratesModal);
+
+    document.getElementById("applyEmiratesBtn").addEventListener("click", () => {
+      closeEmiratesModal();
+      renderSettingsScreen();
+    });
+
+    document.getElementById("selectAllEmiratesBtn").addEventListener("click", () => {
+      state.values.enabledEmirates = UAE_EMIRATES.map((e) => e.id);
+      renderEmiratesModal();
+      renderSettingsScreen();
+    });
+
+    document.getElementById("emiratesModal").addEventListener("click", (e) => {
+      if (e.target.id === "emiratesModal") {
+        closeEmiratesModal();
+      }
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      syncFormInputsToState();
+      state.hasSavedOnce = true;
+      renderSettingsScreen();
+      showToast(COPY[state.lang].savedToast, true);
+    });
+
+    document.getElementById("toastResetBtn").addEventListener("click", () => {
+      state.values = cloneDefaults();
+      renderSettingsScreen();
+      showToast(COPY[state.lang].resetDoneToast, false);
+    });
+
+    renderSettingsScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

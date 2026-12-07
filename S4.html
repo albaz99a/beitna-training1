@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — الرخصة التجارية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Onboarding Step 3/6 Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #E8E3D8;
+      --bg-canvas: #F3EFE4;
+      --bg-surface: #FBF9F4;
+      --bg-focus: #FFFFFF;
+      --bg-upload: #E6EFEA;
+      --bg-upload-hover: #DCE8E2;
+      --bg-badge: #DCEAE4;
+
+      --ink-primary: #1F2924;
+      --ink-muted: #7C776C;
+      --ink-placeholder: #9C9688;
+      --ink-forest: #144E3A;
+      --ink-cta: #1A1A1A;
+      --ink-white: #FFFFFF;
+      --ink-error: #B33A2E;
+
+      --border-control: #C5BCAA;
+      --border-card: #D6CEBE;
+      --border-upload: #5B8C7B;
+      --border-error: #C95B4E;
+
+      --step-inactive: #E4DCC9;
+      --step-active: #144E3A;
+
+      --cta-amber: #EBAA2A;
+      --cta-amber-hover: #D9981C;
+
+      --frame-shadow: 0 22px 54px rgba(20, 78, 58, 0.13);
+      --control-shadow: 0 3px 10px rgba(31, 41, 36, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 28px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered Mobile Screen Frame (Zero Horizontal Overflow)
+    ========================================================================= */
+    .onboarding-step3-frame {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      min-height: 820px;
+      background-color: var(--bg-canvas);
+      border-radius: 28px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--frame-shadow);
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .step3-top-section {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* =========================================================================
+       Top Header Row:
+       RTL: Right -> Circular "<" back button; Center -> "الخطوة 3/6"; Left -> "English" pill
+    ========================================================================= */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--control-shadow);
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: #f1ece0;
+      border-color: #b4aa94;
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .step-counter-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 7px 17px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--control-shadow);
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: #f1ece0;
+      border-color: #b4aa94;
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       6-Segment Step Progress Bar:
+       Steps 1, 2, 3 active in #144E3A; Steps 4-6 in #E4DCC9
+    ========================================================================= */
+    .progress-bar-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .progress-segment {
+      height: 4.5px;
+      border-radius: 999px;
+      background-color: var(--step-inactive);
+      transition: background-color 0.2s ease;
+    }
+
+    .progress-segment.is-active {
+      background-color: var(--step-active);
+    }
+
+    /* =========================================================================
+       Title & Subtitle Block
+    ========================================================================= */
+    .heading-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: start;
+      margin-bottom: 2px;
+    }
+
+    .screen-title {
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .screen-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       Commercial License Form Fields & City Quick-Select Chips
+    ========================================================================= */
+    .license-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      text-align: start;
+    }
+
+    .input-box {
+      width: 100%;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      box-shadow: var(--control-shadow);
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input-box::placeholder {
+      color: var(--ink-placeholder);
+      font-weight: 600;
+    }
+
+    .input-box:hover {
+      border-color: #b4aa94;
+    }
+
+    .input-box:focus {
+      background-color: var(--bg-focus);
+      border-color: var(--ink-forest);
+      box-shadow: 0 0 0 3px rgba(20, 78, 58, 0.08);
+    }
+
+    .input-box.is-invalid {
+      border-color: var(--border-error);
+      box-shadow: 0 0 0 3px rgba(179, 58, 46, 0.09);
+    }
+
+    .city-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .city-chip-btn {
+      background-color: var(--bg-surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-card);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .city-chip-btn:hover {
+      border-color: var(--border-upload);
+      color: var(--ink-forest);
+    }
+
+    .city-chip-btn.is-selected {
+      background-color: var(--bg-upload);
+      border-color: var(--border-upload);
+      color: var(--ink-forest);
+    }
+
+    .field-error {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-error);
+      line-height: 1.35;
+      display: none;
+      text-align: start;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       Dashed Mint Upload Trigger Button ("رفع نسخة من الرخصة")
+    ========================================================================= */
+    .upload-drop-btn {
+      width: 100%;
+      background-color: var(--bg-upload);
+      color: var(--ink-forest);
+      border: 1.5px dashed var(--border-upload);
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 2px;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .upload-drop-btn:hover {
+      background-color: var(--bg-upload-hover);
+    }
+
+    .upload-drop-btn:active {
+      transform: scale(0.99);
+    }
+
+    .upload-drop-btn.is-invalid {
+      border-color: var(--border-error);
+      background-color: #f9ecea;
+      color: var(--ink-error);
+    }
+
+    /* Attached Document Pill Shown Below Upload Button When Present */
+    .attached-file-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-upload);
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .attached-file-card.is-visible {
+      display: flex;
+    }
+
+    .attached-file-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      text-align: start;
+    }
+
+    .attached-file-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      direction: ltr;
+    }
+
+    html[dir="rtl"] .attached-file-name {
+      text-align: right;
+    }
+
+    .attached-file-size {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .attached-file-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-action-btn {
+      background-color: var(--bg-upload);
+      color: var(--ink-forest);
+      border: 1px solid rgba(91, 140, 123, 0.45);
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-action-btn.is-remove {
+      background-color: #f9ecea;
+      color: var(--ink-error);
+      border-color: rgba(201, 91, 78, 0.4);
+    }
+
+    /* =========================================================================
+       Bottom Primary Golden-Amber CTA ("متابعة" in #EBAA2A)
+    ========================================================================= */
+    .bottom-cta-container {
+      position: sticky;
+      bottom: 8px;
+      padding-top: 8px;
+      z-index: 15;
+    }
+
+    .primary-amber-btn {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-cta);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(235, 170, 42, 0.25);
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .primary-amber-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .primary-amber-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      width: calc(100% - 32px);
+      max-width: 378px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(20, 78, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Bottom Sheet Modals (Upload Sheet & Step 3/6 Summary Sheet)
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 36, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 410px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-control);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(20, 78, 58, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-control);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .step-chip {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      background-color: var(--bg-badge);
+      border-radius: 999px;
+      padding: 3px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .summary-k {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .summary-v {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+      line-height: 1.4;
+    }
+
+    .sheet-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-mint-solid {
+      width: 100%;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-mint-solid:hover {
+      background-color: #0e3c2c;
+    }
+
+    .btn-sheet-cancel {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sheet-cancel:hover {
+      background-color: #ebe4d5;
+    }
+  </style>
+</head>
+<body>
+  <main class="onboarding-step3-frame" id="providerOnboardingStep3">
+    <div class="step3-top-section">
+      <!-- Top Header: Right -> Circular "<" back button; Center -> "الخطوة 3/6"; Left -> "English" pill -->
+      <header class="top-header">
+        <button type="button" class="back-circle-btn" id="backBtn" aria-label="رجوع">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <span class="step-counter-text" id="stepCounterText">الخطوة 3/6</span>
+
+        <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+      </header>
+
+      <!-- 6-Segment Step Progress Bar: First 3 Segments Active in #144E3A -->
+      <div class="progress-bar-6" aria-hidden="true">
+        <span class="progress-segment is-active"></span>
+        <span class="progress-segment is-active"></span>
+        <span class="progress-segment is-active"></span>
+        <span class="progress-segment"></span>
+        <span class="progress-segment"></span>
+        <span class="progress-segment"></span>
+      </div>
+
+      <!-- Main Heading & Subtitle -->
+      <div class="heading-wrap">
+        <h1 class="screen-title" id="screenTitle">الرخصة التجارية</h1>
+        <p class="screen-subtitle" id="screenSubtitle">كل مزود في بيتنا مختص ومرخّص.</p>
+      </div>
+
+      <!-- Commercial License Form -->
+      <form class="license-form" id="commercialLicenseForm" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="licenseNameInput" id="lblLicenseName">اسم الرخصة التجارية</label>
+          <input
+            type="text"
+            class="input-box"
+            id="licenseNameInput"
+            placeholder="كما هو مكتوب في الرخصة"
+          />
+          <span class="field-error" id="licenseNameError"></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="licenseNumberInput" id="lblLicenseNumber">رقم الرخصة</label>
+          <input
+            type="text"
+            inputmode="numeric"
+            class="input-box"
+            id="licenseNumberInput"
+            placeholder="123456"
+          />
+          <span class="field-error" id="licenseNumberError"></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="issuingCityInput" id="lblIssuingCity">مدينة الإصدار</label>
+          <input
+            type="text"
+            class="input-box"
+            id="issuingCityInput"
+            placeholder="دبي"
+          />
+          <div class="city-chips-row" id="cityChipsRow" aria-label="اختيار سريع لمدينة الإصدار"></div>
+          <span class="field-error" id="issuingCityError"></span>
+        </div>
+
+        <!-- Hidden Native File Input for Real File Selection -->
+        <input
+          type="file"
+          id="licenseFileInput"
+          accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+          style="display: none;"
+        />
+
+        <!-- Upload Trigger Button ("رفع نسخة من الرخصة") -->
+        <button type="button" class="upload-drop-btn" id="openUploadSheetBtn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span id="uploadBtnText">رفع نسخة من الرخصة</span>
+        </button>
+
+        <!-- Attached File Info Card -->
+        <div class="attached-file-card" id="attachedFileCard">
+          <div class="attached-file-meta">
+            <span class="attached-file-name" id="attachedFileName"></span>
+            <span class="attached-file-size" id="attachedFileSize"></span>
+          </div>
+          <div class="attached-file-actions">
+            <button type="button" class="mini-action-btn" id="replaceFileBtn"></button>
+            <button type="button" class="mini-action-btn is-remove" id="removeFileBtn"></button>
+          </div>
+        </div>
+
+        <span class="field-error" id="licenseFileError"></span>
+      </form>
+    </div>
+
+    <!-- Bottom Primary Golden-Amber CTA ("متابعة") -->
+    <div class="bottom-cta-container">
+      <button type="button" class="primary-amber-btn" id="continueBtn">متابعة</button>
+    </div>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Upload License Document Modal Sheet -->
+  <div class="sheet-backdrop" id="uploadSheet" role="dialog" aria-modal="true" aria-labelledby="uploadSheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-top-bar">
+        <h2 class="sheet-heading" id="uploadSheetTitle"></h2>
+        <span class="step-chip" id="uploadSheetChip"></span>
+      </div>
+      <p class="sheet-sub" id="uploadSheetDesc"></p>
+
+      <div class="sheet-btns">
+        <button type="button" class="btn-mint-solid" id="chooseDeviceFileBtn"></button>
+        <button type="button" class="primary-amber-btn" id="attachSampleLicenseBtn"></button>
+        <button type="button" class="btn-sheet-cancel" id="closeUploadSheetBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3/6 Summary Modal Sheet -->
+  <div class="sheet-backdrop" id="summarySheet" role="dialog" aria-modal="true" aria-labelledby="summarySheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-top-bar">
+        <h2 class="sheet-heading" id="summarySheetTitle"></h2>
+        <span class="step-chip" id="summarySheetChip"></span>
+      </div>
+      <p class="sheet-sub" id="summarySheetDesc"></p>
+
+      <div class="summary-box" id="summaryBoxList"></div>
+
+      <div class="sheet-btns">
+        <button type="button" class="primary-amber-btn" id="proceedStep4Btn"></button>
+        <button type="button" class="btn-sheet-cancel" id="editLicenseBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UAE_CITIES = [
+      { id: "dubai", ar: "دبي", en: "Dubai" },
+      { id: "abudhabi", ar: "أبوظبي", en: "Abu Dhabi" },
+      { id: "sharjah", ar: "الشارقة", en: "Sharjah" },
+      { id: "ajman", ar: "عجمان", en: "Ajman" },
+      { id: "rak", ar: "رأس الخيمة", en: "Ras Al Khaimah" },
+      { id: "fujairah", ar: "الفجيرة", en: "Fujairah" },
+      { id: "uaq", ar: "أم القيوين", en: "Umm Al Quwain" }
+    ];
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        stepCounter: "الخطوة 3/6",
+        screenTitle: "الرخصة التجارية",
+        screenSubtitle: "كل مزود في بيتنا مختص ومرخّص.",
+        lblLicenseName: "اسم الرخصة التجارية",
+        licenseNamePlaceholder: "كما هو مكتوب في الرخصة",
+        lblLicenseNumber: "رقم الرخصة",
+        licenseNumberPlaceholder: "123456",
+        lblIssuingCity: "مدينة الإصدار",
+        issuingCityPlaceholder: "دبي",
+        uploadBtn: "رفع نسخة من الرخصة",
+        replaceBtn: "تغيير",
+        removeBtn: "إزالة",
+        continueBtn: "متابعة",
+        errLicenseName: "أدخل اسم الرخصة التجارية كما هو مكتوب في الرخصة.",
+        errLicenseNumber: "أدخل رقم الرخصة التجارية.",
+        errIssuingCity: "أدخل أو اختر مدينة الإصدار في الإمارات.",
+        errLicenseFile: "يرجى إرفاق نسخة من الرخصة التجارية (PDF أو صورة).",
+        validationToast: "يرجى إكمال بيانات الرخصة التجارية ورفع نسخة منها للمتابعة.",
+        backToast: "العودة إلى الخطوة 2/6",
+        uploadSheetTitle: "رفع نسخة الرخصة التجارية",
+        uploadSheetChip: "PDF / JPG / PNG",
+        uploadSheetDesc: "اختر ملف الرخصة التجارية من جهازك أو أرفق نموذج رخصة تجارية إماراتية للمعاينة.",
+        chooseDeviceBtn: "اختيار ملف من الجهاز (PDF / صورة)",
+        sampleLicenseBtn: "إرفاق نموذج رخصة تجارية (Dubai_Trade_License_123456.pdf)",
+        sampleFileName: "Dubai_Trade_License_123456.pdf",
+        sampleFileSize: "420 KB · نموذج رخصة تجارية",
+        fileAttachedToast: (name) => `تم إرفاق ملف الرخصة: ${name}`,
+        fileRemovedToast: "تمت إزالة نسخة الرخصة المرفقة.",
+        closeBtn: "إغلاق",
+        summarySheetTitle: "ملخص الرخصة التجارية",
+        summarySheetChip: "الخطوة 3/6",
+        summarySheetDesc: "تم التحقق من بيانات الرخصة التجارية ونسخة المستند المرفقة.",
+        lblSumName: "اسم الرخصة التجارية",
+        lblSumNumber: "رقم الرخصة",
+        lblSumCity: "مدينة الإصدار",
+        lblSumDoc: "نسخة الرخصة",
+        proceedStep4Btn: "الانتقال إلى الخطوة 4/6",
+        editLicenseBtn: "تعديل البيانات",
+        proceedStep4Toast: "تم حفظ بيانات الرخصة التجارية — جاهز للانتقال إلى الخطوة 4/6."
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        stepCounter: "Step 3/6",
+        screenTitle: "Commercial License",
+        screenSubtitle: "Every provider on Baytna is specialized and licensed.",
+        lblLicenseName: "Trade License Name",
+        licenseNamePlaceholder: "As written on the license",
+        lblLicenseNumber: "License Number",
+        licenseNumberPlaceholder: "123456",
+        lblIssuingCity: "Issuing City",
+        issuingCityPlaceholder: "Dubai",
+        uploadBtn: "Upload License Copy",
+        replaceBtn: "Replace",
+        removeBtn: "Remove",
+        continueBtn: "Continue",
+        errLicenseName: "Enter the trade license name exactly as shown on the license.",
+        errLicenseNumber: "Enter the trade license number.",
+        errIssuingCity: "Enter or select the UAE issuing city.",
+        errLicenseFile: "Please attach a copy of your commercial license (PDF or image).",
+        validationToast: "Please complete the license fields and attach a license copy to continue.",
+        backToast: "Returning to Step 2/6",
+        uploadSheetTitle: "Upload Commercial License",
+        uploadSheetChip: "PDF / JPG / PNG",
+        uploadSheetDesc: "Pick a license file from your device or attach a sample UAE trade license for preview.",
+        chooseDeviceBtn: "Choose File from Device (PDF / Image)",
+        sampleLicenseBtn: "Attach Sample License (Dubai_Trade_License_123456.pdf)",
+        sampleFileName: "Dubai_Trade_License_123456.pdf",
+        sampleFileSize: "420 KB · Sample Trade License",
+        fileAttachedToast: (name) => `Attached license file: ${name}`,
+        fileRemovedToast: "Removed attached license copy.",
+        closeBtn: "Close",
+        summarySheetTitle: "Commercial License Summary",
+        summarySheetChip: "Step 3/6",
+        summarySheetDesc: "Commercial license details and document copy ready for Step 4/6.",
+        lblSumName: "Trade License Name",
+        lblSumNumber: "License Number",
+        lblSumCity: "Issuing City",
+        lblSumDoc: "License Copy",
+        proceedStep4Btn: "Proceed to Step 4/6",
+        editLicenseBtn: "Edit Details",
+        proceedStep4Toast: "Commercial license saved — ready for Step 4/6."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      licenseName: "",
+      licenseNumber: "",
+      issuingCity: "",
+      attachedFile: null // { name: string, sizeLabel: string }
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2600);
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes && bytes !== 0) return "";
+      if (bytes < 1024) return `${bytes} B`;
+      const kb = Math.round(bytes / 1024);
+      if (kb < 1024) return `${kb} KB`;
+      return `${(kb / 1024).toFixed(1)} MB`;
+    }
+
+    function clearError(inputId, errorId) {
+      const inp = document.getElementById(inputId);
+      if (inp) inp.classList.remove("is-invalid");
+      const err = document.getElementById(errorId);
+      if (err) {
+        err.textContent = "";
+        err.classList.remove("is-visible");
+      }
+    }
+
+    function renderCityChips() {
+      const row = document.getElementById("cityChipsRow");
+      const isAr = state.lang === "ar";
+      const currentVal = document.getElementById("issuingCityInput").value.trim().toLowerCase();
+      row.innerHTML = "";
+
+      UAE_CITIES.forEach((city) => {
+        const label = isAr ? city.ar : city.en;
+        const isSelected =
+          currentVal === city.ar.toLowerCase() || currentVal === city.en.toLowerCase();
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "city-chip-btn" + (isSelected ? " is-selected" : "");
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          const inp = document.getElementById("issuingCityInput");
+          inp.value = label;
+          state.issuingCity = label;
+          clearError("issuingCityInput", "issuingCityError");
+          renderCityChips();
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function renderAttachedFileCard() {
+      const c = COPY[state.lang];
+      const card = document.getElementById("attachedFileCard");
+      const uploadBtn = document.getElementById("uploadBtnText");
+
+      document.getElementById("replaceFileBtn").textContent = c.replaceBtn;
+      document.getElementById("removeFileBtn").textContent = c.removeBtn;
+
+      if (state.attachedFile) {
+        card.classList.add("is-visible");
+        document.getElementById("attachedFileName").textContent = state.attachedFile.name;
+        document.getElementById("attachedFileSize").textContent = state.attachedFile.sizeLabel;
+        uploadBtn.textContent = c.uploadBtn;
+      } else {
+        card.classList.remove("is-visible");
+        uploadBtn.textContent = c.uploadBtn;
+      }
+    }
+
+    function attachLicenseFile(fileObj) {
+      if (!fileObj) return;
+      state.attachedFile = fileObj;
+      document.getElementById("openUploadSheetBtn").classList.remove("is-invalid");
+      clearError("licenseFileInput", "licenseFileError");
+      renderAttachedFileCard();
+      showToast(COPY[state.lang].fileAttachedToast(fileObj.name));
+    }
+
+    function openUploadSheet() {
+      const c = COPY[state.lang];
+      document.getElementById("uploadSheetTitle").textContent = c.uploadSheetTitle;
+      document.getElementById("uploadSheetChip").textContent = c.uploadSheetChip;
+      document.getElementById("uploadSheetDesc").textContent = c.uploadSheetDesc;
+      document.getElementById("chooseDeviceFileBtn").textContent = c.chooseDeviceBtn;
+      document.getElementById("attachSampleLicenseBtn").textContent = c.sampleLicenseBtn;
+      document.getElementById("closeUploadSheetBtn").textContent = c.closeBtn;
+      document.getElementById("uploadSheet").classList.add("is-open");
+    }
+
+    function closeUploadSheet() {
+      document.getElementById("uploadSheet").classList.remove("is-open");
+    }
+
+    function validateLicenseForm() {
+      const c = COPY[state.lang];
+      const nameInp = document.getElementById("licenseNameInput");
+      const numInp = document.getElementById("licenseNumberInput");
+      const cityInp = document.getElementById("issuingCityInput");
+      const uploadBtn = document.getElementById("openUploadSheetBtn");
+
+      const nameErr = document.getElementById("licenseNameError");
+      const numErr = document.getElementById("licenseNumberError");
+      const cityErr = document.getElementById("issuingCityError");
+      const fileErr = document.getElementById("licenseFileError");
+
+      const nameVal = nameInp.value.trim();
+      const numVal = numInp.value.trim();
+      const cityVal = cityInp.value.trim();
+
+      let valid = true;
+
+      if (!nameVal) {
+        nameInp.classList.add("is-invalid");
+        nameErr.textContent = c.errLicenseName;
+        nameErr.classList.add("is-visible");
+        valid = false;
+      } else {
+        nameInp.classList.remove("is-invalid");
+        nameErr.textContent = "";
+        nameErr.classList.remove("is-visible");
+      }
+
+      if (!numVal) {
+        numInp.classList.add("is-invalid");
+        numErr.textContent = c.errLicenseNumber;
+        numErr.classList.add("is-visible");
+        valid = false;
+      } else {
+        numInp.classList.remove("is-invalid");
+        numErr.textContent = "";
+        numErr.classList.remove("is-visible");
+      }
+
+      if (!cityVal) {
+        cityInp.classList.add("is-invalid");
+        cityErr.textContent = c.errIssuingCity;
+        cityErr.classList.add("is-visible");
+        valid = false;
+      } else {
+        cityInp.classList.remove("is-invalid");
+        cityErr.textContent = "";
+        cityErr.classList.remove("is-visible");
+      }
+
+      if (!state.attachedFile) {
+        uploadBtn.classList.add("is-invalid");
+        fileErr.textContent = c.errLicenseFile;
+        fileErr.classList.add("is-visible");
+        valid = false;
+      } else {
+        uploadBtn.classList.remove("is-invalid");
+        fileErr.textContent = "";
+        fileErr.classList.remove("is-visible");
+      }
+
+      return {
+        valid,
+        licenseName: nameVal,
+        licenseNumber: numVal,
+        issuingCity: cityVal,
+        fileName: state.attachedFile ? state.attachedFile.name : ""
+      };
+    }
+
+    function openSummarySheet(data) {
+      const c = COPY[state.lang];
+      document.getElementById("summarySheetTitle").textContent = c.summarySheetTitle;
+      document.getElementById("summarySheetChip").textContent = c.summarySheetChip;
+      document.getElementById("summarySheetDesc").textContent = c.summarySheetDesc;
+      document.getElementById("proceedStep4Btn").textContent = c.proceedStep4Btn;
+      document.getElementById("editLicenseBtn").textContent = c.editLicenseBtn;
+
+      document.getElementById("summaryBoxList").innerHTML = `
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSumName}</span>
+          <span class="summary-v">${data.licenseName}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSumNumber}</span>
+          <span class="summary-v" style="direction:ltr;">${data.licenseNumber}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSumCity}</span>
+          <span class="summary-v">${data.issuingCity}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSumDoc}</span>
+          <span class="summary-v" style="direction:ltr;">${data.fileName}</span>
+        </div>
+      `;
+
+      document.getElementById("summarySheet").classList.add("is-open");
+    }
+
+    function closeSummarySheet() {
+      document.getElementById("summarySheet").classList.remove("is-open");
+    }
+
+    function renderStep3Screen() {
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("stepCounterText").textContent = c.stepCounter;
+      document.getElementById("screenTitle").textContent = c.screenTitle;
+      document.getElementById("screenSubtitle").textContent = c.screenSubtitle;
+
+      document.getElementById("lblLicenseName").textContent = c.lblLicenseName;
+      const nameInp = document.getElementById("licenseNameInput");
+      nameInp.placeholder = c.licenseNamePlaceholder;
+      nameInp.style.textAlign = isAr ? "right" : "left";
+
+      document.getElementById("lblLicenseNumber").textContent = c.lblLicenseNumber;
+      const numInp = document.getElementById("licenseNumberInput");
+      numInp.placeholder = c.licenseNumberPlaceholder;
+      numInp.style.textAlign = isAr ? "right" : "left";
+
+      document.getElementById("lblIssuingCity").textContent = c.lblIssuingCity;
+      const cityInp = document.getElementById("issuingCityInput");
+      cityInp.placeholder = c.issuingCityPlaceholder;
+      cityInp.style.textAlign = isAr ? "right" : "left";
+
+      document.getElementById("continueBtn").textContent = c.continueBtn;
+
+      renderCityChips();
+      renderAttachedFileCard();
+    }
+
+    // Event Listeners
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.licenseName = document.getElementById("licenseNameInput").value;
+      state.licenseNumber = document.getElementById("licenseNumberInput").value;
+      state.issuingCity = document.getElementById("issuingCityInput").value;
+
+      state.lang = state.lang === "ar" ? "en" : "ar";
+
+      clearError("licenseNameInput", "licenseNameError");
+      clearError("licenseNumberInput", "licenseNumberError");
+      clearError("issuingCityInput", "issuingCityError");
+      clearError("licenseFileInput", "licenseFileError");
+      document.getElementById("openUploadSheetBtn").classList.remove("is-invalid");
+
+      renderStep3Screen();
+
+      document.getElementById("licenseNameInput").value = state.licenseName;
+      document.getElementById("licenseNumberInput").value = state.licenseNumber;
+      document.getElementById("issuingCityInput").value = state.issuingCity;
+      renderCityChips();
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    document.getElementById("licenseNameInput").addEventListener("input", (e) => {
+      state.licenseName = e.target.value;
+      clearError("licenseNameInput", "licenseNameError");
+    });
+
+    document.getElementById("licenseNumberInput").addEventListener("input", (e) => {
+      state.licenseNumber = e.target.value;
+      clearError("licenseNumberInput", "licenseNumberError");
+    });
+
+    document.getElementById("issuingCityInput").addEventListener("input", (e) => {
+      state.issuingCity = e.target.value;
+      clearError("issuingCityInput", "issuingCityError");
+      renderCityChips();
+    });
+
+    document.getElementById("openUploadSheetBtn").addEventListener("click", openUploadSheet);
+    document.getElementById("replaceFileBtn").addEventListener("click", openUploadSheet);
+    document.getElementById("closeUploadSheetBtn").addEventListener("click", closeUploadSheet);
+
+    document.getElementById("chooseDeviceFileBtn").addEventListener("click", () => {
+      closeUploadSheet();
+      document.getElementById("licenseFileInput").click();
+    });
+
+    document.getElementById("licenseFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) {
+        attachLicenseFile({
+          name: file.name,
+          sizeLabel: formatFileSize(file.size)
+        });
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("attachSampleLicenseBtn").addEventListener("click", () => {
+      const c = COPY[state.lang];
+      closeUploadSheet();
+      attachLicenseFile({
+        name: c.sampleFileName,
+        sizeLabel: c.sampleFileSize
+      });
+    });
+
+    document.getElementById("removeFileBtn").addEventListener("click", () => {
+      state.attachedFile = null;
+      renderAttachedFileCard();
+      showToast(COPY[state.lang].fileRemovedToast);
+    });
+
+    document.getElementById("continueBtn").addEventListener("click", () => {
+      const res = validateLicenseForm();
+      if (!res.valid) {
+        showToast(COPY[state.lang].validationToast);
+        return;
+      }
+      state.licenseName = res.licenseName;
+      state.licenseNumber = res.licenseNumber;
+      state.issuingCity = res.issuingCity;
+      openSummarySheet(res);
+    });
+
+    document.getElementById("editLicenseBtn").addEventListener("click", closeSummarySheet);
+
+    document.getElementById("proceedStep4Btn").addEventListener("click", () => {
+      closeSummarySheet();
+      showToast(COPY[state.lang].proceedStep4Toast);
+    });
+
+    ["uploadSheet", "summarySheet"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) {
+          if (id === "uploadSheet") closeUploadSheet();
+          else closeSummarySheet();
+        }
+      });
+    });
+
+    renderStep3Screen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

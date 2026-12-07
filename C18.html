@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>حسابي — My Account</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Arabic & English Fonts (Cairo, Tajawal, Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Custom theme variables and typography rules */
+    :root {
+      --bg-cream: #F4F0E5;
+      --card-white: #FAF8F3;
+      --card-surface: #FFFFFF;
+      --olive-border: #7A7C59;
+      --forest-green: #124A3E;
+      --sage-pill: #E2EAE5;
+      --muted-gray: #787A75;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+      background-color: #EAE4D7;
+      color: #1A2421;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Smooth transitions for drawers, modals, and toasts */
+    .drawer-backdrop {
+      background-color: rgba(18, 74, 62, 0.28);
+      backdrop-filter: blur(3px);
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    /* Custom subtle scrollbar inside drawers */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(18, 74, 62, 0.22);
+      border-radius: 9999px;
+    }
+
+    /* Pill button subtle press feedback */
+    .pill-btn {
+      border: 1.5px solid #8A8C6A;
+      background-color: #FAF8F3;
+      color: #124A3E;
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover {
+      background-color: #EFECE0;
+      border-color: #124A3E;
+    }
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Outlined full-width logout button */
+    .logout-btn {
+      border: 1.5px solid #8A8C6A;
+      background-color: #FAF8F3;
+      color: #18221F;
+      transition: all 0.2s ease;
+    }
+    .logout-btn:hover {
+      background-color: #FBF3F1;
+      border-color: #B44332;
+      color: #9E2F1E;
+    }
+    .logout-btn:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-stretch sm:items-center justify-center sm:p-4 md:p-6">
+  <!-- Mobile Frame Container (fills mobile screen cleanly, centered frame on desktop) -->
+  <div
+    id="app-shell"
+    class="relative w-full max-w-[430px] min-h-screen sm:min-h-[820px] sm:h-[88vh] sm:max-h-[900px] bg-[#F4F0E5] sm:rounded-[34px] sm:shadow-[0_24px_60px_-15px_rgba(18,74,62,0.28)] sm:border sm:border-[#D9D2C2] flex flex-col overflow-hidden"
+  >
+    <!-- Toast Notification Banner -->
+    <div
+      id="toast-banner"
+      class="pointer-events-none fixed sm:absolute top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px] opacity-0 -translate-y-3 transition-all duration-300"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="bg-[#124A3E] text-[#FAF8F3] px-4 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-3 text-sm font-medium">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#FAF8F3]/20 text-[#FAF8F3] shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span id="toast-message">تم التحديث بنجاح</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Main Content Area -->
+    <main id="main-scroll-area" class="flex-1 overflow-y-auto custom-scroll px-5 pt-6 pb-28">
+      <!-- ==================== TAB 1: ACCOUNT (حسابي) ==================== -->
+      <section id="view-account" class="space-y-6">
+        <!-- Top Row: Language Toggle Pill Button -->
+        <div class="flex items-center justify-start">
+          <button
+            id="top-lang-btn"
+            type="button"
+            onclick="toggleLanguage()"
+            class="pill-btn px-5 py-1.5 rounded-full text-sm font-bold tracking-wide cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#124A3E]/40"
+          >
+            English
+          </button>
+        </div>
+
+        <!-- User Header Section -->
+        <div class="flex items-center justify-between gap-4 pt-1">
+          <!-- Name & Masked Phone -->
+          <div class="flex flex-col justify-center min-w-0">
+            <h1
+              id="user-name"
+              class="text-[22px] font-extrabold text-[#17211E] leading-tight truncate"
+            >
+              أحمد محمد
+            </h1>
+            <p
+              id="user-phone"
+              dir="ltr"
+              class="text-xs font-medium text-[#7D7F7A] tracking-[0.14em] mt-1.5 text-start"
+            >
+              05X XXX XXXX
+            </p>
+          </div>
+
+          <!-- Deep Forest-Green Rounded Square Avatar Badge -->
+          <div
+            id="user-avatar"
+            aria-hidden="true"
+            class="w-[62px] h-[62px] rounded-[18px] bg-[#124A3E] text-[#FAF8F3] flex items-center justify-center text-[28px] font-bold shadow-sm shrink-0 select-none transition-transform duration-200 hover:scale-[1.03]"
+          >
+            أ
+          </div>
+        </div>
+
+        <!-- Logged-Out Notice Banner (Visible only when logged out in demo mode) -->
+        <div
+          id="logged-out-banner"
+          class="hidden bg-[#FAF8F3] border border-[#C88A7E] rounded-2xl p-4 shadow-sm"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p id="logged-out-title" class="text-sm font-bold text-[#8E2D1E]">
+                تم تسجيل الخروج من الحساب
+              </p>
+              <p id="logged-out-desc" class="text-xs text-[#6A6C67] mt-0.5">
+                أنت الآن في وضع المعاينة كزائر.
+              </p>
+            </div>
+            <button
+              id="log-back-in-btn"
+              type="button"
+              onclick="logBackIn()"
+              class="px-3.5 py-2 rounded-xl bg-[#124A3E] text-[#FAF8F3] text-xs font-bold hover:bg-[#0E3A30] transition cursor-pointer shrink-0"
+            >
+              إعادة تسجيل الدخول
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Grouped Menu Card (4 Interactive Rows) -->
+        <div
+          class="bg-[#FAF8F3] border border-[#E7E2D5] rounded-[24px] overflow-hidden shadow-[0_2px_12px_rgba(18,74,62,0.03)]"
+        >
+          <!-- Row 1: عناويني / My Addresses -->
+          <button
+            type="button"
+            onclick="openDrawer('addresses')"
+            class="w-full flex items-center justify-between gap-3 px-5 py-4 text-start hover:bg-[#F3EFE3] active:bg-[#ECE7D8] transition cursor-pointer group"
+          >
+            <span id="menu-addresses-label" class="text-[15px] font-bold text-[#1A2421]">
+              عناويني
+            </span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span
+                id="default-address-badge"
+                class="text-[11px] font-semibold text-[#124A3E] bg-[#E3ECE7] px-2.5 py-0.5 rounded-full max-w-[130px] truncate"
+              >
+                المنزل
+              </span>
+              <!-- Location Pin Icon -->
+              <svg
+                class="w-5 h-5 text-[#124A3E] transition-transform duration-200 group-hover:scale-110"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 21s7-6.35 7-12a7 7 0 10-14 0c0 5.65 7 12 7 12z"
+                />
+                <circle cx="12" cy="9" r="2.5" />
+              </svg>
+            </div>
+          </button>
+
+          <div class="h-[1px] bg-[#ECE7DA] mx-4"></div>
+
+          <!-- Row 2: طرق الدفع / Payment Methods -->
+          <button
+            type="button"
+            onclick="openDrawer('payments')"
+            class="w-full flex items-center justify-between gap-3 px-5 py-4 text-start hover:bg-[#F3EFE3] active:bg-[#ECE7D8] transition cursor-pointer group"
+          >
+            <span id="menu-payments-label" class="text-[15px] font-bold text-[#1A2421]">
+              طرق الدفع
+            </span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span
+                id="default-card-badge"
+                dir="ltr"
+                class="text-[11px] font-semibold text-[#6E716C]"
+              >
+                •••• 4829
+              </span>
+              <!-- Card Icon -->
+              <svg
+                class="w-5 h-5 text-[#124A3E] transition-transform duration-200 group-hover:scale-110"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                viewBox="0 0 24 24"
+              >
+                <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+                <path stroke-linecap="round" d="M2.5 10h19" />
+                <path stroke-linecap="round" d="M6.5 15h4" />
+              </svg>
+            </div>
+          </button>
+
+          <div class="h-[1px] bg-[#ECE7DA] mx-4"></div>
+
+          <!-- Row 3: اللغة / Language (with inner pill toggle) -->
+          <div
+            onclick="toggleLanguage()"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLanguage();}"
+            class="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-start hover:bg-[#F3EFE3] active:bg-[#ECE7D8] transition cursor-pointer group select-none"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <button
+                id="row-lang-pill"
+                type="button"
+                onclick="event.stopPropagation(); toggleLanguage();"
+                class="pill-btn px-5 py-1 rounded-full text-xs font-bold cursor-pointer shrink-0"
+              >
+                English
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span id="menu-language-label" class="text-[15px] font-bold text-[#1A2421]">
+                اللغة
+              </span>
+              <!-- Globe Icon -->
+              <svg
+                class="w-5 h-5 text-[#124A3E] transition-transform duration-200 group-hover:rotate-12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M2.8 12h18.4" />
+                <path
+                  d="M12 2.5a14.5 14.5 0 010 19M12 2.5a14.5 14.5 0 000 19"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="h-[1px] bg-[#ECE7DA] mx-4"></div>
+
+          <!-- Row 4: المساعدة / Help -->
+          <button
+            type="button"
+            onclick="openDrawer('help')"
+            class="w-full flex items-center justify-between gap-3 px-5 py-4 text-start hover:bg-[#F3EFE3] active:bg-[#ECE7D8] transition cursor-pointer group"
+          >
+            <span id="menu-help-label" class="text-[15px] font-bold text-[#1A2421]">
+              المساعدة
+            </span>
+            <!-- Help Question Circle Icon -->
+            <svg
+              class="w-5 h-5 text-[#124A3E] transition-transform duration-200 group-hover:scale-110 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="12" r="9.5" />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9.6 9.2a2.5 2.5 0 014.8.9c0 1.8-2.4 2.3-2.4 4.1"
+              />
+              <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Full-Width Outlined Log Out Button -->
+        <button
+          id="logout-trigger-btn"
+          type="button"
+          onclick="openLogoutModal()"
+          class="logout-btn w-full py-3.5 px-5 rounded-[18px] flex items-center justify-center gap-2.5 text-[15px] font-bold cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#124A3E]/30"
+        >
+          <span id="logout-btn-label">تسجيل الخروج</span>
+          <!-- Log Out Icon -->
+          <svg
+            id="logout-icon"
+            class="w-5 h-5 text-[#18221F] rtl:rotate-180"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 16l4-4m0 0l-4-4m4 4H9"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 4H6.5A2.5 2.5 0 004 6.5v11A2.5 2.5 0 006.5 20H12"
+            />
+          </svg>
+        </button>
+      </section>
+
+      <!-- ==================== TAB 2: MY BOOKINGS (حجوزاتي) ==================== -->
+      <section id="view-bookings" class="hidden space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 id="bookings-heading" class="text-xl font-extrabold text-[#17211E]">
+              حجوزاتي
+            </h2>
+            <p id="bookings-sub" class="text-xs text-[#737570] mt-0.5">
+              إدارة المواعيد والحجوزات القادمة والسابقة
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="switchTab('account')"
+            class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+          >
+            <span id="back-to-account-1">حسابي</span>
+          </button>
+        </div>
+
+        <div id="bookings-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== TAB 3: HOME (الرئيسية) ==================== -->
+      <section id="view-home" class="hidden space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 id="home-heading" class="text-xl font-extrabold text-[#17211E]">
+              الرئيسية
+            </h2>
+            <p id="home-sub" class="text-xs text-[#737570] mt-0.5">
+              أهلاً بك مجدداً في تجربتك اليومية
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="switchTab('account')"
+            class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+          >
+            <span id="back-to-account-2">حسابي</span>
+          </button>
+        </div>
+
+        <!-- Feature Highlight Card -->
+        <div class="bg-[#124A3E] text-[#FAF8F3] rounded-[24px] p-5 shadow-sm space-y-2">
+          <span
+            id="home-badge"
+            class="inline-block text-[11px] font-bold bg-[#FAF8F3]/15 px-3 py-1 rounded-full"
+          >
+            عضوية مميزة
+          </span>
+          <h3 id="home-card-title" class="text-lg font-extrabold pt-1">
+            احجز جلستك القادمة بكل سهولة
+          </h3>
+          <p id="home-card-desc" class="text-xs text-[#DCE7E3] leading-relaxed">
+            استعرض الخدمات المتاحة في منطقتك وادر عناوينك وطرق الدفع من صفحة حسابك في أي وقت.
+          </p>
+          <div class="pt-2">
+            <button
+              type="button"
+              onclick="switchTab('bookings')"
+              class="bg-[#FAF8F3] text-[#124A3E] text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#EFECE0] transition cursor-pointer"
+            >
+              <span id="home-cta">عرض حجوزاتي</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Shortcuts -->
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="switchTab('account'); openDrawer('addresses');"
+            class="bg-[#FAF8F3] border border-[#E7E2D5] rounded-2xl p-4 text-start hover:bg-[#EFECE0] transition cursor-pointer"
+          >
+            <span class="block text-sm font-bold text-[#17211E]" id="home-quick-addr">عناويني</span>
+            <span class="block text-xs text-[#737570] mt-1" id="home-quick-addr-sub">تحديث موقع التوصيل</span>
+          </button>
+          <button
+            type="button"
+            onclick="switchTab('account'); openDrawer('payments');"
+            class="bg-[#FAF8F3] border border-[#E7E2D5] rounded-2xl p-4 text-start hover:bg-[#EFECE0] transition cursor-pointer"
+          >
+            <span class="block text-sm font-bold text-[#17211E]" id="home-quick-pay">طرق الدفع</span>
+            <span class="block text-xs text-[#737570] mt-1" id="home-quick-pay-sub">إدارة البطاقات</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FIXED / STICKY BOTTOM NAVIGATION BAR ==================== -->
+    <nav
+      aria-label="Bottom Navigation"
+      class="shrink-0 bg-[#FAF8F3] border-t border-[#ECE7DA] px-2 py-2.5 flex items-center justify-around z-20"
+    >
+      <!-- Tab 1: حسابي (My Account) -->
+      <button
+        id="nav-tab-account"
+        type="button"
+        onclick="switchTab('account')"
+        class="flex flex-col items-center justify-center gap-1 py-1 px-4 rounded-2xl transition cursor-pointer min-w-[84px]"
+      >
+        <div
+          id="nav-icon-wrap-account"
+          class="w-12 h-8 rounded-full bg-[#E2EAE5] text-[#124A3E] flex items-center justify-center transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <circle cx="12" cy="8.5" r="3.5" />
+            <path stroke-linecap="round" d="M5.5 19.5a6.5 6.5 0 0113 0" />
+          </svg>
+        </div>
+        <span id="nav-label-account" class="text-xs font-extrabold text-[#124A3E]">
+          حسابي
+        </span>
+      </button>
+
+      <!-- Tab 2: حجوزاتي (My Bookings) -->
+      <button
+        id="nav-tab-bookings"
+        type="button"
+        onclick="switchTab('bookings')"
+        class="flex flex-col items-center justify-center gap-1 py-1 px-4 rounded-2xl transition cursor-pointer min-w-[84px]"
+      >
+        <div
+          id="nav-icon-wrap-bookings"
+          class="w-12 h-8 rounded-full bg-transparent text-[#858782] flex items-center justify-center transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+            <path stroke-linecap="round" d="M3.5 9.5h17M8 3.5v3M16 3.5v3" />
+          </svg>
+        </div>
+        <span id="nav-label-bookings" class="text-xs font-semibold text-[#858782]">
+          حجوزاتي
+        </span>
+      </button>
+
+      <!-- Tab 3: الرئيسية (Home) -->
+      <button
+        id="nav-tab-home"
+        type="button"
+        onclick="switchTab('home')"
+        class="flex flex-col items-center justify-center gap-1 py-1 px-4 rounded-2xl transition cursor-pointer min-w-[84px]"
+      >
+        <div
+          id="nav-icon-wrap-home"
+          class="w-12 h-8 rounded-full bg-transparent text-[#858782] flex items-center justify-center transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3.5 10.5L12 3.5l8.5 7V20a1.5 1.5 0 01-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 013.5 20v-9.5z"
+            />
+          </svg>
+        </div>
+        <span id="nav-label-home" class="text-xs font-semibold text-[#858782]">
+          الرئيسية
+        </span>
+      </button>
+    </nav>
+
+    <!-- ==================== INTERACTIVE DRAWER OVERLAY ==================== -->
+    <div
+      id="drawer-backdrop"
+      onclick="closeDrawer()"
+      class="hidden fixed sm:absolute inset-0 z-40 drawer-backdrop opacity-0 flex items-end justify-center"
+    >
+      <div
+        id="drawer-panel"
+        onclick="event.stopPropagation()"
+        class="drawer-panel w-full max-h-[84%] bg-[#FAF8F3] rounded-t-[28px] border-t border-[#E2DCCB] shadow-2xl flex flex-col translate-y-full"
+      >
+        <!-- Drawer Handle & Header -->
+        <div class="px-5 pt-3 pb-4 border-b border-[#ECE7DA] flex items-center justify-between shrink-0">
+          <div class="flex flex-col">
+            <div class="w-10 h-1 bg-[#D6D0C0] rounded-full self-center sm:self-start mb-2.5"></div>
+            <h3 id="drawer-title" class="text-lg font-extrabold text-[#17211E]">العنوان</h3>
+          </div>
+          <button
+            type="button"
+            onclick="closeDrawer()"
+            aria-label="Close"
+            class="w-9 h-9 rounded-full bg-[#F4F0E5] text-[#124A3E] flex items-center justify-center hover:bg-[#E7E1D2] transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Drawer Dynamic Body -->
+        <div id="drawer-content" class="p-5 overflow-y-auto custom-scroll space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- ==================== LOG OUT CONFIRMATION MODAL ==================== -->
+    <div
+      id="logout-modal"
+      onclick="closeLogoutModal()"
+      class="hidden fixed sm:absolute inset-0 z-50 drawer-backdrop flex items-center justify-center p-5"
+    >
+      <div
+        onclick="event.stopPropagation()"
+        class="w-full max-w-[350px] bg-[#FAF8F3] border border-[#E2DCCB] rounded-[26px] p-6 shadow-2xl text-center space-y-4"
+      >
+        <div class="w-12 h-12 rounded-2xl bg-[#F8EAE6] text-[#A63826] flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 16l4-4m0 0l-4-4m4 4H9"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 4H6.5A2.5 2.5 0 004 6.5v11A2.5 2.5 0 006.5 20H12"
+            />
+          </svg>
+        </div>
+
+        <div class="space-y-1">
+          <h3 id="logout-modal-title" class="text-lg font-extrabold text-[#17211E]">
+            تسجيل الخروج
+          </h3>
+          <p id="logout-modal-desc" class="text-sm text-[#6F726D]">
+            هل أنت متأكد أنك تريد تسجيل الخروج من حسابك؟
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button
+            type="button"
+            onclick="closeLogoutModal()"
+            class="flex-1 py-2.5 px-4 rounded-xl border border-[#C9C4B4] bg-[#F4F0E5] text-[#17211E] text-sm font-bold hover:bg-[#EAE4D5] transition cursor-pointer"
+          >
+            <span id="logout-cancel-btn">إلغاء</span>
+          </button>
+          <button
+            type="button"
+            onclick="confirmLogout()"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-[#9E2F1E] text-white text-sm font-bold hover:bg-[#822415] transition cursor-pointer"
+          >
+            <span id="logout-confirm-btn">تأكيد الخروج</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Application State & Bilingual Data Store
+     */
+    const state = {
+      lang: 'ar', // 'ar' (RTL) | 'en' (LTR)
+      activeTab: 'account', // 'account' | 'bookings' | 'home'
+      isLoggedIn: true,
+      selectedAddressId: 'addr-1',
+      selectedCardId: 'card-1',
+      openFaqIndex: 0,
+      addresses: [
+        {
+          id: 'addr-1',
+          labelAr: 'المنزل',
+          labelEn: 'Home',
+          detailAr: 'حي المنهل، شارع الشيخ زايد، أبوظبي',
+          detailEn: 'Al Manhal District, Sheikh Zayed St, Abu Dhabi'
+        },
+        {
+          id: 'addr-2',
+          labelAr: 'العمل',
+          labelEn: 'Office',
+          detailAr: 'البطين، برج الأعمال، الطابق 12',
+          detailEn: 'Al Bateen, Business Tower, Floor 12'
+        }
+      ],
+      cards: [
+        {
+          id: 'card-1',
+          brand: 'Visa',
+          last4: '4829',
+          holder: 'AHMED MOHAMED',
+          expiry: '08/28'
+        },
+        {
+          id: 'card-2',
+          brand: 'Mastercard',
+          last4: '9104',
+          holder: 'AHMED MOHAMED',
+          expiry: '11/27'
+        }
+      ],
+      bookings: [
+        {
+          id: 'BK-1042',
+          titleAr: 'جلسة استشارة متكاملة',
+          titleEn: 'Full Consultation Session',
+          dateAr: 'الأربعاء، 9 ديسمبر 2026 • 4:00 م',
+          dateEn: 'Wed, Dec 9, 2026 • 4:00 PM',
+          statusAr: 'مؤكد',
+          statusEn: 'Confirmed',
+          priceAr: '180 د.إ',
+          priceEn: 'AED 180'
+        },
+        {
+          id: 'BK-0988',
+          titleAr: 'خدمة متابعة منزلية',
+          titleEn: 'Home Follow-up Service',
+          dateAr: 'الخميس، 26 نوفمبر 2026 • 11:30 ص',
+          dateEn: 'Thu, Nov 26, 2026 • 11:30 AM',
+          statusAr: 'مكتمل',
+          statusEn: 'Completed',
+          priceAr: '140 د.إ',
+          priceEn: 'AED 140'
+        }
+      ],
+      faqs: [
+        {
+          qAr: 'كيف يمكنني تغيير عنوان التوصيل الافتراضي؟',
+          qEn: 'How can I change my default delivery address?',
+          aAr: 'افتح قسم "عناويني" من صفحة الحساب، ثم اختر العنوان المطلوب أو أضف عنواناً جديداً ليتم اعتماده فوراً.',
+          aEn: 'Open "My Addresses" from your profile, then select your preferred address or add a new one to set it as active.'
+        },
+        {
+          qAr: 'هل بيانات بطاقات الدفع محفوظة بأمان؟',
+          qEn: 'Are my payment card details stored securely?',
+          aAr: 'نعم، يتم عرض آخر 4 أرقام فقط من البطاقة مع تشفير كامل لجميع المعاملات.',
+          aEn: 'Yes, only the last 4 digits are displayed with end-to-end encryption for all transactions.'
+        },
+        {
+          qAr: 'كيف أتواصل مع فريق الدعم الفني؟',
+          qEn: 'How can I contact the support team?',
+          aAr: 'يمكنك بدء محادثة فورية أو طلب معاودة اتصال من خيارات المساعدة السريعة أدناه.',
+          aEn: 'You can start an instant chat or request a callback from the quick support options below.'
+        }
+      ]
+    };
+
+    const i18n = {
+      ar: {
+        dir: 'rtl',
+        langAttr: 'ar',
+        pageTitle: 'حسابي — My Account',
+        topLangBtn: 'English',
+        rowLangPill: 'English',
+        userName: 'أحمد محمد',
+        avatarLetter: 'أ',
+        menuAddresses: 'عناويني',
+        menuPayments: 'طرق الدفع',
+        menuLanguage: 'اللغة',
+        menuHelp: 'المساعدة',
+        logoutBtn: 'تسجيل الخروج',
+        navAccount: 'حسابي',
+        navBookings: 'حجوزاتي',
+        navHome: 'الرئيسية',
+        logoutModalTitle: 'تسجيل الخروج',
+        logoutModalDesc: 'هل أنت متأكد أنك تريد تسجيل الخروج من حسابك؟',
+        logoutCancel: 'إلغاء',
+        logoutConfirm: 'تأكيد الخروج',
+        loggedOutTitle: 'تم تسجيل الخروج من الحساب',
+        loggedOutDesc: 'أنت الآن في وضع المعاينة كزائر.',
+        logBackInBtn: 'إعادة تسجيل الدخول',
+        toastLoggedOut: 'تم تسجيل الخروج بنجاح',
+        toastLoggedIn: 'مرحباً بعودتك، أحمد محمد',
+        toastLangSwitched: 'تم التبديل إلى اللغة العربية',
+        toastAddrSelected: 'تم تعيين العنوان الافتراضي',
+        toastAddrAdded: 'تمت إضافة العنوان الجديد',
+        toastCardSelected: 'تم اختيار بطاقة الدفع الافتراضية',
+        toastCardAdded: 'تمت إضافة البطاقة الجديدة',
+        toastSupportSent: 'تم إرسال طلب الدعم، سنتواصل معك قريباً',
+        bookingsHeading: 'حجوزاتي',
+        bookingsSub: 'إدارة المواعيد والحجوزات القادمة والسابقة',
+        homeHeading: 'الرئيسية',
+        homeSub: 'أهلاً بك مجدداً في تجربتك اليومية',
+        homeBadge: 'عضوية مميزة',
+        homeCardTitle: 'احجز جلستك القادمة بكل سهولة',
+        homeCardDesc: 'استعرض الخدمات المتاحة في منطقتك وادر عناوينك وطرق الدفع من صفحة حسابك في أي وقت.',
+        homeCta: 'عرض حجوزاتي',
+        homeQuickAddr: 'عناويني',
+        homeQuickAddrSub: 'تحديث موقع التوصيل',
+        homeQuickPay: 'طرق الدفع',
+        homeQuickPaySub: 'إدارة البطاقات'
+      },
+      en: {
+        dir: 'ltr',
+        langAttr: 'en',
+        pageTitle: 'My Account',
+        topLangBtn: 'العربية',
+        rowLangPill: 'العربية',
+        userName: 'Ahmed Mohamed',
+        avatarLetter: 'A',
+        menuAddresses: 'My Addresses',
+        menuPayments: 'Payment Methods',
+        menuLanguage: 'Language',
+        menuHelp: 'Help',
+        logoutBtn: 'Log Out',
+        navAccount: 'My Account',
+        navBookings: 'My Bookings',
+        navHome: 'Home',
+        logoutModalTitle: 'Log Out',
+        logoutModalDesc: 'Are you sure you want to log out of your account?',
+        logoutCancel: 'Cancel',
+        logoutConfirm: 'Log Out',
+        loggedOutTitle: 'You have logged out',
+        loggedOutDesc: 'You are currently viewing the profile in guest preview mode.',
+        logBackInBtn: 'Log back in',
+        toastLoggedOut: 'Logged out successfully',
+        toastLoggedIn: 'Welcome back, Ahmed Mohamed',
+        toastLangSwitched: 'Switched to English',
+        toastAddrSelected: 'Default address updated',
+        toastAddrAdded: 'New address added',
+        toastCardSelected: 'Default payment card updated',
+        toastCardAdded: 'New card added',
+        toastSupportSent: 'Support request sent. Our team will reach out soon.',
+        bookingsHeading: 'My Bookings',
+        bookingsSub: 'Manage your upcoming and past appointments',
+        homeHeading: 'Home',
+        homeSub: 'Welcome back to your daily experience',
+        homeBadge: 'Member Perks',
+        homeCardTitle: 'Book your next session effortlessly',
+        homeCardDesc: 'Explore services near you and manage your addresses and payment methods anytime from your account.',
+        homeCta: 'View My Bookings',
+        homeQuickAddr: 'My Addresses',
+        homeQuickAddrSub: 'Update delivery spot',
+        homeQuickPay: 'Payment Methods',
+        homeQuickPaySub: 'Manage cards'
+      }
+    };
+
+    let currentDrawerType = null;
+    let toastTimeout = null;
+
+    /**
+     * Toggles UI between Arabic (RTL) and English (LTR)
+     */
+    function toggleLanguage() {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      applyLanguage();
+      showToast(i18n[state.lang].toastLangSwitched);
+    }
+
+    /**
+     * Applies current language direction and labels across the UI
+     */
+    function applyLanguage() {
+      const t = i18n[state.lang];
+      document.documentElement.lang = t.langAttr;
+      document.documentElement.dir = t.dir;
+      document.title = t.pageTitle;
+
+      document.getElementById('top-lang-btn').textContent = t.topLangBtn;
+      document.getElementById('row-lang-pill').textContent = t.rowLangPill;
+      document.getElementById('user-name').textContent = state.isLoggedIn
+        ? t.userName
+        : state.lang === 'ar'
+          ? 'زائر'
+          : 'Guest User';
+      document.getElementById('user-avatar').textContent = state.isLoggedIn
+        ? t.avatarLetter
+        : state.lang === 'ar'
+          ? 'ز'
+          : 'G';
+
+      document.getElementById('menu-addresses-label').textContent = t.menuAddresses;
+      document.getElementById('menu-payments-label').textContent = t.menuPayments;
+      document.getElementById('menu-language-label').textContent = t.menuLanguage;
+      document.getElementById('menu-help-label').textContent = t.menuHelp;
+      document.getElementById('logout-btn-label').textContent = t.logoutBtn;
+
+      document.getElementById('nav-label-account').textContent = t.navAccount;
+      document.getElementById('nav-label-bookings').textContent = t.navBookings;
+      document.getElementById('nav-label-home').textContent = t.navHome;
+
+      document.getElementById('logout-modal-title').textContent = t.logoutModalTitle;
+      document.getElementById('logout-modal-desc').textContent = t.logoutModalDesc;
+      document.getElementById('logout-cancel-btn').textContent = t.logoutCancel;
+      document.getElementById('logout-confirm-btn').textContent = t.logoutConfirm;
+
+      document.getElementById('logged-out-title').textContent = t.loggedOutTitle;
+      document.getElementById('logged-out-desc').textContent = t.loggedOutDesc;
+      document.getElementById('log-back-in-btn').textContent = t.logBackInBtn;
+
+      document.getElementById('bookings-heading').textContent = t.bookingsHeading;
+      document.getElementById('bookings-sub').textContent = t.bookingsSub;
+      document.getElementById('back-to-account-1').textContent = t.navAccount;
+
+      document.getElementById('home-heading').textContent = t.homeHeading;
+      document.getElementById('home-sub').textContent = t.homeSub;
+      document.getElementById('back-to-account-2').textContent = t.navAccount;
+      document.getElementById('home-badge').textContent = t.homeBadge;
+      document.getElementById('home-card-title').textContent = t.homeCardTitle;
+      document.getElementById('home-card-desc').textContent = t.homeCardDesc;
+      document.getElementById('home-cta').textContent = t.homeCta;
+      document.getElementById('home-quick-addr').textContent = t.homeQuickAddr;
+      document.getElementById('home-quick-addr-sub').textContent = t.homeQuickAddrSub;
+      document.getElementById('home-quick-pay').textContent = t.homeQuickPay;
+      document.getElementById('home-quick-pay-sub').textContent = t.homeQuickPaySub;
+
+      updateInlineBadges();
+      renderBookings();
+
+      // Re-render open drawer if one is currently active
+      if (currentDrawerType) {
+        renderDrawerContent(currentDrawerType);
+      }
+    }
+
+    /**
+     * Updates small summary badges on menu rows
+     */
+    function updateInlineBadges() {
+      const activeAddr =
+        state.addresses.find((a) => a.id === state.selectedAddressId) || state.addresses[0];
+      const addrBadge = document.getElementById('default-address-badge');
+      if (addrBadge && activeAddr) {
+        addrBadge.textContent = state.lang === 'ar' ? activeAddr.labelAr : activeAddr.labelEn;
+      }
+
+      const activeCard =
+        state.cards.find((c) => c.id === state.selectedCardId) || state.cards[0];
+      const cardBadge = document.getElementById('default-card-badge');
+      if (cardBadge && activeCard) {
+        cardBadge.textContent = `•••• ${activeCard.last4}`;
+      }
+    }
+
+    /**
+     * Switches bottom navigation tabs
+     */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+
+      const views = {
+        account: document.getElementById('view-account'),
+        bookings: document.getElementById('view-bookings'),
+        home: document.getElementById('view-home')
+      };
+
+      Object.keys(views).forEach((key) => {
+        if (key === tabName) {
+          views[key].classList.remove('hidden');
+        } else {
+          views[key].classList.add('hidden');
+        }
+      });
+
+      const tabs = ['account', 'bookings', 'home'];
+      tabs.forEach((t) => {
+        const wrap = document.getElementById(`nav-icon-wrap-${t}`);
+        const label = document.getElementById(`nav-label-${t}`);
+        if (t === tabName) {
+          wrap.className =
+            'w-12 h-8 rounded-full bg-[#E2EAE5] text-[#124A3E] flex items-center justify-center transition-colors';
+          label.className = 'text-xs font-extrabold text-[#124A3E]';
+        } else {
+          wrap.className =
+            'w-12 h-8 rounded-full bg-transparent text-[#858782] flex items-center justify-center transition-colors';
+          label.className = 'text-xs font-semibold text-[#858782]';
+        }
+      });
+
+      if (tabName === 'bookings') {
+        renderBookings();
+      }
+
+      document.getElementById('main-scroll-area').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Renders bookings list in current language
+     */
+    function renderBookings() {
+      const container = document.getElementById('bookings-list');
+      if (!container) return;
+
+      container.innerHTML = state.bookings
+        .map((item) => {
+          const title = state.lang === 'ar' ? item.titleAr : item.titleEn;
+          const date = state.lang === 'ar' ? item.dateAr : item.dateEn;
+          const status = state.lang === 'ar' ? item.statusAr : item.statusEn;
+          const price = state.lang === 'ar' ? item.priceAr : item.priceEn;
+          const isConfirmed = item.id === 'BK-1042';
+
+          return `
+            <div class="bg-[#FAF8F3] border border-[#E7E2D5] rounded-2xl p-4 space-y-2.5 shadow-[0_2px_8px_rgba(18,74,62,0.03)]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#7A7C59]">#${item.id}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                  isConfirmed
+                    ? 'bg-[#E2EAE5] text-[#124A3E]'
+                    : 'bg-[#ECE7DA] text-[#5F625D]'
+                }">${status}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-extrabold text-[#17211E]">${title}</h4>
+                <span class="text-sm font-extrabold text-[#124A3E]">${price}</span>
+              </div>
+              <p class="text-xs text-[#737570]">${date}</p>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Opens bottom drawer for Addresses, Payments, or Help
+     */
+    function openDrawer(type) {
+      currentDrawerType = type;
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+
+      renderDrawerContent(type);
+
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-y-full');
+      });
+    }
+
+    /**
+     * Closes bottom drawer smoothly
+     */
+    function closeDrawer() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-y-full');
+
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+        currentDrawerType = null;
+      }, 280);
+    }
+
+    /**
+     * Populates drawer title and body based on selected menu option
+     */
+    function renderDrawerContent(type) {
+      const isAr = state.lang === 'ar';
+      const titleEl = document.getElementById('drawer-title');
+      const contentEl = document.getElementById('drawer-content');
+
+      if (type === 'addresses') {
+        titleEl.textContent = isAr ? 'عناويني' : 'My Addresses';
+
+        const listHtml = state.addresses
+          .map((addr) => {
+            const isDefault = addr.id === state.selectedAddressId;
+            const label = isAr ? addr.labelAr : addr.labelEn;
+            const detail = isAr ? addr.detailAr : addr.detailEn;
+
+            return `
+              <div
+                onclick="selectAddress('${addr.id}')"
+                class="p-3.5 rounded-2xl border transition cursor-pointer flex items-start justify-between gap-3 ${
+                  isDefault
+                    ? 'bg-[#EEF4F0] border-[#124A3E]'
+                    : 'bg-white border-[#E6E0D0] hover:bg-[#F7F4EC]'
+                }"
+              >
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-extrabold text-[#17211E]">${label}</span>
+                    ${
+                      isDefault
+                        ? `<span class="text-[11px] font-bold bg-[#124A3E] text-[#FAF8F3] px-2 py-0.5 rounded-full">${
+                            isAr ? 'افتراضي' : 'Default'
+                          }</span>`
+                        : ''
+                    }
+                  </div>
+                  <p class="text-xs text-[#6A6D68]">${detail}</p>
+                </div>
+                <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${
+                  isDefault ? 'border-[#124A3E]' : 'border-[#B8B4A6]'
+                }">
+                  ${
+                    isDefault
+                      ? '<span class="w-2.5 h-2.5 rounded-full bg-[#124A3E]"></span>'
+                      : ''
+                  }
+                </span>
+              </div>
+            `;
+          })
+          .join('');
+
+        contentEl.innerHTML = `
+          <div class="space-y-2.5">${listHtml}</div>
+
+          <form onsubmit="addNewAddress(event)" class="bg-[#F4F0E5] border border-[#E2DCCB] rounded-2xl p-4 space-y-3">
+            <h4 class="text-sm font-extrabold text-[#124A3E]">
+              ${isAr ? 'إضافة عنوان جديد' : 'Add New Address'}
+            </h4>
+            <div>
+              <label class="block text-xs font-bold text-[#4A4E49] mb-1">
+                ${isAr ? 'اسم العنوان (مثال: الاستوديو)' : 'Label (e.g., Studio)'}
+              </label>
+              <input
+                id="new-addr-label"
+                type="text"
+                required
+                placeholder="${isAr ? 'الاستوديو' : 'Studio'}"
+                class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D8D1C0] text-sm focus:outline-none focus:border-[#124A3E]"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#4A4E49] mb-1">
+                ${isAr ? 'تفاصيل العنوان' : 'Address Details'}
+              </label>
+              <input
+                id="new-addr-detail"
+                type="text"
+                required
+                placeholder="${isAr ? 'الكورنيش، أبوظبي' : 'Corniche Rd, Abu Dhabi'}"
+                class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D8D1C0] text-sm focus:outline-none focus:border-[#124A3E]"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full py-2.5 rounded-xl bg-[#124A3E] text-[#FAF8F3] text-sm font-bold hover:bg-[#0D382E] transition cursor-pointer"
+            >
+              ${isAr ? 'حفظ وتعيين كافتراضي' : 'Save & Set Default'}
+            </button>
+          </form>
+        `;
+      } else if (type === 'payments') {
+        titleEl.textContent = isAr ? 'طرق الدفع' : 'Payment Methods';
+
+        const cardsHtml = state.cards
+          .map((card) => {
+            const isDefault = card.id === state.selectedCardId;
+            return `
+              <div
+                onclick="selectCard('${card.id}')"
+                class="p-3.5 rounded-2xl border transition cursor-pointer flex items-center justify-between gap-3 ${
+                  isDefault
+                    ? 'bg-[#EEF4F0] border-[#124A3E]'
+                    : 'bg-white border-[#E6E0D0] hover:bg-[#F7F4EC]'
+                }"
+              >
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-extrabold text-[#17211E]">${card.brand}</span>
+                    <span dir="ltr" class="text-xs font-bold text-[#565954]">•••• ${card.last4}</span>
+                    ${
+                      isDefault
+                        ? `<span class="text-[11px] font-bold bg-[#124A3E] text-[#FAF8F3] px-2 py-0.5 rounded-full">${
+                            isAr ? 'افتراضي' : 'Default'
+                          }</span>`
+                        : ''
+                    }
+                  </div>
+                  <p dir="ltr" class="text-[11px] text-[#787A75] text-start">${card.holder} • ${card.expiry}</p>
+                </div>
+                <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                  isDefault ? 'border-[#124A3E]' : 'border-[#B8B4A6]'
+                }">
+                  ${
+                    isDefault
+                      ? '<span class="w-2.5 h-2.5 rounded-full bg-[#124A3E]"></span>'
+                      : ''
+                  }
+                </span>
+              </div>
+            `;
+          })
+          .join('');
+
+        contentEl.innerHTML = `
+          <div class="space-y-2.5">${cardsHtml}</div>
+
+          <form onsubmit="addNewCard(event)" class="bg-[#F4F0E5] border border-[#E2DCCB] rounded-2xl p-4 space-y-3">
+            <h4 class="text-sm font-extrabold text-[#124A3E]">
+              ${isAr ? 'إضافة بطاقة جديدة' : 'Add Mock Card'}
+            </h4>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-[#4A4E49] mb-1">
+                  ${isAr ? 'النوع' : 'Network'}
+                </label>
+                <select
+                  id="new-card-brand"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-[#D8D1C0] text-sm focus:outline-none focus:border-[#124A3E]"
+                >
+                  <option value="Visa">Visa</option>
+                  <option value="Mastercard">Mastercard</option>
+                  <option value="Apple Pay">Apple Pay</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#4A4E49] mb-1">
+                  ${isAr ? 'آخر 4 أرقام' : 'Last 4 Digits'}
+                </label>
+                <input
+                  id="new-card-last4"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="\\d{4}"
+                  maxlength="4"
+                  required
+                  placeholder="7391"
+                  dir="ltr"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-[#D8D1C0] text-sm focus:outline-none focus:border-[#124A3E]"
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="w-full py-2.5 rounded-xl bg-[#124A3E] text-[#FAF8F3] text-sm font-bold hover:bg-[#0D382E] transition cursor-pointer"
+            >
+              ${isAr ? 'إضافة البطاقة' : 'Save Card'}
+            </button>
+          </form>
+        `;
+      } else if (type === 'help') {
+        titleEl.textContent = isAr ? 'المساعدة والأسئلة الشائعة' : 'Help & FAQ';
+
+        const faqHtml = state.faqs
+          .map((item, idx) => {
+            const open = state.openFaqIndex === idx;
+            const q = isAr ? item.qAr : item.qEn;
+            const a = isAr ? item.aAr : item.aEn;
+
+            return `
+              <div class="border border-[#E6E0D0] rounded-2xl bg-white overflow-hidden">
+                <button
+                  type="button"
+                  onclick="toggleFaq(${idx})"
+                  class="w-full px-4 py-3 text-start flex items-center justify-between gap-2 text-sm font-bold text-[#17211E] hover:bg-[#F8F5EE] transition cursor-pointer"
+                >
+                  <span>${q}</span>
+                  <svg
+                    class="w-4 h-4 text-[#124A3E] shrink-0 transition-transform duration-200 ${
+                      open ? 'rotate-180' : ''
+                    }"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                ${
+                  open
+                    ? `<div class="px-4 pb-3.5 text-xs text-[#666964] leading-relaxed border-t border-[#F1EDE2] pt-2.5">${a}</div>`
+                    : ''
+                }
+              </div>
+            `;
+          })
+          .join('');
+
+        contentEl.innerHTML = `
+          <div class="space-y-2.5">${faqHtml}</div>
+
+          <div class="bg-[#EEF4F0] border border-[#C9DBD1] rounded-2xl p-4 space-y-2.5">
+            <h4 class="text-sm font-extrabold text-[#124A3E]">
+              ${isAr ? 'تحتاج مساعدة إضافية؟' : 'Need more help?'}
+            </h4>
+            <p class="text-xs text-[#4C5C56]">
+              ${
+                isAr
+                  ? 'فريق الدعم متواجد يومياً لمساعدتك في أي استفسار.'
+                  : 'Our support specialists are ready to assist you every day.'
+              }
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button
+                type="button"
+                onclick="triggerSupportAction('chat')"
+                class="py-2.5 px-3 rounded-xl bg-[#124A3E] text-[#FAF8F3] text-xs font-bold hover:bg-[#0D382E] transition cursor-pointer"
+              >
+                ${isAr ? 'محادثة فورية' : 'Live Chat'}
+              </button>
+              <button
+                type="button"
+                onclick="triggerSupportAction('call')"
+                class="py-2.5 px-3 rounded-xl bg-white border border-[#124A3E] text-[#124A3E] text-xs font-bold hover:bg-[#F4F0E5] transition cursor-pointer"
+              >
+                ${isAr ? 'طلب اتصال' : 'Request Call'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function selectAddress(id) {
+      state.selectedAddressId = id;
+      updateInlineBadges();
+      renderDrawerContent('addresses');
+      showToast(i18n[state.lang].toastAddrSelected);
+    }
+
+    function addNewAddress(event) {
+      event.preventDefault();
+      const labelInput = document.getElementById('new-addr-label');
+      const detailInput = document.getElementById('new-addr-detail');
+      const labelVal = labelInput.value.trim();
+      const detailVal = detailInput.value.trim();
+      if (!labelVal || !detailVal) return;
+
+      const newId = `addr-${Date.now()}`;
+      state.addresses.push({
+        id: newId,
+        labelAr: labelVal,
+        labelEn: labelVal,
+        detailAr: detailVal,
+        detailEn: detailVal
+      });
+      state.selectedAddressId = newId;
+      updateInlineBadges();
+      renderDrawerContent('addresses');
+      showToast(i18n[state.lang].toastAddrAdded);
+    }
+
+    function selectCard(id) {
+      state.selectedCardId = id;
+      updateInlineBadges();
+      renderDrawerContent('payments');
+      showToast(i18n[state.lang].toastCardSelected);
+    }
+
+    function addNewCard(event) {
+      event.preventDefault();
+      const brandVal = document.getElementById('new-card-brand').value;
+      const last4Val = document.getElementById('new-card-last4').value.trim();
+      if (!/^\d{4}$/.test(last4Val)) return;
+
+      const newId = `card-${Date.now()}`;
+      state.cards.push({
+        id: newId,
+        brand: brandVal,
+        last4: last4Val,
+        holder: 'AHMED MOHAMED',
+        expiry: '09/29'
+      });
+      state.selectedCardId = newId;
+      updateInlineBadges();
+      renderDrawerContent('payments');
+      showToast(i18n[state.lang].toastCardAdded);
+    }
+
+    function toggleFaq(index) {
+      state.openFaqIndex = state.openFaqIndex === index ? -1 : index;
+      renderDrawerContent('help');
+    }
+
+    function triggerSupportAction() {
+      showToast(i18n[state.lang].toastSupportSent);
+    }
+
+    /**
+     * Log Out Confirmation Modal Handlers
+     */
+    function openLogoutModal() {
+      document.getElementById('logout-modal').classList.remove('hidden');
+    }
+
+    function closeLogoutModal() {
+      document.getElementById('logout-modal').classList.add('hidden');
+    }
+
+    function confirmLogout() {
+      state.isLoggedIn = false;
+      closeLogoutModal();
+      document.getElementById('logged-out-banner').classList.remove('hidden');
+      applyLanguage();
+      showToast(i18n[state.lang].toastLoggedOut);
+    }
+
+    function logBackIn() {
+      state.isLoggedIn = true;
+      document.getElementById('logged-out-banner').classList.add('hidden');
+      applyLanguage();
+      showToast(i18n[state.lang].toastLoggedIn);
+    }
+
+    /**
+     * Displays a non-blocking toast message inside the preview
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      const toastText = document.getElementById('toast-message');
+      toastText.textContent = message;
+
+      clearTimeout(toastTimeout);
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-3');
+      }, 2600);
+    }
+
+    // Initialize UI on load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage();
+      switchTab('account');
+    });
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

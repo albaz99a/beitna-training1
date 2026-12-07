@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — تخصصاتك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Onboarding Step 5/6 Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #E8E3D8;
+      --bg-canvas: #F3EFE4;
+      --bg-card: #FBF9F4;
+      --bg-card-selected: #F4F8F6;
+      --bg-badge: #DCEAE4;
+
+      --ink-primary: #1F2924;
+      --ink-muted: #7A7263;
+      --ink-forest: #144E3A;
+      --ink-cta: #1A1A1A;
+      --ink-white: #FFFFFF;
+      --ink-error: #B33A2E;
+
+      --border-control: #C5BCAA;
+      --border-card: #C5BCAA;
+      --border-error: #C95B4E;
+
+      --step-inactive: #E5DEC9;
+      --step-active: #144E3A;
+
+      --cta-amber: #EEAA28;
+      --cta-amber-hover: #DF9B1A;
+
+      --frame-shadow: 0 22px 54px rgba(20, 78, 58, 0.13);
+      --card-shadow: 0 3px 10px rgba(31, 41, 36, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 28px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered Mobile Viewport Container (Zero Horizontal Overflow)
+    ========================================================================= */
+    .onboarding-step5-frame {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      min-height: 820px;
+      background-color: var(--bg-canvas);
+      border-radius: 28px;
+      border: 1px solid var(--border-control);
+      box-shadow: var(--frame-shadow);
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .step5-top-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* =========================================================================
+       Top Bar:
+       RTL: Right -> Circular back button; Center -> "الخطوة 5/6";
+            Left -> "English" pill toggle button
+    ========================================================================= */
+    .top-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: #f1ece0;
+      border-color: var(--ink-forest);
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .step-counter-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 7px 17px;
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: #f1ece0;
+      border-color: var(--ink-forest);
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       6-Segment Progress Bar:
+       5 Segments Filled in #144E3A; Far-Left Segment in RTL Inactive (#E5DEC9)
+    ========================================================================= */
+    .progress-segments-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .progress-segment {
+      height: 4.5px;
+      border-radius: 999px;
+      background-color: var(--step-inactive);
+      transition: background-color 0.2s ease;
+    }
+
+    .progress-segment.is-active {
+      background-color: var(--step-active);
+    }
+
+    /* =========================================================================
+       Header Section ("تخصصاتك" & "اختر الفئات المطابقة لرخصتك فقط.")
+    ========================================================================= */
+    .title-header-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: start;
+      margin-bottom: 2px;
+    }
+
+    .screen-title {
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .screen-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       Seven Selectable Category Cards
+    ========================================================================= */
+    .categories-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .category-row-card {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      text-align: start;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .category-row-card:hover {
+      background-color: #f8f5ed;
+      border-color: #b4aa94;
+    }
+
+    .category-row-card:active {
+      transform: scale(0.992);
+    }
+
+    .category-row-card.is-checked {
+      background-color: var(--bg-card-selected);
+      border-color: var(--ink-forest);
+    }
+
+    .category-checkbox-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-control);
+      background-color: var(--bg-card);
+      color: var(--ink-white);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .category-row-card.is-checked .category-checkbox-box {
+      background-color: var(--ink-forest);
+      border-color: var(--ink-forest);
+      color: var(--ink-white);
+    }
+
+    .category-row-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    /* Inline Notice Shown When Continuing With Zero Categories Selected */
+    .inline-selection-notice {
+      background-color: #f9ecea;
+      border: 1px solid rgba(201, 91, 78, 0.45);
+      color: var(--ink-error);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      display: none;
+      text-align: start;
+    }
+
+    .inline-selection-notice.is-visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       Bottom Full-Width Golden-Amber CTA ("متابعة" in #EEAA28)
+    ========================================================================= */
+    .bottom-cta-wrap {
+      position: sticky;
+      bottom: 8px;
+      padding-top: 8px;
+      z-index: 15;
+    }
+
+    .primary-amber-cta {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-cta);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(238, 170, 40, 0.25);
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .primary-amber-cta:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .primary-amber-cta:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Toast Notification Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      width: calc(100% - 32px);
+      max-width: 378px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(20, 78, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Summary Modal Sheet
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 36, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 410px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-control);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(20, 78, 58, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-control);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .sheet-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      background-color: var(--bg-badge);
+      border-radius: 999px;
+      padding: 3px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .selected-tags-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-control);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .selected-pill-tag {
+      background-color: var(--bg-badge);
+      color: var(--ink-forest);
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    .reminder-note-line {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-forest);
+      line-height: 1.45;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sheet-secondary-btn {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-secondary-btn:hover {
+      background-color: #ebe4d5;
+    }
+  </style>
+</head>
+<body>
+  <main class="onboarding-step5-frame" id="providerOnboardingStep5">
+    <div class="step5-top-section">
+      <!-- Top Bar: Right -> Back button; Center -> "الخطوة 5/6"; Left -> "English" pill toggle -->
+      <header class="top-header-bar">
+        <button type="button" class="back-circle-btn" id="backBtn" aria-label="رجوع">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <span class="step-counter-label" id="stepCounterLabel">الخطوة 5/6</span>
+
+        <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+      </header>
+
+      <!-- 6-Segment Progress Bar:
+           In RTL grid order, index 0 is far-right (active), index 5 is far-left (inactive) -->
+      <div class="progress-segments-6" aria-hidden="true">
+        <span class="progress-segment is-active"></span>
+        <span class="progress-segment is-active"></span>
+        <span class="progress-segment is-active"></span>
+        <span class="progress-segment is-active"></span>
+        <span class="progress-segment is-active"></span>
+        <span class="progress-segment"></span>
+      </div>
+
+      <!-- Header Section -->
+      <div class="title-header-block">
+        <h1 class="screen-title" id="screenTitle">تخصصاتك</h1>
+        <p class="screen-subtitle" id="screenSubtitle">اختر الفئات المطابقة لرخصتك فقط.</p>
+      </div>
+
+      <!-- Seven Selectable Category Rows -->
+      <section class="categories-list" id="categoriesList" aria-label="قائمة التخصصات"></section>
+
+      <!-- Inline Notice When Continuing Without Selection -->
+      <div class="inline-selection-notice" id="inlineSelectionNotice" role="alert"></div>
+    </div>
+
+    <!-- Bottom Full-Width Golden-Amber CTA -->
+    <div class="bottom-cta-wrap">
+      <button type="button" class="primary-amber-cta" id="continueBtn">متابعة</button>
+    </div>
+  </main>
+
+  <!-- Toast Notification Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Summary Modal Sheet -->
+  <div class="sheet-backdrop" id="summarySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitleText">
+    <div class="sheet-card">
+      <div class="sheet-grip"></div>
+      <div class="sheet-header-row">
+        <h2 class="sheet-title" id="sheetTitleText"></h2>
+        <span class="sheet-badge" id="sheetBadgeText"></span>
+      </div>
+      <p class="sheet-desc" id="sheetDescText"></p>
+
+      <div class="selected-tags-box" id="selectedTagsBox"></div>
+
+      <div class="sheet-actions" id="sheetActionsBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "cleaning", ar: "التنظيف", en: "Cleaning" },
+      { id: "furnishings", ar: "المفروشات", en: "Furnishings" },
+      { id: "apparel", ar: "الملابس", en: "Apparel" },
+      { id: "cars", ar: "السيارات", en: "Cars" },
+      { id: "pest", ar: "مكافحة الحشرات", en: "Pest Control" },
+      { id: "maintenance", ar: "الصيانة", en: "Maintenance" },
+      { id: "renovation", ar: "التجديد", en: "Renovation" }
+    ];
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        stepCounter: "الخطوة 5/6",
+        screenTitle: "تخصصاتك",
+        screenSubtitle: "اختر الفئات المطابقة لرخصتك فقط.",
+        continueBtn: "متابعة",
+        emptyNotice: "يرجى اختيار تخصص واحد على الأقل مطابق لرخصتك التجارية قبل المتابعة.",
+        emptyToast: "اختر فئة واحدة على الأقل للمتابعة إلى الخطوة 6/6.",
+        backToast: "العودة إلى الخطوة 4/6: الحساب البنكي",
+        summaryTitle: "تأكيد التخصصات المختارة",
+        summaryBadge: (count) => `${count} تخصص مختار`,
+        summaryDesc: "تأكد من أن التخصصات المختارة مطابقة تماماً لأنشطة رخصتك التجارية.",
+        summaryReminder: "تذكير بمطابقة الرخصة: يجب أن تتوافق كل فئة مختارة مع رخصتك التجارية المعتمدة في بيتنا.",
+        proceedStep6Btn: "الانتقال إلى الخطوة 6/6",
+        editSelectionBtn: "تعديل التخصصات",
+        proceedStep6Toast: "تم حفظ التخصصات — جاهز للانتقال إلى الخطوة 6/6."
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        stepCounter: "Step 5/6",
+        screenTitle: "Your Specializations",
+        screenSubtitle: "Select only the categories matching your license.",
+        continueBtn: "Continue",
+        emptyNotice: "Please select at least one specialization matching your license before continuing.",
+        emptyToast: "Select at least one category to proceed to Step 6/6.",
+        backToast: "Returning to Step 4/6: Bank Account",
+        summaryTitle: "Confirm Selected Specializations",
+        summaryBadge: (count) => `${count} selected`,
+        summaryDesc: "Verify that your selected service categories match your commercial license.",
+        summaryReminder: "License Alignment Reminder: Every chosen category must align with your licensed activities on Baytna.",
+        proceedStep6Btn: "Proceed to Step 6/6",
+        editSelectionBtn: "Edit Selection",
+        proceedStep6Toast: "Specializations saved — ready for Step 6/6."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      selectedIds: new Set(),
+      showEmptyNotice: false
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2600);
+    }
+
+    function updateInlineNotice() {
+      const c = COPY[state.lang];
+      const noticeEl = document.getElementById("inlineSelectionNotice");
+      if (state.showEmptyNotice && state.selectedIds.size === 0) {
+        noticeEl.textContent = c.emptyNotice;
+        noticeEl.classList.add("is-visible");
+      } else {
+        noticeEl.textContent = "";
+        noticeEl.classList.remove("is-visible");
+      }
+    }
+
+    function toggleCategory(id) {
+      if (state.selectedIds.has(id)) {
+        state.selectedIds.delete(id);
+      } else {
+        state.selectedIds.add(id);
+        state.showEmptyNotice = false;
+      }
+      renderCategories();
+      updateInlineNotice();
+    }
+
+    function renderCategories() {
+      const listEl = document.getElementById("categoriesList");
+      const isAr = state.lang === "ar";
+      listEl.innerHTML = "";
+
+      const checkmarkSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+      CATEGORIES.forEach((cat) => {
+        const checked = state.selectedIds.has(cat.id);
+        const label = isAr ? cat.ar : cat.en;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "category-row-card" + (checked ? " is-checked" : "");
+        btn.setAttribute("role", "checkbox");
+        btn.setAttribute("aria-checked", checked ? "true" : "false");
+        btn.innerHTML = `
+          <span class="category-checkbox-box" aria-hidden="true">${checked ? checkmarkSvg : ""}</span>
+          <span class="category-row-label">${label}</span>
+        `;
+        btn.addEventListener("click", () => toggleCategory(cat.id));
+        listEl.appendChild(btn);
+      });
+    }
+
+    function handleContinueClick() {
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+      const selectedCats = CATEGORIES.filter((cat) => state.selectedIds.has(cat.id));
+
+      if (selectedCats.length === 0) {
+        state.showEmptyNotice = true;
+        updateInlineNotice();
+        showToast(c.emptyToast);
+        return;
+      }
+
+      state.showEmptyNotice = false;
+      updateInlineNotice();
+
+      const titleEl = document.getElementById("sheetTitleText");
+      const badgeEl = document.getElementById("sheetBadgeText");
+      const descEl = document.getElementById("sheetDescText");
+      const boxEl = document.getElementById("selectedTagsBox");
+      const actionsEl = document.getElementById("sheetActionsBox");
+
+      titleEl.textContent = c.summaryTitle;
+      badgeEl.textContent = c.summaryBadge(selectedCats.length);
+      descEl.textContent = c.summaryDesc;
+
+      const tagsHtml = selectedCats
+        .map((item) => `<span class="selected-pill-tag">${isAr ? item.ar : item.en}</span>`)
+        .join("");
+
+      boxEl.innerHTML = `
+        <div class="tags-list">${tagsHtml}</div>
+        <p class="reminder-note-line">${c.summaryReminder}</p>
+      `;
+
+      actionsEl.innerHTML = "";
+
+      const confirmBtn = document.createElement("button");
+      confirmBtn.type = "button";
+      confirmBtn.className = "primary-amber-cta";
+      confirmBtn.textContent = c.proceedStep6Btn;
+      confirmBtn.addEventListener("click", () => {
+        closeSummarySheet();
+        showToast(c.proceedStep6Toast);
+      });
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "sheet-secondary-btn";
+      editBtn.textContent = c.editSelectionBtn;
+      editBtn.addEventListener("click", closeSummarySheet);
+
+      actionsEl.appendChild(confirmBtn);
+      actionsEl.appendChild(editBtn);
+
+      document.getElementById("summarySheet").classList.add("is-open");
+    }
+
+    function closeSummarySheet() {
+      document.getElementById("summarySheet").classList.remove("is-open");
+    }
+
+    function renderStep5Screen() {
+      const c = COPY[state.lang];
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("stepCounterLabel").textContent = c.stepCounter;
+      document.getElementById("screenTitle").textContent = c.screenTitle;
+      document.getElementById("screenSubtitle").textContent = c.screenSubtitle;
+      document.getElementById("continueBtn").textContent = c.continueBtn;
+
+      renderCategories();
+      updateInlineNotice();
+    }
+
+    // Event Listeners
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderStep5Screen();
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    document.getElementById("continueBtn").addEventListener("click", handleContinueClick);
+
+    document.getElementById("summarySheet").addEventListener("click", (e) => {
+      if (e.target.id === "summarySheet") {
+        closeSummarySheet();
+      }
+    });
+
+    renderStep5Screen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

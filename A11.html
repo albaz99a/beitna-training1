@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — الكتالوج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Admin Catalog ("الكتالوج") Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #E8E6E1;
+      --bg-screen: #F5EFE2;
+      --bg-card: #FBF8F1;
+
+      --ink-title: #18211C;
+      --ink-icon: #242922;
+      --ink-muted: #7D7B72;
+      --ink-chevron: #6E6C64;
+      --ink-white: #FFFFFF;
+
+      --border-control: #C5BCAA;
+      --border-card: #E6DEC8;
+      --border-input: #DDD4C2;
+
+      --switch-on: #0E4A37;
+      --switch-off: #B6AE9B;
+
+      --screen-shadow: 0 22px 54px rgba(24, 33, 28, 0.12);
+      --card-shadow: 0 4px 14px rgba(24, 33, 28, 0.035);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-title);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px 12px 28px;
+    }
+
+    /* =========================================================================
+       Centered Mobile Viewport Container (max-width: 430px)
+    ========================================================================= */
+    .mobile-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 820px;
+      background-color: var(--bg-screen);
+      border-radius: 28px;
+      padding: 20px 16px 26px;
+      box-shadow: var(--screen-shadow);
+      border: 1px solid rgba(197, 188, 170, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* =========================================================================
+       Top Header Row:
+       In RTL: Right -> 42px "<" circle + "الكتالوج"; Left -> 42px bell circle + "English" pill
+    ========================================================================= */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .circle-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--ink-icon);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .circle-icon-btn:hover {
+      background-color: #f3ede0;
+    }
+
+    .circle-icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-title);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 9px;
+      inset-inline-end: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--switch-on);
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-card);
+      color: var(--ink-title);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: #f3ede0;
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Helper Subtitle Directly Below Header
+    ========================================================================= */
+    .helper-subtitle {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin-bottom: 2px;
+    }
+
+    /* =========================================================================
+       Category Cards Stack (7 Items, #FBF8F1, 18px Radius)
+    ========================================================================= */
+    .category-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .category-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .category-card.is-reordered {
+      animation: cardSlidePulse 0.28s ease;
+    }
+
+    @keyframes cardSlidePulse {
+      0% {
+        transform: scale(0.985);
+      }
+      60% {
+        transform: scale(1.008);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .category-card.is-inactive .category-title {
+      opacity: 0.78;
+    }
+
+    .category-start-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .reorder-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .chevron-btn {
+      width: 22px;
+      height: 18px;
+      border: none;
+      background: transparent;
+      color: var(--ink-chevron);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 0;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+    }
+
+    .chevron-btn:hover:not(:disabled) {
+      background-color: rgba(110, 108, 100, 0.12);
+      color: var(--ink-title);
+    }
+
+    .chevron-btn:active:not(:disabled) {
+      transform: scale(0.9);
+    }
+
+    .chevron-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    .category-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .category-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-title);
+      line-height: 1.3;
+    }
+
+    .category-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* Pill Toggle Switch (52px x 28px) */
+    .switch-btn {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background-color: var(--switch-off);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.22s ease;
+    }
+
+    .switch-btn.is-on {
+      background-color: var(--switch-on);
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--ink-white);
+      box-shadow: 0 2px 5px rgba(24, 33, 28, 0.22);
+      transition: inset-inline-start 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* In RTL (default): ON knob is on the left (inset-inline-end: 3px), OFF knob on the right */
+    .switch-btn.is-on .switch-knob {
+      inset-inline-start: 3px;
+    }
+
+    .switch-btn:not(.is-on) .switch-knob {
+      inset-inline-start: 27px;
+    }
+
+    /* =========================================================================
+       Bottom Full-Width Action Button ("+ إضافة خدمة", 16px Radius)
+    ========================================================================= */
+    .add-service-btn {
+      width: 100%;
+      background-color: var(--bg-card);
+      color: var(--ink-title);
+      border: 1px solid var(--border-control);
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 2px;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .add-service-btn:hover {
+      background-color: #f2ece0;
+    }
+
+    .add-service-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      width: calc(100% - 32px);
+      max-width: 394px;
+      background-color: var(--ink-title);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(24, 33, 28, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Modal / Bottom Sheet Overlays
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 33, 28, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-input);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(24, 33, 28, 0.24);
+      animation: sheetPop 0.2s ease;
+    }
+
+    @keyframes sheetPop {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-input);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-title);
+      margin-bottom: 6px;
+    }
+
+    .sheet-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-tab-btn {
+      background-color: var(--bg-screen);
+      color: var(--ink-title);
+      border: 1px solid var(--border-control);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-tab-btn.is-active {
+      background-color: var(--switch-on);
+      color: var(--ink-white);
+      border-color: var(--switch-on);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-title);
+    }
+
+    .field-control {
+      width: 100%;
+      background-color: var(--bg-screen);
+      color: var(--ink-title);
+      border: 1px solid var(--border-control);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .field-control:focus {
+      border-color: var(--switch-on);
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .primary-save-btn {
+      width: 100%;
+      background-color: var(--switch-on);
+      color: var(--ink-white);
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary-save-btn:hover {
+      background-color: #135d46;
+    }
+
+    .cancel-sheet-btn {
+      width: 100%;
+      background-color: var(--bg-screen);
+      color: var(--ink-title);
+      border: 1px solid var(--border-control);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notif-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      background-color: var(--bg-screen);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-title);
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-viewport" id="catalogScreen">
+    <!-- Top Header Row: Right -> "<" circle + "الكتالوج"; Left -> Bell circle + "English" pill -->
+    <header class="top-header">
+      <div class="header-right-group">
+        <button type="button" class="circle-icon-btn" id="backBtn" aria-label="رجوع">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <h1 class="page-title" id="pageTitle">الكتالوج</h1>
+      </div>
+
+      <div class="header-left-group">
+        <button type="button" class="circle-icon-btn" id="bellBtn" aria-label="الإشعارات">
+          <span class="notif-dot" id="notifDot"></span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </button>
+        <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+      </div>
+    </header>
+
+    <!-- Helper Subtitle Directly Below Header -->
+    <p class="helper-subtitle" id="helperSubtitle">فعّل الفئات وغيّر ترتيبها. ما تفعّله يظهر في الصفحة الأولى.</p>
+
+    <!-- 7 Stacked Category Cards -->
+    <section class="category-stack" id="categoryStack" aria-label="فئات الكتالوج"></section>
+
+    <!-- Full-Width Bottom Button ("+ إضافة خدمة") -->
+    <button type="button" class="add-service-btn" id="openAddModalBtn">
+      <span>+</span>
+      <span id="addServiceBtnText">إضافة خدمة</span>
+    </button>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Add Service / Add Category Sheet Modal -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="sheet-card">
+      <div class="sheet-grip"></div>
+      <h2 class="sheet-title" id="addModalTitle"></h2>
+      <p class="sheet-desc" id="addModalDesc"></p>
+
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab-btn is-active" id="tabServiceMode"></button>
+        <button type="button" class="mode-tab-btn" id="tabCategoryMode"></button>
+      </div>
+
+      <form id="addCatalogForm">
+        <!-- Service Mode Fields -->
+        <div id="serviceFields">
+          <div class="field-group">
+            <label class="field-label" for="targetCategorySelect" id="lblTargetCategory"></label>
+            <select class="field-control" id="targetCategorySelect"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newServiceNameInput" id="lblServiceName"></label>
+            <input type="text" class="field-control" id="newServiceNameInput" required />
+          </div>
+        </div>
+
+        <!-- New Category Mode Fields -->
+        <div id="categoryFields" style="display: none;">
+          <div class="field-group">
+            <label class="field-label" for="newCategoryNameInput" id="lblNewCategoryName"></label>
+            <input type="text" class="field-control" id="newCategoryNameInput" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newCategoryLicenseInput" id="lblNewCategoryLicense"></label>
+            <input type="text" class="field-control" id="newCategoryLicenseInput" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newCategoryCountInput" id="lblNewCategoryCount"></label>
+            <input type="number" min="1" max="99" value="2" class="field-control" id="newCategoryCountInput" />
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="submit" class="primary-save-btn" id="submitAddBtn"></button>
+          <button type="button" class="cancel-sheet-btn" id="cancelAddBtn"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notifications Sheet Modal -->
+  <div class="modal-backdrop" id="notifModal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+    <div class="sheet-card">
+      <div class="sheet-grip"></div>
+      <h2 class="sheet-title" id="notifModalTitle"></h2>
+      <p class="sheet-desc" id="notifModalDesc"></p>
+      <div class="notif-items" id="notifItems"></div>
+      <button type="button" class="cancel-sheet-btn" id="closeNotifBtn"></button>
+    </div>
+  </div>
+
+  <script>
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        pageTitle: "الكتالوج",
+        helperSubtitle: "فعّل الفئات وغيّر ترتيبها. ما تفعّله يظهر في الصفحة الأولى.",
+        addServiceBtn: "إضافة خدمة",
+        backToast: "العودة إلى لوحة إدارة بيتنا.",
+        reorderToast: "تم تغيير ترتيب الفئة",
+        toggleOnToast: (name, count) => `تم تفعيل «${name}» — يظهر في الصفحة الأولى (${count} فئات مفعّلة).`,
+        toggleOffToast: (name, count) => `تم إيقاف «${name}» — مخفي من الصفحة الأولى (${count} فئات مفعّلة).`,
+        serviceAddedToast: (serviceName, catName, total) => `تمت إضافة خدمة «${serviceName}» إلى «${catName}» (${total} خدمات).`,
+        categoryAddedToast: (catName) => `تمت إضافة فئة جديدة «${catName}» إلى الكتالوج.`,
+        formatServices: (n) => (n === 1 ? "خدمة واحدة" : n === 2 ? "خدمان" : `${n} خدمات`),
+        formatMeta: (countText, license) => `${countText} · ${license}`,
+        modalTitle: "إدارة الكتالوج",
+        modalDesc: "أضف خدمة جديدة إلى فئة قائمة أو أنشئ فئة جديدة للظهور في الكتالوج.",
+        tabService: "+ إضافة خدمة",
+        tabCategory: "+ فئة جديدة",
+        lblTargetCategory: "اختر الفئة",
+        lblServiceName: "اسم الخدمة الجديدة",
+        servicePlaceholder: "مثال: تنظيف عميق للكنب",
+        lblNewCategoryName: "اسم الفئة الجديدة",
+        newCategoryPlaceholder: "مثال: البستنة",
+        lblNewCategoryLicense: "نوع الرخصة",
+        newLicensePlaceholder: "مثال: رخصة تنسيق حدائق",
+        lblNewCategoryCount: "عدد الخدمات المبدئي",
+        submitBtn: "حفظ في الكتالوج",
+        cancelBtn: "إغلاق",
+        notifTitle: "الإشعارات",
+        notifDesc: "تحديثات فئات وخدمات الكتالوج في بيتنا.",
+        notifList: [
+          "تمت مراجعة رخص المزودين لفئة التنظيف والصيانة.",
+          "فئة التجديد متاحة للإيقاف أو التفعيل حسب الموسم.",
+          "الفئات المفعّلة تظهر مباشرة في الصفحة الأولى للعملاء."
+        ]
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        pageTitle: "Catalog",
+        helperSubtitle: "Toggle categories and change their order. Enabled items appear on the home screen.",
+        addServiceBtn: "Add Service",
+        backToast: "Returning to Baytna Admin.",
+        reorderToast: "Category order updated",
+        toggleOnToast: (name, count) => `Enabled "${name}" — shown on home screen (${count} active).`,
+        toggleOffToast: (name, count) => `Disabled "${name}" — hidden from home screen (${count} active).`,
+        serviceAddedToast: (serviceName, catName, total) => `Added "${serviceName}" to "${catName}" (${total} services).`,
+        categoryAddedToast: (catName) => `Added new category "${catName}" to catalog.`,
+        formatServices: (n) => (n === 1 ? "1 service" : `${n} services`),
+        formatMeta: (countText, license) => `${countText} · ${license}`,
+        modalTitle: "Manage Catalog",
+        modalDesc: "Add a new service to an existing category or create a new category.",
+        tabService: "+ Add Service",
+        tabCategory: "+ New Category",
+        lblTargetCategory: "Select Category",
+        lblServiceName: "New Service Name",
+        servicePlaceholder: "e.g., Deep Sofa Steam Cleaning",
+        lblNewCategoryName: "New Category Name",
+        newCategoryPlaceholder: "e.g., Gardening",
+        lblNewCategoryLicense: "License Type",
+        newLicensePlaceholder: "e.g., Landscaping License",
+        lblNewCategoryCount: "Initial Services Count",
+        submitBtn: "Save to Catalog",
+        cancelBtn: "Close",
+        notifTitle: "Notifications",
+        notifDesc: "Baytna catalog category and service updates.",
+        notifList: [
+          "Provider licenses reviewed for Cleaning and Maintenance.",
+          "Renovation can be toggled on or off anytime.",
+          "Active categories appear first on the customer home screen."
+        ]
+      }
+    };
+
+    const initialCategories = [
+      {
+        id: "cleaning",
+        nameAr: "التنظيف",
+        nameEn: "Cleaning",
+        count: 7,
+        licenseAr: "رخصة تنظيف",
+        licenseEn: "Cleaning License",
+        active: true
+      },
+      {
+        id: "furniture",
+        nameAr: "المفروشات",
+        nameEn: "Furniture",
+        count: 5,
+        licenseAr: "رخصة تجارية عامة",
+        licenseEn: "General Trade License",
+        active: true
+      },
+      {
+        id: "laundry",
+        nameAr: "الملابس",
+        nameEn: "Clothing & Laundry",
+        count: 4,
+        licenseAr: "رخصة تجارية عامة",
+        licenseEn: "General Trade License",
+        active: true
+      },
+      {
+        id: "cars",
+        nameAr: "السيارات",
+        nameEn: "Car Care",
+        count: 3,
+        licenseAr: "رخصة غسيل سيارات",
+        licenseEn: "Car Wash License",
+        active: true
+      },
+      {
+        id: "pest",
+        nameAr: "مكافحة الحشرات",
+        nameEn: "Pest Control",
+        count: 5,
+        licenseAr: "رخصة مكافحة حشرات",
+        licenseEn: "Pest Control License",
+        active: true
+      },
+      {
+        id: "maintenance",
+        nameAr: "الصيانة",
+        nameEn: "Maintenance",
+        count: 9,
+        licenseAr: "رخصة مقاولات صيانة",
+        licenseEn: "Maintenance Contracting License",
+        active: true
+      },
+      {
+        id: "renovation",
+        nameAr: "التجديد",
+        nameEn: "Renovation",
+        count: 6,
+        licenseAr: "رخصة مقاولات",
+        licenseEn: "Contracting License",
+        active: false
+      }
+    ];
+
+    const state = {
+      lang: "ar",
+      categories: initialCategories,
+      lastMovedId: null,
+      addMode: "service", // 'service' | 'category'
+      hasUnread: true
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2400);
+    }
+
+    function moveCategory(index, delta) {
+      const targetIndex = index + delta;
+      if (targetIndex < 0 || targetIndex >= state.categories.length) return;
+      const moved = state.categories[index];
+      state.categories.splice(index, 1);
+      state.categories.splice(targetIndex, 0, moved);
+      state.lastMovedId = moved.id;
+      renderCatalog();
+      showToast(COPY[state.lang].reorderToast);
+    }
+
+    function toggleCategory(id) {
+      const item = state.categories.find((c) => c.id === id);
+      if (!item) return;
+      item.active = !item.active;
+      state.lastMovedId = null;
+      renderCatalog();
+
+      const c = COPY[state.lang];
+      const displayName = state.lang === "ar" ? item.nameAr : item.nameEn;
+      const activeCount = state.categories.filter((x) => x.active).length;
+      showToast(
+        item.active
+          ? c.toggleOnToast(displayName, activeCount)
+          : c.toggleOffToast(displayName, activeCount)
+      );
+    }
+
+    function openAddModal() {
+      const c = COPY[state.lang];
+      document.getElementById("addModalTitle").textContent = c.modalTitle;
+      document.getElementById("addModalDesc").textContent = c.modalDesc;
+      document.getElementById("tabServiceMode").textContent = c.tabService;
+      document.getElementById("tabCategoryMode").textContent = c.tabCategory;
+      document.getElementById("lblTargetCategory").textContent = c.lblTargetCategory;
+      document.getElementById("lblServiceName").textContent = c.lblServiceName;
+      document.getElementById("newServiceNameInput").placeholder = c.servicePlaceholder;
+      document.getElementById("lblNewCategoryName").textContent = c.lblNewCategoryName;
+      document.getElementById("newCategoryNameInput").placeholder = c.newCategoryPlaceholder;
+      document.getElementById("lblNewCategoryLicense").textContent = c.lblNewCategoryLicense;
+      document.getElementById("newCategoryLicenseInput").placeholder = c.newLicensePlaceholder;
+      document.getElementById("lblNewCategoryCount").textContent = c.lblNewCategoryCount;
+      document.getElementById("submitAddBtn").textContent = c.submitBtn;
+      document.getElementById("cancelAddBtn").textContent = c.cancelBtn;
+
+      const selectEl = document.getElementById("targetCategorySelect");
+      selectEl.innerHTML = "";
+      state.categories.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat.id;
+        opt.textContent = state.lang === "ar" ? cat.nameAr : cat.nameEn;
+        selectEl.appendChild(opt);
+      });
+
+      setAddMode(state.addMode);
+      document.getElementById("addModal").classList.add("is-open");
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModal").classList.remove("is-open");
+    }
+
+    function setAddMode(mode) {
+      state.addMode = mode;
+      const isService = mode === "service";
+      document.getElementById("tabServiceMode").classList.toggle("is-active", isService);
+      document.getElementById("tabCategoryMode").classList.toggle("is-active", !isService);
+      document.getElementById("serviceFields").style.display = isService ? "block" : "none";
+      document.getElementById("categoryFields").style.display = isService ? "none" : "block";
+      document.getElementById("newServiceNameInput").required = isService;
+      document.getElementById("newCategoryNameInput").required = !isService;
+    }
+
+    function openNotifModal() {
+      const c = COPY[state.lang];
+      document.getElementById("notifModalTitle").textContent = c.notifTitle;
+      document.getElementById("notifModalDesc").textContent = c.notifDesc;
+      document.getElementById("closeNotifBtn").textContent = c.cancelBtn;
+
+      const listEl = document.getElementById("notifItems");
+      listEl.innerHTML = "";
+      c.notifList.forEach((txt) => {
+        const div = document.createElement("div");
+        div.className = "notif-item";
+        div.textContent = txt;
+        listEl.appendChild(div);
+      });
+
+      document.getElementById("notifModal").classList.add("is-open");
+    }
+
+    function closeNotifModal() {
+      document.getElementById("notifModal").classList.remove("is-open");
+    }
+
+    function renderCatalog() {
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+
+      document.getElementById("pageTitle").textContent = c.pageTitle;
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("helperSubtitle").textContent = c.helperSubtitle;
+      document.getElementById("addServiceBtnText").textContent = c.addServiceBtn;
+      document.getElementById("notifDot").style.display = state.hasUnread ? "block" : "none";
+
+      const stackEl = document.getElementById("categoryStack");
+      stackEl.innerHTML = "";
+
+      state.categories.forEach((cat, index) => {
+        const card = document.createElement("div");
+        card.className =
+          "category-card" +
+          (cat.active ? "" : " is-inactive") +
+          (state.lastMovedId === cat.id ? " is-reordered" : "");
+
+        const titleText = isAr ? cat.nameAr : cat.nameEn;
+        const licenseText = isAr ? cat.licenseAr : cat.licenseEn;
+        const countText = c.formatServices(cat.count);
+        const metaText = c.formatMeta(countText, licenseText);
+
+        card.innerHTML = `
+          <div class="category-start-group">
+            <div class="reorder-col">
+              <button type="button" class="chevron-btn move-up-btn" aria-label="نقل لأعلى" ${index === 0 ? "disabled" : ""}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="chevron-btn move-down-btn" aria-label="نقل لأسفل" ${index === state.categories.length - 1 ? "disabled" : ""}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="category-info">
+              <div class="category-title">${titleText}</div>
+              <div class="category-meta">${metaText}</div>
+            </div>
+          </div>
+          <button type="button" class="switch-btn ${cat.active ? "is-on" : ""}" role="switch" aria-checked="${cat.active}" aria-label="${titleText}">
+            <span class="switch-knob"></span>
+          </button>
+        `;
+
+        card.querySelector(".move-up-btn").addEventListener("click", () => moveCategory(index, -1));
+        card.querySelector(".move-down-btn").addEventListener("click", () => moveCategory(index, 1));
+        card.querySelector(".switch-btn").addEventListener("click", () => toggleCategory(cat.id));
+
+        stackEl.appendChild(card);
+      });
+    }
+
+    // Event Bindings
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      state.lastMovedId = null;
+      renderCatalog();
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    document.getElementById("bellBtn").addEventListener("click", () => {
+      state.hasUnread = false;
+      renderCatalog();
+      openNotifModal();
+    });
+
+    document.getElementById("openAddModalBtn").addEventListener("click", openAddModal);
+    document.getElementById("tabServiceMode").addEventListener("click", () => setAddMode("service"));
+    document.getElementById("tabCategoryMode").addEventListener("click", () => setAddMode("category"));
+    document.getElementById("cancelAddBtn").addEventListener("click", closeAddModal);
+    document.getElementById("closeNotifBtn").addEventListener("click", closeNotifModal);
+
+    document.getElementById("addCatalogForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const c = COPY[state.lang];
+
+      if (state.addMode === "service") {
+        const selectedId = document.getElementById("targetCategorySelect").value;
+        const serviceName = document.getElementById("newServiceNameInput").value.trim();
+        if (!serviceName) return;
+        const target = state.categories.find((x) => x.id === selectedId);
+        if (target) {
+          target.count += 1;
+          state.lastMovedId = target.id;
+          document.getElementById("newServiceNameInput").value = "";
+          closeAddModal();
+          renderCatalog();
+          const catLabel = state.lang === "ar" ? target.nameAr : target.nameEn;
+          showToast(c.serviceAddedToast(serviceName, catLabel, target.count));
+        }
+      } else {
+        const catName = document.getElementById("newCategoryNameInput").value.trim();
+        if (!catName) return;
+        const licenseText = document.getElementById("newCategoryLicenseInput").value.trim() || (state.lang === "ar" ? "رخصة تجارية عامة" : "General Trade License");
+        const countVal = Math.max(1, parseInt(document.getElementById("newCategoryCountInput").value, 10) || 1);
+        const newId = "cat-" + Date.now();
+        state.categories.push({
+          id: newId,
+          nameAr: catName,
+          nameEn: catName,
+          count: countVal,
+          licenseAr: licenseText,
+          licenseEn: licenseText,
+          active: true
+        });
+        state.lastMovedId = newId;
+        document.getElementById("newCategoryNameInput").value = "";
+        document.getElementById("newCategoryLicenseInput").value = "";
+        document.getElementById("newCategoryCountInput").value = "2";
+        closeAddModal();
+        renderCatalog();
+        showToast(c.categoryAddedToast(catName));
+      }
+    });
+
+    ["addModal", "notifModal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) {
+          if (id === "addModal") closeAddModal();
+          else closeNotifModal();
+        }
+      });
+    });
+
+    renderCatalog();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

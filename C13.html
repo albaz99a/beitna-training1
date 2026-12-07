@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>إلغاء الحجز - Cancel Booking</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tajawal & Cairo for Arabic, Plus Jakarta Sans / Inter for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              bg: '#F7F2E7',
+              card: '#FAF7F0',
+              border: '#DFD8C8',
+              outline: '#A89F8D',
+            },
+            amberBrand: {
+              DEFAULT: '#E8A327',
+              hover: '#D9941E',
+              active: '#C68416',
+              banner: '#F5E6C4',
+              icon: '#7A5214',
+              text: '#3D2E14',
+            },
+            ink: {
+              primary: '#1A1A1A',
+              secondary: '#222222',
+              muted: '#75726B',
+              label: '#8C887E',
+            },
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography switching smoothly between Arabic and English */
+    html[dir='rtl'] body {
+      font-family: 'Cairo', sans-serif;
+    }
+    html[dir='ltr'] body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Custom subtle scrollbar inside phone frame */
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(168, 159, 141, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* Smooth transitions */
+    .fade-slide-in {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .dropdown-menu-enter {
+      animation: dropdownOpen 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes dropdownOpen {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#EAE5DC] flex items-center justify-center p-3 sm:p-6 selection:bg-[#E8A327]/30">
+
+  <!-- Mobile Viewport Frame -->
+  <main
+    id="phone-frame"
+    class="relative w-full max-w-[392px] h-[812px] max-h-[92vh] bg-cream-bg rounded-[38px] shadow-[0_24px_60px_-15px_rgba(45,38,24,0.22)] border-[6px] border-[#262420] overflow-hidden flex flex-col justify-between transition-all duration-300"
+  >
+    <!-- Subtle Top Speaker Notch / Status Bar Hint -->
+    <div class="w-full pt-2.5 pb-1 px-7 flex items-center justify-between text-[11px] font-semibold text-ink-primary/70 select-none shrink-0" dir="ltr">
+      <span>9:41</span>
+      <div class="w-20 h-4 bg-[#262420] rounded-full"></div>
+      <div class="flex items-center gap-1.5">
+        <!-- Signal -->
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="2" y="14" width="3" height="6" rx="1" />
+          <rect x="7" y="11" width="3" height="9" rx="1" />
+          <rect x="12" y="7" width="3" height="13" rx="1" />
+          <rect x="17" y="3" width="3" height="17" rx="1" />
+        </svg>
+        <!-- Battery -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="17" height="10" rx="2.5" />
+          <rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor" />
+          <path d="M21 10v4" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Floating Toast Notification (inside phone frame) -->
+    <div
+      id="toast-banner"
+      class="pointer-events-none absolute top-14 left-4 right-4 z-50 flex justify-center opacity-0 -translate-y-2 transition-all duration-300"
+    >
+      <div class="bg-[#262420] text-[#FAF7F0] text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amberBrand inline-block"></span>
+        <span id="toast-text">تم الرجوع إلى تفاصيل الحجز</span>
+      </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div id="main-screen" class="flex-1 flex flex-col justify-between px-5 pt-3 pb-6 overflow-y-auto phone-scroll">
+      
+      <!-- Top & Middle Section -->
+      <div>
+        <!-- Top Header Bar -->
+        <!-- Note: In RTL, flex start is Right (Back button), flex end is Left (Language button) -->
+        <header class="flex items-center justify-between mb-6">
+          <!-- Circular Back Button (Right side in RTL, Left side in LTR) -->
+          <button
+            id="back-btn"
+            type="button"
+            aria-label="رجوع"
+            class="w-11 h-11 rounded-full bg-cream-card/80 hover:bg-cream-card active:scale-95 border border-cream-outline flex items-center justify-center text-ink-primary transition-all duration-150 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+          >
+            <!-- Chevron flips automatically via JS or CSS scaleX in LTR -->
+            <svg
+              id="back-chevron"
+              class="w-5 h-5 text-ink-primary transition-transform duration-200"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <!-- Language Switch Pill (Left side in RTL, Right side in LTR) -->
+          <button
+            id="lang-toggle-btn"
+            type="button"
+            class="h-10 px-5 rounded-full bg-cream-card/80 hover:bg-cream-card active:scale-95 border border-cream-outline text-ink-secondary text-[13.5px] font-semibold tracking-tight transition-all duration-150 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+          >
+            English
+          </button>
+        </header>
+
+        <!-- Title & Subtitle -->
+        <section class="mb-5">
+          <h1 id="page-title" class="text-[26px] leading-tight font-extrabold text-ink-primary mb-1.5">
+            إلغاء الحجز
+          </h1>
+          <p id="page-subtitle" class="text-[14.5px] font-medium text-ink-muted">
+            هل أنت متأكد من إلغاء هذا الحجز؟
+          </p>
+        </section>
+
+        <!-- Booking Details Card -->
+        <section
+          aria-label="تفاصيل الحجز"
+          class="bg-cream-card border border-cream-border rounded-[18px] px-4 py-4 mb-6 shadow-[0_2px_8px_rgba(45,38,24,0.025)] space-y-3.5"
+        >
+          <!-- Row 1: Service -->
+          <div class="flex items-center justify-between gap-3">
+            <span id="label-service" class="text-[14px] font-medium text-ink-label">
+              الخدمة
+            </span>
+            <span id="val-service" class="text-[14.5px] font-bold text-[#1F1F1F]">
+              تنظيف عميق
+            </span>
+          </div>
+
+          <!-- Row 2: Provider -->
+          <div class="flex items-center justify-between gap-3">
+            <span id="label-provider" class="text-[14px] font-medium text-ink-label">
+              المزود
+            </span>
+            <span id="val-provider" class="text-[14.5px] font-bold text-[#1F1F1F]">
+              نظافة الخليج
+            </span>
+          </div>
+
+          <!-- Row 3: Appointment -->
+          <div class="flex items-center justify-between gap-3">
+            <span id="label-appointment" class="text-[14px] font-medium text-ink-label">
+              الموعد
+            </span>
+            <span id="val-appointment" class="text-[14.5px] font-bold text-[#1F1F1F]">
+              الاثنين 7 • 10:00 ص
+            </span>
+          </div>
+        </section>
+
+        <!-- Cancellation Reason Section -->
+        <section class="mb-4 relative">
+          <label
+            id="reason-label"
+            for="reason-trigger"
+            class="block text-[14px] font-bold text-ink-secondary mb-2"
+          >
+            سبب الإلغاء
+          </label>
+
+          <!-- Custom Accessible Dropdown Trigger -->
+          <div class="relative" id="dropdown-wrapper">
+            <button
+              id="reason-trigger"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="w-full h-[50px] px-4 rounded-[14px] bg-cream-card border border-cream-outline hover:border-[#8B8270] focus:outline-none focus:ring-2 focus:ring-amberBrand/40 flex items-center justify-between text-ink-primary transition-all duration-150"
+            >
+              <span id="selected-reason-text" class="text-[15px] font-medium text-ink-primary">
+                تغيّرت خططي
+              </span>
+              <svg
+                id="dropdown-chevron"
+                class="w-4 h-4 text-ink-primary transition-transform duration-200 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Dropdown Options Menu -->
+            <ul
+              id="reason-menu"
+              role="listbox"
+              class="hidden absolute left-0 right-0 top-[56px] z-30 bg-cream-card border border-cream-outline rounded-[14px] shadow-[0_12px_28px_rgba(38,32,20,0.14)] py-1.5 overflow-hidden dropdown-menu-enter"
+            >
+              <!-- Populated dynamically by JS -->
+            </ul>
+          </div>
+
+          <!-- Optional Note Input when "Other reason" is selected -->
+          <div id="other-note-container" class="hidden mt-3 fade-slide-in">
+            <textarea
+              id="other-note-input"
+              rows="2"
+              placeholder="اكتب سبب الإلغاء هنا (اختياري)..."
+              class="w-full p-3 rounded-[14px] bg-cream-card border border-cream-outline focus:outline-none focus:ring-2 focus:ring-amberBrand/40 text-[13.5px] text-ink-primary placeholder:text-ink-label resize-none"
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- Refund Policy Notice Banner -->
+        <section
+          role="note"
+          class="bg-amberBrand-banner rounded-[14px] px-4 py-3.5 flex items-center gap-3"
+        >
+          <!-- Warning Triangle Outline Icon -->
+          <div class="shrink-0 text-amberBrand-icon">
+            <svg
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <p id="refund-notice-text" class="text-[13px] font-medium text-amberBrand-text leading-snug">
+            سياسة الاسترداد تُحدّد لاحقاً من الإدارة.
+          </p>
+        </section>
+      </div>
+
+      <!-- Bottom Action Buttons -->
+      <footer class="pt-6 space-y-3 shrink-0">
+        <!-- Primary CTA: Confirm Cancellation -->
+        <button
+          id="confirm-cancel-btn"
+          type="button"
+          class="w-full h-[52px] rounded-[14px] bg-amberBrand hover:bg-amberBrand-hover active:bg-amberBrand-active active:scale-[0.99] text-ink-primary text-[15.5px] font-bold shadow-[0_2px_6px_rgba(232,163,39,0.28)] transition-all duration-150 flex items-center justify-center"
+        >
+          تأكيد الإلغاء
+        </button>
+
+        <!-- Secondary CTA: Keep Booking -->
+        <button
+          id="keep-booking-btn"
+          type="button"
+          class="w-full h-[52px] rounded-[14px] bg-cream-card hover:bg-[#F2ECE0] active:scale-[0.99] border border-cream-outline text-ink-primary text-[15.5px] font-bold transition-all duration-150 flex items-center justify-center"
+        >
+          إبقاء الحجز
+        </button>
+      </footer>
+    </div>
+
+    <!-- Interactive State Overlay / Screen (Shown after Confirm Cancellation or Keep Booking) -->
+    <div
+      id="status-screen"
+      class="hidden flex-1 flex flex-col items-center justify-between px-6 pt-10 pb-7 text-center fade-slide-in"
+    >
+      <div class="w-full flex-1 flex flex-col items-center justify-center">
+        <!-- Status Icon Badge -->
+        <div
+          id="status-icon-wrapper"
+          class="w-20 h-20 rounded-full bg-amberBrand-banner border border-amberBrand/30 flex items-center justify-center mb-5 shadow-sm"
+        >
+          <!-- Icon injected via JS -->
+        </div>
+
+        <h2 id="status-title" class="text-[22px] font-extrabold text-ink-primary mb-2">
+          تم إلغاء الحجز بنجاح
+        </h2>
+        <p id="status-desc" class="text-[14px] text-ink-muted leading-relaxed max-w-[290px] mb-6">
+          تم تسجيل طلب إلغاء موعدك وسنتواصل معك بخصوص تفاصيل الاسترداد.
+        </p>
+
+        <!-- Summary Box -->
+        <div
+          id="status-summary-card"
+          class="w-full bg-cream-card border border-cream-border rounded-[18px] p-4 text-start space-y-2.5"
+        >
+          <div class="flex items-center justify-between text-[13.5px]">
+            <span id="summary-service-lbl" class="text-ink-label font-medium">الخدمة</span>
+            <span id="summary-service-val" class="text-ink-primary font-bold">تنظيف عميق</span>
+          </div>
+          <div class="flex items-center justify-between text-[13.5px]">
+            <span id="summary-date-lbl" class="text-ink-label font-medium">الموعد</span>
+            <span id="summary-date-val" class="text-ink-primary font-bold">الاثنين 7 • 10:00 ص</span>
+          </div>
+          <div id="summary-reason-row" class="pt-2 border-t border-cream-border flex flex-col gap-1 text-[13.5px]">
+            <span id="summary-reason-lbl" class="text-ink-label font-medium">سبب الإلغاء المختار</span>
+            <span id="summary-reason-val" class="text-ink-primary font-bold">تغيّرت خططي</span>
+            <span id="summary-note-val" class="hidden text-[12.5px] text-ink-muted italic mt-0.5"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reset Button to Return to Screen -->
+      <button
+        id="reset-screen-btn"
+        type="button"
+        class="w-full h-[52px] rounded-[14px] bg-amberBrand hover:bg-amberBrand-hover active:scale-[0.99] text-ink-primary text-[15px] font-bold shadow-[0_2px_6px_rgba(232,163,39,0.28)] transition-all duration-150"
+      >
+        العودة إلى شاشة الإلغاء
+      </button>
+    </div>
+
+    <!-- Bottom Home Indicator Bar -->
+    <div class="w-full pb-2 pt-1 flex justify-center shrink-0">
+      <div class="w-32 h-1 bg-[#262420]/25 rounded-full"></div>
+    </div>
+  </main>
+
+  <script>
+    // Bilingual Content Dictionary
+    const i18n = {
+      ar: {
+        dir: 'rtl',
+        langBtn: 'English',
+        backAria: 'رجوع',
+        backToast: 'تم الضغط على زر الرجوع',
+        title: 'إلغاء الحجز',
+        subtitle: 'هل أنت متأكد من إلغاء هذا الحجز؟',
+        labelService: 'الخدمة',
+        valService: 'تنظيف عميق',
+        labelProvider: 'المزود',
+        valProvider: 'نظافة الخليج',
+        labelAppointment: 'الموعد',
+        valAppointment: 'الاثنين 7 • 10:00 ص',
+        reasonLabel: 'سبب الإلغاء',
+        otherPlaceholder: 'اكتب سبب الإلغاء هنا (اختياري)...',
+        refundNotice: 'سياسة الاسترداد تُحدّد لاحقاً من الإدارة.',
+        confirmBtn: 'تأكيد الإلغاء',
+        keepBtn: 'إبقاء الحجز',
+        reasons: [
+          { id: 'plans_changed', label: 'تغيّرت خططي' },
+          { id: 'another_provider', label: 'وجدت مزود خدمة آخر' },
+          { id: 'time_inconvenient', label: 'الوقت غير مناسب' },
+          { id: 'booked_mistake', label: 'حجزت عن طريق الخطأ' },
+          { id: 'other', label: 'سبب آخر' },
+        ],
+        cancelledState: {
+          title: 'تم إلغاء الحجز',
+          desc: 'تم تسجيل إلغاء حجزك بنجاح. سياسة الاسترداد ستُحدّد لاحقاً من الإدارة.',
+          reasonLbl: 'سبب الإلغاء المختار',
+          resetBtn: 'العودة لمعاينة الشاشة',
+        },
+        keptState: {
+          title: 'تم الإبقاء على الحجز',
+          desc: 'حجزك لا يزال مؤكداً وفي موعده المحدد. يسعدنا خدمتك!',
+          resetBtn: 'العودة لمعاينة الشاشة',
+        },
+      },
+      en: {
+        dir: 'ltr',
+        langBtn: 'العربية',
+        backAria: 'Back',
+        backToast: 'Back button tapped',
+        title: 'Cancel Booking',
+        subtitle: 'Are you sure you want to cancel this booking?',
+        labelService: 'Service',
+        valService: 'Deep Cleaning',
+        labelProvider: 'Provider',
+        valProvider: 'Gulf Cleaning',
+        labelAppointment: 'Appointment',
+        valAppointment: 'Monday 7 • 10:00 AM',
+        reasonLabel: 'Cancellation Reason',
+        otherPlaceholder: 'Write your cancellation reason here (optional)...',
+        refundNotice: 'Refund policy will be determined later by management.',
+        confirmBtn: 'Confirm Cancellation',
+        keepBtn: 'Keep Booking',
+        reasons: [
+          { id: 'plans_changed', label: 'My plans changed' },
+          { id: 'another_provider', label: 'Found another provider' },
+          { id: 'time_inconvenient', label: 'Time is no longer convenient' },
+          { id: 'booked_mistake', label: 'Booked by mistake' },
+          { id: 'other', label: 'Other reason' },
+        ],
+        cancelledState: {
+          title: 'Booking Cancelled',
+          desc: 'Your booking cancellation has been recorded. Refund policy will be determined later by management.',
+          reasonLbl: 'Selected Reason',
+          resetBtn: 'Back to Cancellation Screen',
+        },
+        keptState: {
+          title: 'Booking Kept',
+          desc: 'Your booking remains active as scheduled. We look forward to serving you!',
+          resetBtn: 'Back to Cancellation Screen',
+        },
+      },
+    };
+
+    // Application State
+    let currentLang = 'ar';
+    let selectedReasonId = 'plans_changed';
+    let isDropdownOpen = false;
+    let activeOverlayState = null; // null | 'cancelled' | 'kept'
+    let toastTimeout = null;
+
+    // DOM Elements
+    const htmlEl = document.documentElement;
+    const langToggleBtn = document.getElementById('lang-toggle-btn');
+    const backBtn = document.getElementById('back-btn');
+    const backChevron = document.getElementById('back-chevron');
+    const pageTitle = document.getElementById('page-title');
+    const pageSubtitle = document.getElementById('page-subtitle');
+    const labelService = document.getElementById('label-service');
+    const valService = document.getElementById('val-service');
+    const labelProvider = document.getElementById('label-provider');
+    const valProvider = document.getElementById('val-provider');
+    const labelAppointment = document.getElementById('label-appointment');
+    const valAppointment = document.getElementById('val-appointment');
+    const reasonLabel = document.getElementById('reason-label');
+    const reasonTrigger = document.getElementById('reason-trigger');
+    const selectedReasonText = document.getElementById('selected-reason-text');
+    const dropdownChevron = document.getElementById('dropdown-chevron');
+    const reasonMenu = document.getElementById('reason-menu');
+    const dropdownWrapper = document.getElementById('dropdown-wrapper');
+    const otherNoteContainer = document.getElementById('other-note-container');
+    const otherNoteInput = document.getElementById('other-note-input');
+    const refundNoticeText = document.getElementById('refund-notice-text');
+    const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+    const keepBookingBtn = document.getElementById('keep-booking-btn');
+
+    const mainScreen = document.getElementById('main-screen');
+    const statusScreen = document.getElementById('status-screen');
+    const statusIconWrapper = document.getElementById('status-icon-wrapper');
+    const statusTitle = document.getElementById('status-title');
+    const statusDesc = document.getElementById('status-desc');
+    const summaryServiceLbl = document.getElementById('summary-service-lbl');
+    const summaryServiceVal = document.getElementById('summary-service-val');
+    const summaryDateLbl = document.getElementById('summary-date-lbl');
+    const summaryDateVal = document.getElementById('summary-date-val');
+    const summaryReasonRow = document.getElementById('summary-reason-row');
+    const summaryReasonLbl = document.getElementById('summary-reason-lbl');
+    const summaryReasonVal = document.getElementById('summary-reason-val');
+    const summaryNoteVal = document.getElementById('summary-note-val');
+    const resetScreenBtn = document.getElementById('reset-screen-btn');
+
+    const toastBanner = document.getElementById('toast-banner');
+    const toastText = document.getElementById('toast-text');
+
+    // Helper: Show subtle toast inside phone frame
+    function showToast(message) {
+      toastText.textContent = message;
+      toastBanner.classList.remove('opacity-0', '-translate-y-2');
+      toastBanner.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        toastBanner.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    // Render Dropdown Options based on current language
+    function renderDropdownOptions() {
+      const t = i18n[currentLang];
+      reasonMenu.innerHTML = '';
+
+      t.reasons.forEach((reason) => {
+        const isSelected = reason.id === selectedReasonId;
+        if (isSelected) {
+          selectedReasonText.textContent = reason.label;
+        }
+
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        li.className = `px-4 py-3 text-[14.5px] cursor-pointer flex items-center justify-between transition-colors ${
+          isSelected
+            ? 'bg-amberBrand-banner/70 font-bold text-ink-primary'
+            : 'text-ink-primary hover:bg-cream-bg font-medium'
+        }`;
+
+        const span = document.createElement('span');
+        span.textContent = reason.label;
+        li.appendChild(span);
+
+        if (isSelected) {
+          const check = document.createElement('span');
+          check.innerHTML = `
+            <svg class="w-4 h-4 text-amberBrand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          `;
+          li.appendChild(check);
+        }
+
+        li.addEventListener('click', () => {
+          selectedReasonId = reason.id;
+          closeDropdown();
+          renderDropdownOptions();
+          toggleOtherNoteField();
+        });
+
+        reasonMenu.appendChild(li);
+      });
+    }
+
+    function toggleOtherNoteField() {
+      if (selectedReasonId === 'other') {
+        otherNoteContainer.classList.remove('hidden');
+      } else {
+        otherNoteContainer.classList.add('hidden');
+      }
+    }
+
+    function openDropdown() {
+      isDropdownOpen = true;
+      reasonMenu.classList.remove('hidden');
+      reasonTrigger.setAttribute('aria-expanded', 'true');
+      dropdownChevron.classList.add('rotate-180');
+    }
+
+    function closeDropdown() {
+      isDropdownOpen = false;
+      reasonMenu.classList.add('hidden');
+      reasonTrigger.setAttribute('aria-expanded', 'false');
+      dropdownChevron.classList.remove('rotate-180');
+    }
+
+    // Update all UI texts & direction
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+
+      htmlEl.setAttribute('lang', lang);
+      htmlEl.setAttribute('dir', t.dir);
+
+      // Flip back chevron: '>' in RTL (points right), '<' in LTR (points left)
+      if (t.dir === 'ltr') {
+        backChevron.style.transform = 'scaleX(-1)';
+      } else {
+        backChevron.style.transform = 'scaleX(1)';
+      }
+
+      langToggleBtn.textContent = t.langBtn;
+      backBtn.setAttribute('aria-label', t.backAria);
+      pageTitle.textContent = t.title;
+      pageSubtitle.textContent = t.subtitle;
+
+      labelService.textContent = t.labelService;
+      valService.textContent = t.valService;
+      labelProvider.textContent = t.labelProvider;
+      valProvider.textContent = t.valProvider;
+      labelAppointment.textContent = t.labelAppointment;
+      valAppointment.textContent = t.valAppointment;
+
+      reasonLabel.textContent = t.reasonLabel;
+      otherNoteInput.placeholder = t.otherPlaceholder;
+      refundNoticeText.textContent = t.refundNotice;
+      confirmCancelBtn.textContent = t.confirmBtn;
+      keepBookingBtn.textContent = t.keepBtn;
+
+      renderDropdownOptions();
+
+      // If an overlay state is currently visible, refresh its text too
+      if (activeOverlayState) {
+        showStatusScreen(activeOverlayState);
+      }
+    }
+
+    // Transition to Status Screen ('cancelled' or 'kept')
+    function showStatusScreen(type) {
+      activeOverlayState = type;
+      const t = i18n[currentLang];
+      const selectedObj = t.reasons.find((r) => r.id === selectedReasonId) || t.reasons[0];
+
+      summaryServiceLbl.textContent = t.labelService;
+      summaryServiceVal.textContent = t.valService;
+      summaryDateLbl.textContent = t.labelAppointment;
+      summaryDateVal.textContent = t.valAppointment;
+
+      if (type === 'cancelled') {
+        statusIconWrapper.className =
+          'w-20 h-20 rounded-full bg-amberBrand-banner border border-amberBrand/40 flex items-center justify-center mb-5 shadow-sm';
+        statusIconWrapper.innerHTML = `
+          <svg class="w-9 h-9 text-amberBrand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        `;
+        statusTitle.textContent = t.cancelledState.title;
+        statusDesc.textContent = t.cancelledState.desc;
+        resetScreenBtn.textContent = t.cancelledState.resetBtn;
+
+        summaryReasonRow.classList.remove('hidden');
+        summaryReasonLbl.textContent = t.cancelledState.reasonLbl;
+        summaryReasonVal.textContent = selectedObj.label;
+
+        const customNote = otherNoteInput.value.trim();
+        if (selectedReasonId === 'other' && customNote) {
+          summaryNoteVal.textContent = `"${customNote}"`;
+          summaryNoteVal.classList.remove('hidden');
+        } else {
+          summaryNoteVal.classList.add('hidden');
+        }
+      } else {
+        statusIconWrapper.className =
+          'w-20 h-20 rounded-full bg-[#E5EFE4] border border-[#96B894] flex items-center justify-center mb-5 shadow-sm';
+        statusIconWrapper.innerHTML = `
+          <svg class="w-9 h-9 text-[#2E5E2C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        `;
+        statusTitle.textContent = t.keptState.title;
+        statusDesc.textContent = t.keptState.desc;
+        resetScreenBtn.textContent = t.keptState.resetBtn;
+        summaryReasonRow.classList.add('hidden');
+      }
+
+      mainScreen.classList.add('hidden');
+      statusScreen.classList.remove('hidden');
+    }
+
+    function returnToMainScreen() {
+      activeOverlayState = null;
+      statusScreen.classList.add('hidden');
+      mainScreen.classList.remove('hidden');
+    }
+
+    // Event Listeners
+    langToggleBtn.addEventListener('click', () => {
+      closeDropdown();
+      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    });
+
+    backBtn.addEventListener('click', () => {
+      closeDropdown();
+      showToast(i18n[currentLang].backToast);
+    });
+
+    reasonTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isDropdownOpen) {
+        closeDropdown();
+      } else {
+        openDropdown();
+      }
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (isDropdownOpen && !dropdownWrapper.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    confirmCancelBtn.addEventListener('click', () => {
+      closeDropdown();
+      showStatusScreen('cancelled');
+    });
+
+    keepBookingBtn.addEventListener('click', () => {
+      closeDropdown();
+      showStatusScreen('kept');
+    });
+
+    resetScreenBtn.addEventListener('click', () => {
+      returnToMainScreen();
+    });
+
+    // Initialize UI on load
+    applyLanguage('ar');
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

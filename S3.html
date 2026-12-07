@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — بيانات الشركة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Onboarding Step 2/6 Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #E7E2D6;
+      --bg-canvas: #F3EFE4;
+      --bg-surface: #FAF8F3;
+      --bg-focus: #FFFFFF;
+      --bg-badge: #DCEAE4;
+
+      --ink-primary: #1F2924;
+      --ink-muted: #6B726E;
+      --ink-placeholder: #9C9688;
+      --ink-forest: #144E3A;
+      --ink-cta: #1A1A1A;
+      --ink-white: #FFFFFF;
+      --ink-error: #B33A2E;
+
+      --border-control: #C5BCAA;
+      --border-card: #D8D0BE;
+      --border-error: #C95B4E;
+
+      --step-inactive: #E3DCCB;
+      --step-active: #144E3A;
+
+      --cta-amber: #F0A929;
+      --cta-amber-hover: #DF981B;
+
+      --frame-shadow: 0 22px 54px rgba(20, 78, 58, 0.13);
+      --control-shadow: 0 3px 10px rgba(31, 41, 36, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 28px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered Mobile Screen Shell (Zero Horizontal Overflow)
+    ========================================================================= */
+    .onboarding-step2-frame {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      min-height: 820px;
+      background-color: var(--bg-canvas);
+      border-radius: 28px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--frame-shadow);
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .step2-top-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================================
+       Top Header Row:
+       RTL: Right -> Circular ">" back button; Center -> "الخطوة 2/6"; Left -> "English" pill
+    ========================================================================= */
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--control-shadow);
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: #f1ece0;
+      border-color: #b4aa94;
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .step-indicator-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 7px 17px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--control-shadow);
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: #f1ece0;
+      border-color: #b4aa94;
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       6-Segment Progress Bar:
+       Steps 1 & 2 active in #144E3A; Steps 3-6 in #E3DCCB
+    ========================================================================= */
+    .progress-segments {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .progress-seg {
+      height: 4.5px;
+      border-radius: 999px;
+      background-color: var(--step-inactive);
+      transition: background-color 0.2s ease;
+    }
+
+    .progress-seg.is-active {
+      background-color: var(--step-active);
+    }
+
+    /* =========================================================================
+       Title & Subtitle Block
+    ========================================================================= */
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: start;
+      margin-bottom: 2px;
+    }
+
+    .main-heading {
+      font-family: 'Cairo', 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .sub-heading {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       Company Details Form Fields & Two-Column Floor / Office Row
+    ========================================================================= */
+    .company-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      text-align: start;
+    }
+
+    .field-input {
+      width: 100%;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      box-shadow: var(--control-shadow);
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field-input::placeholder {
+      color: var(--ink-placeholder);
+      font-weight: 600;
+    }
+
+    .field-input:hover {
+      border-color: #b4aa94;
+    }
+
+    .field-input:focus {
+      background-color: var(--bg-focus);
+      border-color: var(--ink-forest);
+      box-shadow: 0 0 0 3px rgba(20, 78, 58, 0.08);
+    }
+
+    .field-input.is-invalid {
+      border-color: var(--border-error);
+      box-shadow: 0 0 0 3px rgba(179, 58, 46, 0.09);
+    }
+
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .error-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-error);
+      line-height: 1.35;
+      display: none;
+      text-align: start;
+    }
+
+    .error-hint.is-visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       Bottom Primary Golden-Amber CTA ("متابعة" in #F0A929)
+    ========================================================================= */
+    .bottom-cta-wrap {
+      position: sticky;
+      bottom: 8px;
+      padding-top: 8px;
+      z-index: 15;
+    }
+
+    .continue-amber-btn {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-cta);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(240, 169, 41, 0.25);
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .continue-amber-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .continue-amber-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      width: calc(100% - 32px);
+      max-width: 378px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(20, 78, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Company Details Summary Sheet Modal
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 36, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 410px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-control);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(20, 78, 58, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-control);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .step-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-forest);
+      background-color: var(--bg-badge);
+      border-radius: 999px;
+      padding: 3px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .summary-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .summary-k {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .summary-v {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+      line-height: 1.4;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sheet-secondary-btn {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-secondary-btn:hover {
+      background-color: #ebe4d5;
+    }
+  </style>
+</head>
+<body>
+  <main class="onboarding-step2-frame" id="providerOnboardingStep2">
+    <div class="step2-top-section">
+      <!-- Top Header: Right -> Circular ">" back button; Center -> "الخطوة 2/6"; Left -> "English" pill -->
+      <header class="header-row">
+        <button type="button" class="back-circle-btn" id="backBtn" aria-label="رجوع">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <span class="step-indicator-text" id="stepIndicatorText">الخطوة 2/6</span>
+
+        <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+      </header>
+
+      <!-- 6-Segment Step Progress Bar (Steps 1 & 2 Active in #144E3A) -->
+      <div class="progress-segments" aria-hidden="true">
+        <span class="progress-seg is-active"></span>
+        <span class="progress-seg is-active"></span>
+        <span class="progress-seg"></span>
+        <span class="progress-seg"></span>
+        <span class="progress-seg"></span>
+        <span class="progress-seg"></span>
+      </div>
+
+      <!-- Title & Subtitle -->
+      <div class="title-group">
+        <h1 class="main-heading" id="mainHeading">بيانات الشركة</h1>
+        <p class="sub-heading" id="subHeading">أين نجد مكتبك؟</p>
+      </div>
+
+      <!-- Company Details Form -->
+      <form class="company-form" id="companyDetailsForm" novalidate>
+        <div class="field-block">
+          <label class="field-label" for="companyNameInput" id="lblCompanyName">اسم الشركة</label>
+          <input
+            type="text"
+            class="field-input"
+            id="companyNameInput"
+            placeholder="نظافة الخليج للخدمات"
+          />
+          <span class="error-hint" id="companyNameError"></span>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="addressInput" id="lblAddress">العنوان</label>
+          <input
+            type="text"
+            class="field-input"
+            id="addressInput"
+            placeholder="شارع الشيخ زايد، دبي"
+          />
+          <span class="error-hint" id="addressError"></span>
+        </div>
+
+        <!-- Two-Column Row Side by Side:
+             RTL Right column -> "الطابق" (Floor) placeholder "5"
+             RTL Left column  -> "رقم المكتب" (Office Number) placeholder "504" -->
+        <div class="two-col-row">
+          <div class="field-block">
+            <label class="field-label" for="floorInput" id="lblFloor">الطابق</label>
+            <input
+              type="text"
+              inputmode="numeric"
+              class="field-input"
+              id="floorInput"
+              placeholder="5"
+            />
+            <span class="error-hint" id="floorError"></span>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="officeNumberInput" id="lblOfficeNumber">رقم المكتب</label>
+            <input
+              type="text"
+              inputmode="numeric"
+              class="field-input"
+              id="officeNumberInput"
+              placeholder="504"
+            />
+            <span class="error-hint" id="officeNumberError"></span>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Bottom Primary Golden-Amber CTA -->
+    <div class="bottom-cta-wrap">
+      <button type="button" class="continue-amber-btn" id="continueBtn">متابعة</button>
+    </div>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Summary & Next Step Modal Sheet -->
+  <div class="sheet-backdrop" id="summarySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitleText">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-top-row">
+        <h2 class="sheet-title" id="sheetTitleText"></h2>
+        <span class="step-badge" id="sheetStepBadge"></span>
+      </div>
+      <p class="sheet-desc" id="sheetDescText"></p>
+      <div class="summary-card" id="summaryRows"></div>
+      <div class="sheet-actions">
+        <button type="button" class="continue-amber-btn" id="proceedStep3Btn"></button>
+        <button type="button" class="sheet-secondary-btn" id="editDetailsBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        stepLabel: "الخطوة 2/6",
+        mainHeading: "بيانات الشركة",
+        subHeading: "أين نجد مكتبك؟",
+        lblCompanyName: "اسم الشركة",
+        companyPlaceholder: "نظافة الخليج للخدمات",
+        lblAddress: "العنوان",
+        addressPlaceholder: "شارع الشيخ زايد، دبي",
+        lblFloor: "الطابق",
+        floorPlaceholder: "5",
+        lblOfficeNumber: "رقم المكتب",
+        officePlaceholder: "504",
+        continueBtn: "متابعة",
+        errCompanyName: "أدخل اسم الشركة أو المنشأة.",
+        errAddress: "أدخل عنوان المكتب في الإمارات.",
+        errFloor: "أدخل رقم الطابق.",
+        errOfficeNumber: "أدخل رقم المكتب.",
+        validationToast: "يرجى إكمال بيانات الشركة المطلوبة قبل المتابعة.",
+        backToast: "العودة إلى الخطوة 1/6 — بيانات التواصل.",
+        sheetTitle: "ملخص بيانات الشركة",
+        sheetBadge: "الخطوة 2/6",
+        sheetDesc: "تم التحقق من بيانات المكتب وموقعه ضمن تسجيل مزود الخدمة في بيتنا.",
+        lblSummaryCompany: "اسم الشركة",
+        lblSummaryAddress: "العنوان",
+        lblSummaryFloor: "الطابق",
+        lblSummaryOffice: "رقم المكتب",
+        proceedBtn: "الانتقال إلى الخطوة 3/6",
+        editBtn: "تعديل البيانات",
+        proceedToast: "تم حفظ بيانات الشركة — جاهز للانتقال إلى الخطوة 3/6."
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        stepLabel: "Step 2/6",
+        mainHeading: "Company Details",
+        subHeading: "Where can we find your office?",
+        lblCompanyName: "Company Name",
+        companyPlaceholder: "Gulf Cleaning Services",
+        lblAddress: "Address",
+        addressPlaceholder: "Sheikh Zayed Road, Dubai",
+        lblFloor: "Floor",
+        floorPlaceholder: "5",
+        lblOfficeNumber: "Office Number",
+        officePlaceholder: "504",
+        continueBtn: "Continue",
+        errCompanyName: "Enter your company or establishment name.",
+        errAddress: "Enter your office address.",
+        errFloor: "Enter the floor number.",
+        errOfficeNumber: "Enter the office number.",
+        validationToast: "Please complete all company details before continuing.",
+        backToast: "Returning to Step 1/6 — Contact Details.",
+        sheetTitle: "Company Details Summary",
+        sheetBadge: "Step 2/6",
+        sheetDesc: "Office location details verified for Baytna provider onboarding.",
+        lblSummaryCompany: "Company Name",
+        lblSummaryAddress: "Address",
+        lblSummaryFloor: "Floor",
+        lblSummaryOffice: "Office Number",
+        proceedBtn: "Proceed to Step 3/6",
+        editBtn: "Edit Details",
+        proceedToast: "Company details saved — ready for Step 3/6."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      companyName: "",
+      address: "",
+      floor: "",
+      officeNumber: ""
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2600);
+    }
+
+    function clearFieldValidation(inputId, errorId) {
+      document.getElementById(inputId).classList.remove("is-invalid");
+      const errEl = document.getElementById(errorId);
+      errEl.textContent = "";
+      errEl.classList.remove("is-visible");
+    }
+
+    function validateCompanyForm() {
+      const c = COPY[state.lang];
+      const checks = [
+        { inputId: "companyNameInput", errorId: "companyNameError", msg: c.errCompanyName },
+        { inputId: "addressInput", errorId: "addressError", msg: c.errAddress },
+        { inputId: "floorInput", errorId: "floorError", msg: c.errFloor },
+        { inputId: "officeNumberInput", errorId: "officeNumberError", msg: c.errOfficeNumber }
+      ];
+
+      let allValid = true;
+      const values = {};
+
+      checks.forEach(({ inputId, errorId, msg }) => {
+        const inputEl = document.getElementById(inputId);
+        const errEl = document.getElementById(errorId);
+        const val = inputEl.value.trim();
+        values[inputId] = val;
+
+        if (!val) {
+          inputEl.classList.add("is-invalid");
+          errEl.textContent = msg;
+          errEl.classList.add("is-visible");
+          allValid = false;
+        } else {
+          inputEl.classList.remove("is-invalid");
+          errEl.textContent = "";
+          errEl.classList.remove("is-visible");
+        }
+      });
+
+      return {
+        valid: allValid,
+        companyName: values.companyNameInput,
+        address: values.addressInput,
+        floor: values.floorInput,
+        officeNumber: values.officeNumberInput
+      };
+    }
+
+    function openSummarySheet(data) {
+      const c = COPY[state.lang];
+      document.getElementById("sheetTitleText").textContent = c.sheetTitle;
+      document.getElementById("sheetStepBadge").textContent = c.sheetBadge;
+      document.getElementById("sheetDescText").textContent = c.sheetDesc;
+      document.getElementById("proceedStep3Btn").textContent = c.proceedBtn;
+      document.getElementById("editDetailsBtn").textContent = c.editBtn;
+
+      document.getElementById("summaryRows").innerHTML = `
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSummaryCompany}</span>
+          <span class="summary-v">${data.companyName}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSummaryAddress}</span>
+          <span class="summary-v">${data.address}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSummaryFloor}</span>
+          <span class="summary-v">${data.floor}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSummaryOffice}</span>
+          <span class="summary-v">${data.officeNumber}</span>
+        </div>
+      `;
+
+      document.getElementById("summarySheet").classList.add("is-open");
+    }
+
+    function closeSummarySheet() {
+      document.getElementById("summarySheet").classList.remove("is-open");
+    }
+
+    function renderStep2Screen() {
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("stepIndicatorText").textContent = c.stepLabel;
+      document.getElementById("mainHeading").textContent = c.mainHeading;
+      document.getElementById("subHeading").textContent = c.subHeading;
+
+      document.getElementById("lblCompanyName").textContent = c.lblCompanyName;
+      const companyEl = document.getElementById("companyNameInput");
+      companyEl.placeholder = c.companyPlaceholder;
+      companyEl.style.textAlign = isAr ? "right" : "left";
+
+      document.getElementById("lblAddress").textContent = c.lblAddress;
+      const addressEl = document.getElementById("addressInput");
+      addressEl.placeholder = c.addressPlaceholder;
+      addressEl.style.textAlign = isAr ? "right" : "left";
+
+      document.getElementById("lblFloor").textContent = c.lblFloor;
+      const floorEl = document.getElementById("floorInput");
+      floorEl.placeholder = c.floorPlaceholder;
+      floorEl.style.textAlign = isAr ? "right" : "left";
+
+      document.getElementById("lblOfficeNumber").textContent = c.lblOfficeNumber;
+      const officeEl = document.getElementById("officeNumberInput");
+      officeEl.placeholder = c.officePlaceholder;
+      officeEl.style.textAlign = isAr ? "right" : "left";
+
+      document.getElementById("continueBtn").textContent = c.continueBtn;
+    }
+
+    // Event Listeners
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.companyName = document.getElementById("companyNameInput").value;
+      state.address = document.getElementById("addressInput").value;
+      state.floor = document.getElementById("floorInput").value;
+      state.officeNumber = document.getElementById("officeNumberInput").value;
+
+      state.lang = state.lang === "ar" ? "en" : "ar";
+
+      clearFieldValidation("companyNameInput", "companyNameError");
+      clearFieldValidation("addressInput", "addressError");
+      clearFieldValidation("floorInput", "floorError");
+      clearFieldValidation("officeNumberInput", "officeNumberError");
+
+      renderStep2Screen();
+
+      document.getElementById("companyNameInput").value = state.companyName;
+      document.getElementById("addressInput").value = state.address;
+      document.getElementById("floorInput").value = state.floor;
+      document.getElementById("officeNumberInput").value = state.officeNumber;
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    [
+      { inputId: "companyNameInput", errorId: "companyNameError", key: "companyName" },
+      { inputId: "addressInput", errorId: "addressError", key: "address" },
+      { inputId: "floorInput", errorId: "floorError", key: "floor" },
+      { inputId: "officeNumberInput", errorId: "officeNumberError", key: "officeNumber" }
+    ].forEach(({ inputId, errorId, key }) => {
+      document.getElementById(inputId).addEventListener("input", (e) => {
+        state[key] = e.target.value;
+        clearFieldValidation(inputId, errorId);
+      });
+    });
+
+    document.getElementById("continueBtn").addEventListener("click", () => {
+      const result = validateCompanyForm();
+      if (!result.valid) {
+        showToast(COPY[state.lang].validationToast);
+        return;
+      }
+      state.companyName = result.companyName;
+      state.address = result.address;
+      state.floor = result.floor;
+      state.officeNumber = result.officeNumber;
+      openSummarySheet(result);
+    });
+
+    document.getElementById("editDetailsBtn").addEventListener("click", closeSummarySheet);
+
+    document.getElementById("proceedStep3Btn").addEventListener("click", () => {
+      closeSummarySheet();
+      showToast(COPY[state.lang].proceedToast);
+    });
+
+    document.getElementById("summarySheet").addEventListener("click", (e) => {
+      if (e.target.id === "summarySheet") {
+        closeSummarySheet();
+      }
+    });
+
+    renderStep2Screen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

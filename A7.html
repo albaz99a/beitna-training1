@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — ورقة الإتمام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Completion Certificate Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #e5e0d5;
+      --bg-screen: #F2ECE0;
+      --bg-card: #FAF6EE;
+      --bg-banner-mint: #E6F1ED;
+      --ink-deep-green: #17362A;
+      --ink-muted: #6E7670;
+      --amber-primary: #E8A326;
+      --amber-hover: #d59219;
+      --border-hairline: #4A5A46;
+      --border-soft: rgba(74, 90, 70, 0.24);
+      --border-dashed: #C7BDAA;
+      --danger-text: #a62b24;
+      --danger-soft: #fae4e4;
+      --screen-shadow: 0 22px 52px rgba(23, 54, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-deep-green);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 28px;
+    }
+
+    /* =========================================================================
+       Mobile Portrait Screen Container
+    ========================================================================= */
+    .mobile-screen {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      min-height: 820px;
+      background-color: var(--bg-screen);
+      border-radius: 28px;
+      padding: 20px 16px 24px;
+      box-shadow: var(--screen-shadow);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .top-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================================
+       Top Header Bar:
+       RTL: Right side has back button "<" + bold title "ورقة الإتمام"; Left has "English" pill
+    ========================================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .header-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--ink-deep-green);
+      border: 1px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: #f4efe3;
+      border-color: var(--border-hairline);
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .page-heading {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink-deep-green);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-card);
+      color: var(--ink-deep-green);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: #f4efe3;
+      border-color: var(--border-hairline);
+    }
+
+    /* =========================================================================
+       Main Certificate Card (#FAF6EE, rounded 18px)
+    ========================================================================= */
+    .certificate-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px 16px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-heading {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-deep-green);
+      line-height: 1.3;
+    }
+
+    .certificate-ref {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      direction: ltr;
+    }
+
+    .meta-rows {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(74, 90, 70, 0.14);
+    }
+
+    .meta-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .meta-value {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-deep-green);
+      text-align: end;
+    }
+
+    /* Dashed Client Signature Verification Box */
+    .signature-box {
+      width: 100%;
+      background-color: #f5f0e5;
+      border: 1.5px dashed var(--border-dashed);
+      border-radius: 14px;
+      padding: 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .signature-box:hover {
+      background-color: #efe9db;
+      border-color: var(--border-hairline);
+    }
+
+    .signature-box:active {
+      transform: scale(0.99);
+    }
+
+    .signature-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-deep-green);
+      line-height: 1.4;
+    }
+
+    /* =========================================================================
+       Soft Mint Upload Verification Banner (#E6F1ED, rounded 14px)
+    ========================================================================= */
+    .upload-banner {
+      background-color: var(--bg-banner-mint);
+      border: 1px solid rgba(23, 54, 42, 0.12);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--ink-deep-green);
+      flex-shrink: 0;
+    }
+
+    .upload-banner-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-deep-green);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       Bottom Action Area (#E8A326 Primary + Outlined Cream Secondary)
+    ========================================================================= */
+    .bottom-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: auto;
+    }
+
+    .primary-amber-btn {
+      width: 100%;
+      background-color: var(--amber-primary);
+      color: var(--ink-deep-green);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .primary-amber-btn:hover {
+      background-color: var(--amber-hover);
+    }
+
+    .primary-amber-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-cream-btn {
+      width: 100%;
+      background-color: var(--bg-card);
+      color: var(--ink-deep-green);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .secondary-cream-btn:hover {
+      background-color: #f4efe3;
+      border-color: var(--border-hairline);
+    }
+
+    .secondary-cream-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Toast Notification Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      width: calc(100% - 32px);
+      max-width: 358px;
+      background-color: var(--ink-deep-green);
+      color: var(--bg-card);
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(23, 54, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Modals & Drawers
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 28, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 358px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 22px 48px rgba(23, 54, 42, 0.25);
+      animation: modalPop 0.18s ease;
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-deep-green);
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .detail-box {
+      background-color: var(--bg-screen);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .detail-key {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .detail-val {
+      color: var(--ink-deep-green);
+      font-weight: 800;
+    }
+
+    .code-copy-btn {
+      background-color: var(--bg-banner-mint);
+      color: var(--ink-deep-green);
+      border: 1px solid rgba(23, 54, 42, 0.22);
+      border-radius: 8px;
+      padding: 2px 9px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .correction-textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      background-color: var(--bg-screen);
+      color: var(--ink-deep-green);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    .correction-textarea:focus {
+      border-color: var(--border-hairline);
+    }
+
+    .error-msg {
+      display: none;
+      background-color: var(--danger-soft);
+      color: var(--danger-text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .error-msg.is-shown {
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-confirm-btn {
+      width: 100%;
+      background-color: var(--amber-primary);
+      color: var(--ink-deep-green);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-confirm-btn:hover {
+      background-color: var(--amber-hover);
+    }
+
+    .modal-ghost-btn {
+      width: 100%;
+      background-color: var(--bg-screen);
+      color: var(--ink-deep-green);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-screen" id="completionReviewScreen">
+    <div class="top-section">
+      <!-- Top Bar: Right -> "<" button + "ورقة الإتمام"; Left -> "English" pill -->
+      <header class="top-bar">
+        <div class="header-right-group">
+          <button type="button" class="back-circle-btn" id="backBtn" aria-label="رجوع">&lt;</button>
+          <h1 class="page-heading" id="pageHeading">ورقة الإتمام</h1>
+        </div>
+        <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+      </header>
+
+      <!-- Main Certificate Card -->
+      <section class="certificate-card" aria-label="إقرار إتمام خدمة">
+        <div class="card-top-meta">
+          <h2 class="card-heading" id="cardHeading">إقرار إتمام خدمة</h2>
+          <span class="certificate-ref">BT-20418</span>
+        </div>
+
+        <div class="meta-rows">
+          <div class="meta-row">
+            <span class="meta-label" id="lblClient">العميل</span>
+            <span class="meta-value" id="valClient">أحمد محمد</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label" id="lblProvider">المزود</span>
+            <span class="meta-value" id="valProvider">نظافة الخليج</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label" id="lblAmount">المبلغ</span>
+            <span class="meta-value" id="valAmount">180 د.إ</span>
+          </div>
+        </div>
+
+        <!-- Dashed Client Signature Verification Box -->
+        <button type="button" class="signature-box" id="signatureBoxBtn" aria-label="تفاصيل توقيع العميل">
+          <span class="signature-text" id="signatureBoxText">توقيع العميل موجود</span>
+        </button>
+      </section>
+
+      <!-- Soft Mint Upload Confirmation Banner -->
+      <div class="upload-banner" role="status">
+        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span class="upload-banner-text" id="uploadBannerText">رفع العميل والمزود نسخة من الورقة.</span>
+      </div>
+    </div>
+
+    <!-- Bottom Action Buttons -->
+    <div class="bottom-actions">
+      <button type="button" class="primary-amber-btn" id="approveCertificateBtn">قبول الورقة</button>
+      <button type="button" class="secondary-cream-btn" id="requestCorrectionBtn">طلب تصحيح</button>
+    </div>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Signature Verification Details Modal -->
+  <div class="modal-backdrop" id="signatureModal" role="dialog" aria-modal="true" aria-labelledby="sigModalTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="sigModalTitle"></h2>
+      <p class="modal-desc" id="sigModalDesc"></p>
+      <div class="detail-box" id="sigDetailBox"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-ghost-btn" id="closeSigModalBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Approval Confirmation Modal -->
+  <div class="modal-backdrop" id="approveModal" role="dialog" aria-modal="true" aria-labelledby="approveModalTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="approveModalTitle"></h2>
+      <p class="modal-desc" id="approveModalDesc"></p>
+      <div class="detail-box" id="approveSummaryBox"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-confirm-btn" id="confirmApproveBtn"></button>
+        <button type="button" class="modal-ghost-btn" id="undoToPendingBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request Correction Modal -->
+  <div class="modal-backdrop" id="correctionModal" role="dialog" aria-modal="true" aria-labelledby="correctionModalTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="correctionModalTitle"></h2>
+      <p class="modal-desc" id="correctionModalDesc"></p>
+      <textarea class="correction-textarea" id="correctionNoteInput"></textarea>
+      <div class="error-msg" id="correctionErrorMsg"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-confirm-btn" id="confirmCorrectionBtn"></button>
+        <button type="button" class="modal-ghost-btn" id="cancelCorrectionBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIRMATION_CODE = "SIG-BT20418-AE";
+
+    const COPY = {
+      ar: {
+        langBtn: "English",
+        pageHeading: "ورقة الإتمام",
+        cardHeading: "إقرار إتمام خدمة",
+        lblClient: "العميل",
+        valClient: "أحمد محمد",
+        lblProvider: "المزود",
+        valProvider: "نظافة الخليج",
+        lblAmount: "المبلغ",
+        valAmount: "180 د.إ",
+        signatureBoxText: "توقيع العميل موجود",
+        uploadBannerText: "رفع العميل والمزود نسخة من الورقة.",
+        approveBtn: "قبول الورقة",
+        correctionBtn: "طلب تصحيح",
+        closeBtn: "إغلاق",
+        undoBtn: "إعادة إلى بانتظار المراجعة",
+        backToast: "العودة إلى قائمة أوراق الإتمام (BT-20418).",
+        copiedToast: "تم نسخ رمز التأكيد بنجاح.",
+        sigTitle: "تفاصيل توقيع العميل",
+        sigDesc: "تم التحقق من توقيع العميل إلكترونياً على إقرار إتمام الخدمة.",
+        sigTimeLabel: "وقت التوقيع",
+        sigTimeVal: "06 ديسمبر 2026، 07:32 ص",
+        sigMethodLabel: "طريقة التوقيع",
+        sigMethodVal: "توقيع رقمي موثّق عبر تطبيق بيتنا",
+        sigCodeLabel: "رمز التأكيد",
+        copyLabel: "نسخ",
+        copiedLabel: "تم النسخ",
+        approveTitle: "تم قبول الورقة",
+        approveDesc: "تم اعتماد ورقة الإتمام للطلب BT-20418 وترحيلها للمعالجة.",
+        approveStatusLabel: "الحالة الحالية",
+        approveStatusVal: "مقبولة",
+        approveToast: "تم اعتماد ورقة الإتمام BT-20418.",
+        pendingToast: "تمت إعادة ورقة الإتمام BT-20418 إلى بانتظار المراجعة.",
+        correctionTitle: "طلب تصحيح للورقة",
+        correctionDesc: "اكتب ملاحظة مختصرة توضح المطلوب تصحيحه قبل إرسال الطلب.",
+        correctionPlaceholder: "مثال: يرجى توضيح توقيع العميل أو إرفاق صفحة واضحة...",
+        correctionRequiredErr: "يرجى إدخال ملاحظة مختصرة قبل تأكيد طلب التصحيح.",
+        sendCorrectionBtn: "إرسال طلب التصحيح",
+        correctionSentToast: (note) => `تم إرسال طلب التصحيح: «${note}»`
+      },
+      en: {
+        langBtn: "العربية",
+        pageHeading: "Completion Certificate",
+        cardHeading: "Service Completion Statement",
+        lblClient: "Client",
+        valClient: "Ahmed Mohamed",
+        lblProvider: "Provider",
+        valProvider: "Gulf Cleaning",
+        lblAmount: "Amount",
+        valAmount: "180 AED",
+        signatureBoxText: "Client signature present",
+        uploadBannerText: "Both client and provider uploaded a copy of the sheet.",
+        approveBtn: "Accept Certificate",
+        correctionBtn: "Request Correction",
+        closeBtn: "Close",
+        undoBtn: "Reset to Pending Review",
+        backToast: "Returning to Completion Certificates (BT-20418).",
+        copiedToast: "Confirmation code copied.",
+        sigTitle: "Client Signature Details",
+        sigDesc: "Client digital signature verified on the service completion statement.",
+        sigTimeLabel: "Signed At",
+        sigTimeVal: "06 Dec 2026, 07:32 AM",
+        sigMethodLabel: "Verification Method",
+        sigMethodVal: "Verified In-App Digital Signature",
+        sigCodeLabel: "Confirmation Code",
+        copyLabel: "Copy",
+        copiedLabel: "Copied",
+        approveTitle: "Certificate Accepted",
+        approveDesc: "Completion certificate for BT-20418 has been accepted.",
+        approveStatusLabel: "Current Status",
+        approveStatusVal: "Accepted",
+        approveToast: "Certificate BT-20418 accepted.",
+        pendingToast: "Certificate BT-20418 reset to pending review.",
+        correctionTitle: "Request Certificate Correction",
+        correctionDesc: "Enter a brief note explaining what needs correction before confirming.",
+        correctionPlaceholder: "Example: Please provide a clearer client signature...",
+        correctionRequiredErr: "Please enter a brief note before confirming the correction request.",
+        sendCorrectionBtn: "Confirm Correction Request",
+        correctionSentToast: (note) => `Correction requested: "${note}"`
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      status: "pending", // 'pending' | 'accepted' | 'correction_requested'
+      correctionNote: "",
+      copiedCode: false
+    };
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toastEl = document.getElementById("toastBanner");
+      toastEl.textContent = message;
+      toastEl.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("is-shown");
+      }, 2600);
+    }
+
+    function copyCodeToClipboard(text) {
+      try {
+        const input = document.createElement("input");
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+        state.copiedCode = true;
+        renderSignatureModal();
+        showToast(COPY[state.lang].copiedToast);
+        setTimeout(() => {
+          state.copiedCode = false;
+          renderSignatureModal();
+        }, 1600);
+      } catch (err) {
+        // Ignore clipboard errors in restricted frames
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("is-open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("is-open");
+    }
+
+    function renderSignatureModal() {
+      const c = COPY[state.lang];
+      document.getElementById("sigModalTitle").textContent = c.sigTitle;
+      document.getElementById("sigModalDesc").textContent = c.sigDesc;
+      document.getElementById("closeSigModalBtn").textContent = c.closeBtn;
+
+      const copyBtnLabel = state.copiedCode ? c.copiedLabel : c.copyLabel;
+      document.getElementById("sigDetailBox").innerHTML = `
+        <div class="detail-item">
+          <span class="detail-key">${c.sigTimeLabel}</span>
+          <span class="detail-val">${c.sigTimeVal}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">${c.sigMethodLabel}</span>
+          <span class="detail-val">${c.sigMethodVal}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">${c.sigCodeLabel}</span>
+          <span class="detail-val" style="display:flex;align-items:center;gap:6px;direction:ltr;">
+            <span>${CONFIRMATION_CODE}</span>
+            <button type="button" class="code-copy-btn" id="copySigCodeBtn">${copyBtnLabel}</button>
+          </span>
+        </div>
+      `;
+
+      document.getElementById("copySigCodeBtn").addEventListener("click", () => {
+        copyCodeToClipboard(CONFIRMATION_CODE);
+      });
+    }
+
+    function renderApproveModal() {
+      const c = COPY[state.lang];
+      document.getElementById("approveModalTitle").textContent = c.approveTitle;
+      document.getElementById("approveModalDesc").textContent = c.approveDesc;
+      document.getElementById("confirmApproveBtn").textContent = c.closeBtn;
+      document.getElementById("undoToPendingBtn").textContent = c.undoBtn;
+
+      document.getElementById("approveSummaryBox").innerHTML = `
+        <div class="detail-item">
+          <span class="detail-key">${c.lblClient}</span>
+          <span class="detail-val">${c.valClient}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">${c.lblProvider}</span>
+          <span class="detail-val">${c.valProvider}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">${c.lblAmount}</span>
+          <span class="detail-val">${c.valAmount}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">${c.approveStatusLabel}</span>
+          <span class="detail-val">${c.approveStatusVal}</span>
+        </div>
+      `;
+    }
+
+    function renderCorrectionModal() {
+      const c = COPY[state.lang];
+      document.getElementById("correctionModalTitle").textContent = c.correctionTitle;
+      document.getElementById("correctionModalDesc").textContent = c.correctionDesc;
+      document.getElementById("correctionNoteInput").placeholder = c.correctionPlaceholder;
+      document.getElementById("correctionErrorMsg").textContent = c.correctionRequiredErr;
+      document.getElementById("confirmCorrectionBtn").textContent = c.sendCorrectionBtn;
+      document.getElementById("cancelCorrectionBtn").textContent = c.closeBtn;
+    }
+
+    function renderScreen() {
+      const c = COPY[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("pageHeading").textContent = c.pageHeading;
+      document.getElementById("cardHeading").textContent = c.cardHeading;
+      document.getElementById("lblClient").textContent = c.lblClient;
+      document.getElementById("valClient").textContent = c.valClient;
+      document.getElementById("lblProvider").textContent = c.lblProvider;
+      document.getElementById("valProvider").textContent = c.valProvider;
+      document.getElementById("lblAmount").textContent = c.lblAmount;
+      document.getElementById("valAmount").textContent = c.valAmount;
+      document.getElementById("signatureBoxText").textContent = c.signatureBoxText;
+      document.getElementById("uploadBannerText").textContent = c.uploadBannerText;
+      document.getElementById("approveCertificateBtn").textContent = c.approveBtn;
+      document.getElementById("requestCorrectionBtn").textContent = c.correctionBtn;
+
+      renderSignatureModal();
+      renderApproveModal();
+      renderCorrectionModal();
+    }
+
+    // Top-right "<" back button
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    // AR / EN language toggle
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderScreen();
+    });
+
+    // Dashed signature box modal
+    document.getElementById("signatureBoxBtn").addEventListener("click", () => {
+      renderSignatureModal();
+      openModal("signatureModal");
+    });
+
+    document.getElementById("closeSigModalBtn").addEventListener("click", () => {
+      closeModal("signatureModal");
+    });
+
+    // Approve button -> confirmation modal + state + undo option
+    document.getElementById("approveCertificateBtn").addEventListener("click", () => {
+      state.status = "accepted";
+      renderApproveModal();
+      openModal("approveModal");
+      showToast(COPY[state.lang].approveToast);
+    });
+
+    document.getElementById("confirmApproveBtn").addEventListener("click", () => {
+      closeModal("approveModal");
+    });
+
+    document.getElementById("undoToPendingBtn").addEventListener("click", () => {
+      state.status = "pending";
+      closeModal("approveModal");
+      showToast(COPY[state.lang].pendingToast);
+    });
+
+    // Request correction button -> modal requiring brief note
+    document.getElementById("requestCorrectionBtn").addEventListener("click", () => {
+      const inputEl = document.getElementById("correctionNoteInput");
+      inputEl.value = state.correctionNote;
+      document.getElementById("correctionErrorMsg").classList.remove("is-shown");
+      renderCorrectionModal();
+      openModal("correctionModal");
+      setTimeout(() => inputEl.focus(), 50);
+    });
+
+    document.getElementById("confirmCorrectionBtn").addEventListener("click", () => {
+      const note = document.getElementById("correctionNoteInput").value.trim();
+      const errEl = document.getElementById("correctionErrorMsg");
+      if (!note) {
+        errEl.classList.add("is-shown");
+        return;
+      }
+      state.correctionNote = note;
+      state.status = "correction_requested";
+      errEl.classList.remove("is-shown");
+      closeModal("correctionModal");
+      showToast(COPY[state.lang].correctionSentToast(note));
+    });
+
+    document.getElementById("cancelCorrectionBtn").addEventListener("click", () => {
+      closeModal("correctionModal");
+    });
+
+    // Backdrop dismiss on outer click
+    ["signatureModal", "approveModal", "correctionModal"].forEach((modalId) => {
+      document.getElementById(modalId).addEventListener("click", (e) => {
+        if (e.target.id === modalId) {
+          closeModal(modalId);
+        }
+      });
+    });
+
+    renderScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

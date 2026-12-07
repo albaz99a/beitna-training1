@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — رصيدي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Lalezar&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Wallet / Balance Design System
+    ========================================================================= */
+    :root {
+      --bg-outer: #DDE0E2;
+      --bg-canvas: #F3EFE4;
+      --bg-card: #F8F5EE;
+      --bg-card-hover: #F4EFE3;
+      --bg-forest-card: #0F3D2E;
+      --bg-forest-card-hover: #144A38;
+      --bg-bottom-nav: #F8F5EE;
+      --bg-pill-available: #DCEAE5;
+      --bg-pill-held: #F5E5C0;
+
+      --ink-forest: #144E3A;
+      --ink-display: #0F3D2E;
+      --ink-primary: #1E221E;
+      --ink-lang-btn: #2A261E;
+      --ink-muted: #6E695F;
+      --ink-soft-mint: #C9DED5;
+      --ink-pill-held: #7A520B;
+      --ink-white: #FFFFFF;
+
+      --border-desktop: #C8C0AE;
+      --border-lang-btn: #8A8168;
+      --border-card: #DDD4C2;
+      --border-divider: #E6DEC9;
+      --border-nav: #DED6C6;
+
+      --cta-amber: #EEAA2B;
+      --cta-amber-hover: #DC981A;
+
+      --frame-shadow: 0 22px 54px rgba(15, 61, 46, 0.14);
+      --card-shadow: 0 4px 14px rgba(30, 34, 30, 0.035);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered Mobile Viewport Container (max-width: 430px, min-height: 100vh)
+    ========================================================================= */
+    .wallet-mobile-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 460px) {
+      body {
+        padding: 18px 12px;
+        align-items: flex-start;
+      }
+
+      .wallet-mobile-shell {
+        min-height: 860px;
+        border-radius: 28px;
+        border: 1px solid var(--border-desktop);
+        box-shadow: var(--frame-shadow);
+        overflow: clip;
+      }
+    }
+
+    /* =========================================================================
+       Scrollable Wallet Content Area
+    ========================================================================= */
+    .wallet-scroll-body {
+      padding: 20px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+    }
+
+    .top-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .lang-toggle-pill {
+      margin-inline-end: auto;
+      background-color: var(--bg-card);
+      color: var(--ink-lang-btn);
+      border: 1px solid var(--border-lang-btn);
+      border-radius: 999px;
+      padding: 7px 20px;
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .lang-toggle-pill:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--ink-forest);
+    }
+
+    .lang-toggle-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Main Header Block ("رصيدي" / "My Balance")
+    ========================================================================= */
+    .wallet-header-block {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: start;
+    }
+
+    .wallet-display-title {
+      font-family: 'Lalezar', 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--ink-display);
+      line-height: 1.24;
+      letter-spacing: 0;
+    }
+
+    html[lang="en"] .wallet-display-title {
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .wallet-subtitle {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    /* =========================================================================
+       Two-Column Balance Summary Cards (gap: 12px)
+    ========================================================================= */
+    .balance-cards-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .balance-summary-card {
+      border: none;
+      border-radius: 20px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: start;
+      cursor: pointer;
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      transition: transform 0.15s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .balance-summary-card:active {
+      transform: scale(0.985);
+    }
+
+    .balance-summary-card.is-available {
+      background-color: var(--bg-forest-card);
+      color: var(--ink-white);
+      box-shadow: 0 10px 24px rgba(15, 61, 46, 0.18);
+    }
+
+    .balance-summary-card.is-available:hover {
+      background-color: var(--bg-forest-card-hover);
+    }
+
+    .balance-summary-card.is-warranty {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--card-shadow);
+    }
+
+    .balance-summary-card.is-warranty:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-lang-btn);
+    }
+
+    .balance-card-label {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.38;
+    }
+
+    .balance-summary-card.is-available .balance-card-label {
+      color: var(--ink-soft-mint);
+    }
+
+    .balance-summary-card.is-warranty .balance-card-label {
+      color: var(--ink-muted);
+    }
+
+    .balance-card-amount {
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.15;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .balance-summary-card.is-available .balance-card-amount {
+      color: var(--ink-white);
+    }
+
+    .balance-summary-card.is-warranty .balance-card-amount {
+      color: var(--ink-primary);
+    }
+
+    /* =========================================================================
+       Recent Orders Section ("آخر الطلبات" / "Recent Orders")
+    ========================================================================= */
+    .recent-orders-section {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .recent-orders-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .recent-orders-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      text-align: start;
+    }
+
+    .recent-filter-chip {
+      background-color: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--border-card);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .recent-filter-chip:hover {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border-color: var(--border-lang-btn);
+    }
+
+    .order-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-balance-card {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: start;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .order-balance-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-lang-btn);
+    }
+
+    .order-balance-card:active {
+      transform: scale(0.99);
+    }
+
+    .order-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .order-service-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .order-warranty-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .order-payout-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .order-net-amount {
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .order-status-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 3px 12px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .order-status-pill.is-available {
+      background-color: var(--bg-pill-available);
+      color: var(--ink-forest);
+    }
+
+    .order-status-pill.is-held {
+      background-color: var(--bg-pill-held);
+      color: var(--ink-pill-held);
+    }
+
+    /* =========================================================================
+       Sticky Bottom Navigation Bar
+    ========================================================================= */
+    .sticky-bottom-nav {
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--bg-bottom-nav);
+      border-top: 1px solid var(--border-nav);
+      padding: 10px 8px 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 25;
+    }
+
+    .bottom-nav-item {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      padding: 2px 4px;
+      transition: color 0.15s ease, transform 0.14s ease;
+    }
+
+    .bottom-nav-item:hover {
+      color: var(--ink-primary);
+    }
+
+    .bottom-nav-item:active {
+      transform: scale(0.96);
+    }
+
+    .bottom-nav-icon-wrap {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s ease, padding 0.16s ease, color 0.16s ease;
+    }
+
+    .bottom-nav-item.is-active .bottom-nav-icon-wrap {
+      background-color: var(--bg-pill-available);
+      border-radius: 16px;
+      padding: 6px 20px;
+      color: var(--ink-forest);
+    }
+
+    .bottom-nav-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: inherit;
+    }
+
+    .bottom-nav-item.is-active .bottom-nav-label {
+      color: var(--ink-forest);
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .wallet-toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      width: calc(100% - 36px);
+      max-width: 394px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(15, 61, 46, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .wallet-toast.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Bottom Sheet Modal (Balance Inspection & Order Payout Breakdown)
+    ========================================================================= */
+    .wallet-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 61, 46, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .wallet-sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .wallet-sheet-panel {
+      width: 100%;
+      max-width: 416px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(15, 61, 46, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-card);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-display);
+    }
+
+    .sheet-status-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 3px 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-status-badge.is-available {
+      background-color: var(--bg-pill-available);
+      color: var(--ink-forest);
+    }
+
+    .sheet-status-badge.is-held {
+      background-color: var(--bg-pill-held);
+      color: var(--ink-pill-held);
+    }
+
+    .sheet-subtext {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .sheet-breakdown-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-line-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .sheet-line-key {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .sheet-line-val {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+    }
+
+    .sheet-line-divider {
+      height: 1px;
+      background-color: var(--border-divider);
+      margin: 2px 0;
+    }
+
+    .sheet-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 2px;
+    }
+
+    .sheet-total-key {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .sheet-total-val {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--ink-forest);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .sheet-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sheet-primary-amber-btn {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-primary);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .sheet-primary-amber-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .sheet-close-btn {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-close-btn:hover {
+      background-color: #ebe4d5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wallet-mobile-shell" id="baytnaProviderWallet">
+    <main class="wallet-scroll-body">
+      <!-- Top Language Pill Row -->
+      <div class="top-bar-row">
+        <button type="button" class="lang-toggle-pill" id="langToggleBtn">English</button>
+      </div>
+
+      <!-- Main Header ("رصيدي" / "My Balance") -->
+      <header class="wallet-header-block">
+        <h1 class="wallet-display-title" id="walletHeading">رصيدي</h1>
+        <p class="wallet-subtitle" id="walletSubtitle">يحوّل فريق بيتنا المتاح إلى حسابك البنكي.</p>
+      </header>
+
+      <!-- Two-Column Balance Summary Cards -->
+      <section class="balance-cards-grid" aria-label="ملخص الرصيد">
+        <button type="button" class="balance-summary-card is-available" id="availableBalanceCard">
+          <span class="balance-card-label" id="availableCardLabel">متاح للتحويل</span>
+          <span class="balance-card-amount" id="availableCardAmount">810 د.إ</span>
+        </button>
+
+        <button type="button" class="balance-summary-card is-warranty" id="warrantyBalanceCard">
+          <span class="balance-card-label" id="warrantyCardLabel">بانتظار انتهاء الضمان</span>
+          <span class="balance-card-amount" id="warrantyCardAmount">285 د.إ</span>
+        </button>
+      </section>
+
+      <!-- Recent Orders Section ("آخر الطلبات" / "Recent Orders") -->
+      <section class="recent-orders-section" aria-label="آخر الطلبات">
+        <div class="recent-orders-heading-row">
+          <h2 class="recent-orders-heading" id="recentOrdersHeading">آخر الطلبات</h2>
+          <button type="button" class="recent-filter-chip" id="filterCycleBtn"></button>
+        </div>
+
+        <div class="order-cards-stack" id="orderCardsStack"></div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav class="sticky-bottom-nav" id="stickyBottomNav" aria-label="التنقل السفلي"></nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="wallet-toast" id="walletToast" role="status" aria-live="polite"></div>
+
+  <!-- Details Bottom Sheet Modal -->
+  <div class="wallet-sheet-backdrop" id="walletSheetModal" role="dialog" aria-modal="true" aria-labelledby="sheetHeading">
+    <div class="wallet-sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-title-row">
+        <h2 class="sheet-heading" id="sheetHeading"></h2>
+        <span class="sheet-status-badge" id="sheetStatusBadge"></span>
+      </div>
+      <p class="sheet-subtext" id="sheetSubtext"></p>
+
+      <div class="sheet-breakdown-card" id="sheetBreakdownCard"></div>
+
+      <div class="sheet-actions-col" id="sheetActionsCol"></div>
+    </div>
+  </div>
+
+  <script>
+    const ORDERS_DATA = [
+      {
+        id: "plumbing-dec2",
+        orderRef: "BT-20391",
+        service: { ar: "سباكة", en: "Plumbing" },
+        warrantyNote: { ar: "انتهى الضمان 2 ديسمبر", en: "Warranty ended Dec 2" },
+        settlementDate: { ar: "2 ديسمبر 2026", en: "Dec 2, 2026" },
+        grossAmount: 180,
+        commissionAmount: 45,
+        netAmount: 135,
+        status: "available"
+      },
+      {
+        id: "ac-dec9",
+        orderRef: "BT-20404",
+        service: { ar: "تكييف", en: "AC Maintenance" },
+        warrantyNote: { ar: "ينتهي الضمان 9 ديسمبر", en: "Warranty ends Dec 9" },
+        settlementDate: { ar: "9 ديسمبر 2026", en: "Dec 9, 2026" },
+        grossAmount: 189.33,
+        commissionAmount: 47.33,
+        netAmount: 142,
+        status: "held"
+      },
+      {
+        id: "pest-jun2027",
+        orderRef: "BT-20412",
+        service: { ar: "مكافحة حشرات", en: "Pest Control" },
+        warrantyNote: { ar: "ينتهي الضمان 3 يونيو 2027", en: "Warranty ends Jun 3, 2027" },
+        settlementDate: { ar: "3 يونيو 2027", en: "Jun 3, 2027" },
+        grossAmount: 190.67,
+        commissionAmount: 47.67,
+        netAmount: 143,
+        status: "held"
+      },
+      {
+        id: "post-construction-nov28",
+        orderRef: "BT-20378",
+        service: { ar: "ما بعد البناء", en: "Post-Construction" },
+        warrantyNote: { ar: "بدون ضمان • تأكد الإتمام 28 نوفمبر", en: "No warranty • Completed Nov 28" },
+        settlementDate: { ar: "28 نوفمبر 2026", en: "Nov 28, 2026" },
+        grossAmount: 400,
+        commissionAmount: 100,
+        netAmount: 300,
+        status: "available"
+      }
+    ];
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        docTitle: "بيتنا — رصيدي",
+        langBtn: "English",
+        langToast: "تم التبديل إلى العربية (RTL).",
+        heading: "رصيدي",
+        subtitle: "يحوّل فريق بيتنا المتاح إلى حسابك البنكي.",
+        availableLabel: "متاح للتحويل",
+        availableAmount: "810 د.إ",
+        warrantyLabel: "بانتظار انتهاء الضمان",
+        warrantyAmount: "285 د.إ",
+        recentHeading: "آخر الطلبات",
+        filterAll: "الكل (4)",
+        filterAvailable: "متاح (2)",
+        filterHeld: "معلّق (2)",
+        pillAvailable: "متاح",
+        pillHeld: "معلّق",
+        currencySuffix: "د.إ",
+        closeBtn: "إغلاق",
+        availableSheetTitle: "الرصيد المتاح للتحويل",
+        availableSheetBadge: "متاح",
+        availableSheetDesc: "يتولى فريق بيتنا تحويل الرصيد المتاح تلقائياً إلى حسابك البنكي المعتمد.",
+        lblAvailableNet: "المتاح للتحويل الآن",
+        lblPayoutCycle: "دورة التحويل",
+        valPayoutCycle: "تحويل أسبوعي تلقائي (الأحد)",
+        lblBankAccount: "الحساب البنكي المعتمد",
+        valBankAccount: "مصرف أبوظبي الإسلامي •••• 4821",
+        lblSettledOrdersCount: "الطلبات الجاهزة للتحويل",
+        valSettledOrdersCount: "طلبان (سباكة، ما بعد البناء)",
+        requestTransferBtn: "إشعار فريق بيتنا بطلب التحويل",
+        transferRequestedToast: "تم تسجيل طلب إشعار فريق بيتنا لتحويل 810 د.إ إلى حسابك البنكي.",
+        warrantySheetTitle: "بانتظار انتهاء الضمان",
+        warrantySheetBadge: "معلّق",
+        warrantySheetDesc: "تُحفظ مستحقات الطلبات ذات فترة الضمان حتى انتهاء الضمان دون ملاحظات من العميل.",
+        lblHeldTotal: "إجمالي الرصيد المعلّق",
+        lblNearestRelease: "أقرب موعد تحرير",
+        valNearestRelease: "9 ديسمبر 2026 (تكييف)",
+        lblHeldOrdersCount: "الطلبات قيد الضمان",
+        valHeldOrdersCount: "طلبان (تكييف، مكافحة حشرات)",
+        lblWarrantyRule: "آلية التحويل بعد الضمان",
+        valWarrantyRule: "يُرحّل تلقائياً إلى المتاح بعد انتهاء الضمان",
+        lblOrderCode: "رقم الطلب",
+        lblGrossPrice: "إجمالي قيمة الخدمة",
+        lblCommission: "عمولة بيتنا 25%",
+        lblWarrantyStatus: "حالة الضمان / الموعد",
+        lblNetPayout: "صافي مستحقاتك",
+        tabs: {
+          orders: { label: "الطلبات", toast: "فتح «الطلبات» — الصفحة الحالية هي «رصيدي»." },
+          services: { label: "خدماتي", toast: "فتح «خدماتي» — الصفحة الحالية هي «رصيدي»." },
+          wallet: { label: "رصيدي", toast: "أنت بالفعل في صفحة «رصيدي»." },
+          account: { label: "حسابي", toast: "فتح «حسابي» — الصفحة الحالية هي «رصيدي»." }
+        }
+      },
+      en: {
+        dir: "ltr",
+        docTitle: "Baytna — My Balance",
+        langBtn: "العربية",
+        langToast: "Switched to English (LTR).",
+        heading: "My Balance",
+        subtitle: "The Baytna team transfers available funds to your bank account.",
+        availableLabel: "Available for Transfer",
+        availableAmount: "810 AED",
+        warrantyLabel: "Awaiting Warranty Expiry",
+        warrantyAmount: "285 AED",
+        recentHeading: "Recent Orders",
+        filterAll: "All (4)",
+        filterAvailable: "Available (2)",
+        filterHeld: "Held (2)",
+        pillAvailable: "Available",
+        pillHeld: "Held",
+        currencySuffix: "AED",
+        closeBtn: "Close",
+        availableSheetTitle: "Available for Transfer",
+        availableSheetBadge: "Available",
+        availableSheetDesc: "The Baytna team transfers available funds to your verified bank account.",
+        lblAvailableNet: "Available Balance",
+        lblPayoutCycle: "Transfer Schedule",
+        valPayoutCycle: "Automated weekly batch (Sunday)",
+        lblBankAccount: "Linked Bank Account",
+        valBankAccount: "Abu Dhabi Islamic Bank •••• 4821",
+        lblSettledOrdersCount: "Settled Orders Included",
+        valSettledOrdersCount: "2 orders (Plumbing, Post-Construction)",
+        requestTransferBtn: "Notify Baytna Team for Transfer",
+        transferRequestedToast: "Notification logged for Baytna team regarding 810 AED available balance.",
+        warrantySheetTitle: "Awaiting Warranty Expiry",
+        warrantySheetBadge: "Held",
+        warrantySheetDesc: "Payouts for orders with a warranty window stay held until the warranty period ends.",
+        lblHeldTotal: "Total Held Balance",
+        lblNearestRelease: "Next Release Date",
+        valNearestRelease: "Dec 9, 2026 (AC Maintenance)",
+        lblHeldOrdersCount: "Orders Under Warranty",
+        valHeldOrdersCount: "2 orders (AC Maintenance, Pest Control)",
+        lblWarrantyRule: "Post-Warranty Settlement",
+        valWarrantyRule: "Moves to Available automatically upon expiry",
+        lblOrderCode: "Order Reference",
+        lblGrossPrice: "Gross Service Value",
+        lblCommission: "Baytna Commission (25%)",
+        lblWarrantyStatus: "Warranty / Completion",
+        lblNetPayout: "Your Net Payout",
+        tabs: {
+          orders: { label: "Orders", toast: "Opening “Orders” — currently viewing “My Balance”." },
+          services: { label: "My Services", toast: "Opening “My Services” — currently viewing “My Balance”." },
+          wallet: { label: "My Balance", toast: "You are already on “My Balance”." },
+          account: { label: "My Account", toast: "Opening “My Account” — currently viewing “My Balance”." }
+        }
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      filter: "all" // "all" | "available" | "held"
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("walletToast");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2700);
+    }
+
+    function formatMoney(num, lang) {
+      const hasDecimals = Math.abs(num % 1) > 0.001;
+      const formatted = hasDecimals ? num.toFixed(2) : String(Math.round(num));
+      return lang === "ar" ? `${formatted} د.إ` : `${formatted} AED`;
+    }
+
+    function renderFilterChip() {
+      const c = COPY[state.lang];
+      const chip = document.getElementById("filterCycleBtn");
+      if (state.filter === "all") chip.textContent = c.filterAll;
+      else if (state.filter === "available") chip.textContent = c.filterAvailable;
+      else chip.textContent = c.filterHeld;
+    }
+
+    function renderOrderCards() {
+      const c = COPY[state.lang];
+      const stack = document.getElementById("orderCardsStack");
+      stack.innerHTML = "";
+
+      const filtered = ORDERS_DATA.filter((item) => {
+        if (state.filter === "all") return true;
+        return item.status === state.filter;
+      });
+
+      filtered.forEach((order) => {
+        const isAvailable = order.status === "available";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "order-balance-card";
+
+        const infoCol = document.createElement("div");
+        infoCol.className = "order-info-col";
+
+        const serviceTitle = document.createElement("span");
+        serviceTitle.className = "order-service-name";
+        serviceTitle.textContent = order.service[state.lang];
+
+        const warrantyNote = document.createElement("span");
+        warrantyNote.className = "order-warranty-note";
+        warrantyNote.textContent = order.warrantyNote[state.lang];
+
+        infoCol.appendChild(serviceTitle);
+        infoCol.appendChild(warrantyNote);
+
+        const payoutCol = document.createElement("div");
+        payoutCol.className = "order-payout-col";
+
+        const amountSpan = document.createElement("span");
+        amountSpan.className = "order-net-amount";
+        amountSpan.textContent = formatMoney(order.netAmount, state.lang);
+
+        const pillSpan = document.createElement("span");
+        pillSpan.className = "order-status-pill " + (isAvailable ? "is-available" : "is-held");
+        pillSpan.textContent = isAvailable ? c.pillAvailable : c.pillHeld;
+
+        payoutCol.appendChild(amountSpan);
+        payoutCol.appendChild(pillSpan);
+
+        btn.appendChild(infoCol);
+        btn.appendChild(payoutCol);
+
+        btn.addEventListener("click", () => openOrderBreakdownSheet(order));
+        stack.appendChild(btn);
+      });
+    }
+
+    function getNavIcon(tabKey) {
+      if (tabKey === "orders") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"></circle>
+          <circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+          <circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"></circle>
+        </svg>`;
+      }
+      if (tabKey === "services") {
+        return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+        </svg>`;
+      }
+      if (tabKey === "wallet") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z"></path>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+          <circle cx="17" cy="13.5" r="1.2" fill="currentColor" stroke="none"></circle>
+        </svg>`;
+      }
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 21a8 8 0 0 0-16 0"></path>
+        <circle cx="12" cy="8" r="4"></circle>
+      </svg>`;
+    }
+
+    function renderBottomNav() {
+      const c = COPY[state.lang];
+      const nav = document.getElementById("stickyBottomNav");
+      nav.innerHTML = "";
+
+      const navOrder =
+        state.lang === "ar"
+          ? ["orders", "services", "wallet", "account"]
+          : ["orders", "services", "wallet", "account"];
+
+      navOrder.forEach((tabKey) => {
+        const isActive = tabKey === "wallet";
+        const tabInfo = c.tabs[tabKey];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bottom-nav-item" + (isActive ? " is-active" : "");
+        btn.setAttribute("aria-current", isActive ? "page" : "false");
+
+        const iconWrap = document.createElement("span");
+        iconWrap.className = "bottom-nav-icon-wrap";
+        iconWrap.innerHTML = getNavIcon(tabKey);
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "bottom-nav-label";
+        labelSpan.textContent = tabInfo.label;
+
+        btn.appendChild(iconWrap);
+        btn.appendChild(labelSpan);
+
+        btn.addEventListener("click", () => {
+          showToast(tabInfo.toast);
+        });
+
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderWalletScreen() {
+      const c = COPY[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+      document.title = c.docTitle;
+
+      document.getElementById("langToggleBtn").textContent = c.langBtn;
+      document.getElementById("walletHeading").textContent = c.heading;
+      document.getElementById("walletSubtitle").textContent = c.subtitle;
+
+      document.getElementById("availableCardLabel").textContent = c.availableLabel;
+      document.getElementById("availableCardAmount").textContent = c.availableAmount;
+      document.getElementById("warrantyCardLabel").textContent = c.warrantyLabel;
+      document.getElementById("warrantyCardAmount").textContent = c.warrantyAmount;
+
+      document.getElementById("recentOrdersHeading").textContent = c.recentHeading;
+
+      renderFilterChip();
+      renderOrderCards();
+      renderBottomNav();
+    }
+
+    function openSheet() {
+      document.getElementById("walletSheetModal").classList.add("is-open");
+    }
+
+    function closeSheet() {
+      document.getElementById("walletSheetModal").classList.remove("is-open");
+    }
+
+    function openAvailableBalanceSheet() {
+      const c = COPY[state.lang];
+      document.getElementById("sheetHeading").textContent = c.availableSheetTitle;
+
+      const badge = document.getElementById("sheetStatusBadge");
+      badge.textContent = c.availableSheetBadge;
+      badge.className = "sheet-status-badge is-available";
+
+      document.getElementById("sheetSubtext").textContent = c.availableSheetDesc;
+      document.getElementById("sheetBreakdownCard").innerHTML = `
+        <div class="sheet-line-row">
+          <span class="sheet-line-key">${c.lblPayoutCycle}</span>
+          <span class="sheet-line-val">${c.valPayoutCycle}</span>
+        </div>
+        <div class="sheet-line-row">
+          <span class="sheet-line-key">${c.lblBankAccount}</span>
+          <span class="sheet-line-val">${c.valBankAccount}</span>
+        </div>
+        <div class="sheet-line-row">
+          <span class="sheet-line-key">${c.lblSettledOrdersCount}</span>
+          <span class="sheet-line-val">${c.valSettledOrdersCount}</span>
+        </div>
+        <div class="sheet-line-divider"></div>
+        <div class="sheet-total-row">
+          <span class="sheet-total-key">${c.lblAvailableNet}</span>
+          <span class="sheet-total-val">${c.availableAmount}</span>
+        </div>
+      `;
+
+      const actions = document.getElementById("sheetActionsCol");
+      actions.innerHTML = "";
+
+      const notifyBtn = document.createElement("button");
+      notifyBtn.type = "button";
+      notifyBtn.className = "sheet-primary-amber-btn";
+      notifyBtn.textContent = c.requestTransferBtn;
+      notifyBtn.addEventListener("click", () => {
+        closeSheet();
+        showToast(c.transferRequestedToast);
+      });
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "sheet-close-btn";
+      closeBtn.textContent = c.closeBtn;
+      closeBtn.addEventListener("click", closeSheet);
+
+      actions.appendChild(notifyBtn);
+      actions.appendChild(closeBtn);
+      openSheet();
+    }
+
+    function openWarrantyBalanceSheet() {
+      const c = COPY[state.lang];
+      document.getElementById("sheetHeading").textContent = c.warrantySheetTitle;
+
+      const badge = document.getElementById("sheetStatusBadge");
+      badge.textContent = c.warrantySheetBadge;
+      badge.className = "sheet-status-badge is-held";
+
+      document.getElementById("sheetSubtext").textContent = c.warrantySheetDesc;
+      document.getElementById("sheetBreakdownCard").innerHTML = `
+        <div class="sheet-line-row">
+          <span class="sheet-line-key">${c.lblNearestRelease}</span>
+          <span class="sheet-line-val">${c.valNearestRelease}</span>
+        </div>
+        <div class="sheet-line-row">
+          <span class="sheet-line-key">${c.lblHeldOrdersCount}</span>
+          <span class="sheet-line-val">${c.valHeldOrdersCount}</span>
+        </div>
+        <div class="sheet-line-row">
+          <span class="sheet-line-key">${c.lblWarrantyRule}</span>
+          <span class="sheet-line-val">${c.valWarrantyRule}</span>
+        </div>
+        <div class="sheet-line-divider"></div>
+        <div class="sheet-total-row">
+          <span class="sheet-total-key">${c.lblHeldTotal}</span>
+          <span class="sheet-total-val" style="color:var(--ink-primary);">${c.warrantyAmount}</span>
+        </div>
+      `;
+
+      const actions = document.getElementById("sheetActionsCol");
+      actions.innerHTML = "";
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "sheet-close-btn";
+      closeBtn.textContent = c.closeBtn;
+      closeBtn.addEventListener("click", closeSheet);
+
+      actions.appendChild(closeBtn);
+      openSheet();
+    }
+
+    function openOrderBreakdownSheet(order) {
+      const c = COPY[state.lang];
+      const isAvailable = order.status === "available";
+
+      document.getElementById("sheetHeading").textContent = order.service[state.lang];
+
+      const badge = document.getElementById("sheetStatusBadge");
+      badge.textContent = isAvailable ? c.pillAvailable : c.pillHeld;
+      badge.className = "sheet-status-badge " + (isAvailable ? "is-available" : "is-held");
+
+      document.getElementById("sheetSubtext").textContent = c.subtitle;
+
+      const commFormatted =
+        state.lang === "ar"
+          ? `${Math.abs(order.commissionAmount) % 1 > 0.001 ? order.commissionAmount.toFixed(2) : Math.round(order.commissionAmount)}- د.إ`
+          : `-${Math.abs(order.commissionAmount) % 1 > 0.001 ? order.commissionAmount.toFixed(2) : Math.round(order.commissionAmount)} AED`;
+
+      document.getElementById("sheetBreakdownCard").innerHTML = `
+        <div class="sheet-line-row">
+          <span class="sheet-line-key">${c.lblOrderCode}</span>
+          <span class="sheet-line-val">${order.orderRef}</span>
+        </div>
+        <div class="sheet-line-row">
+          <span class="sheet-line-key">${c.lblWarrantyStatus}</span>
+          <span class="sheet-line-val">${order.warrantyNote[state.lang]}</span>
+        </div>
+        <div class="sheet-line-row">
+          <span class="sheet-line-key">${c.lblGrossPrice}</span>
+          <span class="sheet-line-val">${formatMoney(order.grossAmount, state.lang)}</span>
+        </div>
+        <div class="sheet-line-row">
+          <span class="sheet-line-key">${c.lblCommission}</span>
+          <span class="sheet-line-val">${commFormatted}</span>
+        </div>
+        <div class="sheet-line-divider"></div>
+        <div class="sheet-total-row">
+          <span class="sheet-total-key">${c.lblNetPayout}</span>
+          <span class="sheet-total-val">${formatMoney(order.netAmount, state.lang)}</span>
+        </div>
+      `;
+
+      const actions = document.getElementById("sheetActionsCol");
+      actions.innerHTML = "";
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "sheet-close-btn";
+      closeBtn.textContent = c.closeBtn;
+      closeBtn.addEventListener("click", closeSheet);
+
+      actions.appendChild(closeBtn);
+      openSheet();
+    }
+
+    // Event Bindings
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderWalletScreen();
+      showToast(COPY[state.lang].langToast);
+    });
+
+    document.getElementById("availableBalanceCard").addEventListener("click", openAvailableBalanceSheet);
+    document.getElementById("warrantyBalanceCard").addEventListener("click", openWarrantyBalanceSheet);
+
+    document.getElementById("filterCycleBtn").addEventListener("click", () => {
+      if (state.filter === "all") state.filter = "available";
+      else if (state.filter === "available") state.filter = "held";
+      else state.filter = "all";
+      renderFilterChip();
+      renderOrderCards();
+    });
+
+    document.getElementById("walletSheetModal").addEventListener("click", (e) => {
+      if (e.target.id === "walletSheetModal") {
+        closeSheet();
+      }
+    });
+
+    renderWalletScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

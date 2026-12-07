@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — ابدأ كمزود خدمة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Onboarding Step 1/6 Design Tokens
+    ========================================================================= */
+    :root {
+      --bg-outer: #E8E3D8;
+      --bg-canvas: #F3EFE4;
+      --bg-card: #FBF9F4;
+      --bg-input-focus: #FFFFFF;
+
+      --ink-primary: #1F2924;
+      --ink-muted: #6E6D66;
+      --ink-placeholder: #8F8B80;
+      --ink-forest: #144E3A;
+      --ink-cta: #1A1A1A;
+      --ink-white: #FFFFFF;
+      --ink-error: #B33A2E;
+
+      --border-control: #C5BCAA;
+      --border-card: #D6CEBE;
+      --border-error: #C95B4E;
+
+      --step-inactive: #DED6C6;
+      --step-active: #144E3A;
+
+      --cta-amber: #E59A24;
+      --cta-amber-hover: #D48A18;
+
+      --frame-shadow: 0 22px 54px rgba(20, 78, 58, 0.13);
+      --input-shadow: 0 3px 10px rgba(31, 41, 36, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 28px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Mobile-First App Container (Zero Horizontal Overflow)
+    ========================================================================= */
+    .onboarding-shell {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      min-height: 820px;
+      background-color: var(--bg-canvas);
+      border-radius: 28px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--frame-shadow);
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .onboarding-main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================================
+       Top Bar:
+       RTL: Right -> 42px "<" circle; Center -> "الخطوة 1/6"; Left -> "English" pill
+    ========================================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .back-circle-btn:hover {
+      background-color: #f1ece0;
+      border-color: #b4aa94;
+    }
+
+    .back-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .step-counter-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .lang-pill-btn {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .lang-pill-btn:hover {
+      background-color: #f1ece0;
+      border-color: #b4aa94;
+    }
+
+    .lang-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       6-Segment Step Progress Bar (Step 1 Active in #144E3A, Steps 2-6 in #DED6C6)
+    ========================================================================= */
+    .step-progress-track {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .step-segment {
+      height: 4.5px;
+      border-radius: 999px;
+      background-color: var(--step-inactive);
+      transition: background-color 0.2s ease;
+    }
+
+    .step-segment.is-active {
+      background-color: var(--step-active);
+    }
+
+    /* =========================================================================
+       Main Heading & Subtitle
+    ========================================================================= */
+    .heading-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: start;
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       Stacked Form Fields (Mobile Number & Email Address)
+    ========================================================================= */
+    .onboarding-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      text-align: start;
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      box-shadow: var(--input-shadow);
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .form-control::placeholder {
+      color: var(--ink-placeholder);
+      font-weight: 600;
+    }
+
+    .form-control:hover {
+      border-color: #b4aa94;
+    }
+
+    .form-control:focus {
+      background-color: var(--bg-input-focus);
+      border-color: var(--ink-forest);
+      box-shadow: 0 0 0 3px rgba(20, 78, 58, 0.08);
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--border-error);
+      box-shadow: 0 0 0 3px rgba(179, 58, 46, 0.09);
+    }
+
+    .field-error-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-error);
+      line-height: 1.35;
+      min-height: 0;
+      display: none;
+      text-align: start;
+    }
+
+    .field-error-text.is-visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       Secondary Outlined Button ("لدي حساب، تسجيل الدخول")
+    ========================================================================= */
+    .secondary-signin-btn {
+      width: 100%;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      margin-top: 4px;
+      box-shadow: var(--input-shadow);
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .secondary-signin-btn:hover {
+      background-color: #f1ece0;
+      border-color: #b4aa94;
+    }
+
+    .secondary-signin-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Bottom Sticky / Anchored Primary CTA ("متابعة" in #E59A24)
+    ========================================================================= */
+    .bottom-cta-area {
+      position: sticky;
+      bottom: 8px;
+      padding-top: 8px;
+      z-index: 15;
+    }
+
+    .primary-continue-btn {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-cta);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(229, 154, 36, 0.25);
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .primary-continue-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .primary-continue-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      width: calc(100% - 32px);
+      max-width: 378px;
+      background-color: var(--ink-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(20, 78, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast-banner.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Bottom Sheet Modals (Sign-In & Step 1/6 Summary Preview)
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 36, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 410px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-control);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(20, 78, 58, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-control);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .sheet-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .summary-k {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .summary-v {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+      direction: ltr;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sheet-primary-btn {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-cta);
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sheet-primary-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .sheet-secondary-btn {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-secondary-btn:hover {
+      background-color: #ebe4d5;
+    }
+  </style>
+</head>
+<body>
+  <main class="onboarding-shell" id="providerOnboardingStep1">
+    <div class="onboarding-main">
+      <!-- Top Bar: Right -> "<" circle; Center -> "الخطوة 1/6"; Left -> "English" pill -->
+      <header class="top-bar">
+        <button type="button" class="back-circle-btn" id="backBtn" aria-label="رجوع">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <span class="step-counter-label" id="stepCounterLabel">الخطوة 1/6</span>
+
+        <button type="button" class="lang-pill-btn" id="langBtn">English</button>
+      </header>
+
+      <!-- 6-Segment Step Progress Bar -->
+      <div class="step-progress-track" id="stepProgressTrack" aria-hidden="true">
+        <span class="step-segment is-active"></span>
+        <span class="step-segment"></span>
+        <span class="step-segment"></span>
+        <span class="step-segment"></span>
+        <span class="step-segment"></span>
+        <span class="step-segment"></span>
+      </div>
+
+      <!-- Main Heading & Subtitle -->
+      <div class="heading-block">
+        <h1 class="hero-title" id="heroTitle">ابدأ كمزود خدمة</h1>
+        <p class="hero-subtitle" id="heroSubtitle">رقم الجوال والبريد الإلكتروني فقط.</p>
+      </div>
+
+      <!-- Stacked Form Fields (Mobile Number & Email Address Only) -->
+      <form class="onboarding-form" id="onboardingForm" novalidate>
+        <div class="input-group">
+          <label class="input-label" for="mobileInput" id="lblMobile">رقم الجوال</label>
+          <input
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            class="form-control"
+            id="mobileInput"
+            placeholder="05X XXX XXXX"
+          />
+          <span class="field-error-text" id="mobileError"></span>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="emailInput" id="lblEmail">البريد الإلكتروني</label>
+          <input
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            class="form-control"
+            id="emailInput"
+            placeholder="company@example.com"
+          />
+          <span class="field-error-text" id="emailError"></span>
+        </div>
+
+        <!-- Secondary Outlined Button Below Form -->
+        <button type="button" class="secondary-signin-btn" id="signInBtn">لدي حساب، تسجيل الدخول</button>
+      </form>
+    </div>
+
+    <!-- Bottom Sticky / Anchored Primary CTA -->
+    <div class="bottom-cta-area">
+      <button type="button" class="primary-continue-btn" id="continueBtn">متابعة</button>
+    </div>
+  </main>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Sign-In Modal Sheet -->
+  <div class="sheet-backdrop" id="signInSheet" role="dialog" aria-modal="true" aria-labelledby="signInSheetTitle">
+    <div class="sheet-card">
+      <div class="sheet-grip"></div>
+      <h2 class="sheet-title" id="signInSheetTitle"></h2>
+      <p class="sheet-desc" id="signInSheetDesc"></p>
+
+      <div class="input-group" style="margin-bottom: 12px;">
+        <label class="input-label" for="signInIdentifierInput" id="lblSignInId"></label>
+        <input type="text" class="form-control" id="signInIdentifierInput" />
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" class="sheet-primary-btn" id="confirmSignInBtn"></button>
+        <button type="button" class="sheet-secondary-btn" id="closeSignInBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1/6 Summary & Next Step Preview Sheet -->
+  <div class="sheet-backdrop" id="summarySheet" role="dialog" aria-modal="true" aria-labelledby="summarySheetTitle">
+    <div class="sheet-card">
+      <div class="sheet-grip"></div>
+      <h2 class="sheet-title" id="summarySheetTitle"></h2>
+      <p class="sheet-desc" id="summarySheetDesc"></p>
+
+      <div class="summary-box" id="summaryBoxRows"></div>
+
+      <div class="sheet-actions">
+        <button type="button" class="sheet-primary-btn" id="proceedStep2Btn"></button>
+        <button type="button" class="sheet-secondary-btn" id="closeSummaryBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        langBtn: "English",
+        stepLabel: "الخطوة 1/6",
+        heroTitle: "ابدأ كمزود خدمة",
+        heroSubtitle: "رقم الجوال والبريد الإلكتروني فقط.",
+        lblMobile: "رقم الجوال",
+        mobilePlaceholder: "05X XXX XXXX",
+        lblEmail: "البريد الإلكتروني",
+        emailPlaceholder: "company@example.com",
+        signInBtn: "لدي حساب، تسجيل الدخول",
+        continueBtn: "متابعة",
+        errMobile: "أدخل رقم جوال إماراتي صحيحاً يبدأ بـ 05 متبوعاً بـ 8 أرقام (مثال: 0501234567).",
+        errEmail: "أدخل بريداً إلكترونياً صحيحاً (مثال: company@example.com).",
+        validationToast: "يرجى التحقق من الحقول المطلوبة للمتابعة.",
+        backToast: "العودة إلى الشاشة السابقة.",
+        signInTitle: "تسجيل دخول مزود الخدمة",
+        signInDesc: "أدخل رقم الجوال أو البريد الإلكتروني المسجل في حساب بيتنا.",
+        lblSignInId: "رقم الجوال أو البريد الإلكتروني",
+        signInPlaceholder: "050 XXX XXXX أو company@example.com",
+        confirmSignInBtn: "تسجيل الدخول",
+        signInSuccessToast: "تم تسجيل الدخول بنجاح إلى حساب مزود الخدمة في بيتنا.",
+        closeBtn: "إغلاق",
+        summaryTitle: "ملخص الخطوة 1/6",
+        summaryDesc: "تم التحقق من بيانات التواصل الأساسية لحساب مزود الخدمة.",
+        lblSummaryMobile: "رقم الجوال",
+        lblSummaryEmail: "البريد الإلكتروني",
+        lblSummaryStage: "المرحلة",
+        valSummaryStage: "الخطوة 1 من 6 — بيانات التواصل",
+        proceedStep2Btn: "الانتقال إلى الخطوة 2/6",
+        proceedStep2Toast: "تم حفظ بيانات الخطوة 1/6 — جاهز للانتقال إلى الخطوة 2/6."
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "العربية",
+        stepLabel: "Step 1/6",
+        heroTitle: "Start as a Service Provider",
+        heroSubtitle: "Mobile number and email only.",
+        lblMobile: "Mobile Number",
+        mobilePlaceholder: "05X XXX XXXX",
+        lblEmail: "Email Address",
+        emailPlaceholder: "company@example.com",
+        signInBtn: "I already have an account, Sign in",
+        continueBtn: "Continue",
+        errMobile: "Enter a valid UAE mobile number starting with 05 followed by 8 digits (e.g. 0501234567).",
+        errEmail: "Enter a valid email address (e.g. company@example.com).",
+        validationToast: "Please check the required fields to continue.",
+        backToast: "Returning to previous screen.",
+        signInTitle: "Service Provider Sign In",
+        signInDesc: "Enter the mobile number or email registered with your Baytna provider account.",
+        lblSignInId: "Mobile Number or Email",
+        signInPlaceholder: "050 XXX XXXX or company@example.com",
+        confirmSignInBtn: "Sign In",
+        signInSuccessToast: "Signed in to your Baytna service provider account.",
+        closeBtn: "Close",
+        summaryTitle: "Step 1/6 Summary",
+        summaryDesc: "Basic contact details verified for your service provider account.",
+        lblSummaryMobile: "Mobile Number",
+        lblSummaryEmail: "Email Address",
+        lblSummaryStage: "Progress",
+        valSummaryStage: "Step 1 of 6 — Contact Details",
+        proceedStep2Btn: "Proceed to Step 2/6",
+        proceedStep2Toast: "Step 1/6 details saved — ready for Step 2/6."
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      mobile: "",
+      email: ""
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2600);
+    }
+
+    function normalizeUaeMobile(raw) {
+      return raw.replace(/[\s\-()]/g, "");
+    }
+
+    function isValidUaeMobile(raw) {
+      const cleaned = normalizeUaeMobile(raw);
+      return /^05\d{8}$/.test(cleaned);
+    }
+
+    function isValidEmail(raw) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw.trim());
+    }
+
+    function clearFieldErrors() {
+      document.getElementById("mobileInput").classList.remove("is-invalid");
+      document.getElementById("emailInput").classList.remove("is-invalid");
+      const mErr = document.getElementById("mobileError");
+      const eErr = document.getElementById("emailError");
+      mErr.textContent = "";
+      eErr.textContent = "";
+      mErr.classList.remove("is-visible");
+      eErr.classList.remove("is-visible");
+    }
+
+    function validateStep1() {
+      const c = COPY[state.lang];
+      const mobileInput = document.getElementById("mobileInput");
+      const emailInput = document.getElementById("emailInput");
+      const mobileError = document.getElementById("mobileError");
+      const emailError = document.getElementById("emailError");
+
+      const mobileVal = mobileInput.value.trim();
+      const emailVal = emailInput.value.trim();
+
+      let valid = true;
+
+      if (!isValidUaeMobile(mobileVal)) {
+        mobileInput.classList.add("is-invalid");
+        mobileError.textContent = c.errMobile;
+        mobileError.classList.add("is-visible");
+        valid = false;
+      } else {
+        mobileInput.classList.remove("is-invalid");
+        mobileError.textContent = "";
+        mobileError.classList.remove("is-visible");
+      }
+
+      if (!isValidEmail(emailVal)) {
+        emailInput.classList.add("is-invalid");
+        emailError.textContent = c.errEmail;
+        emailError.classList.add("is-visible");
+        valid = false;
+      } else {
+        emailInput.classList.remove("is-invalid");
+        emailError.textContent = "";
+        emailError.classList.remove("is-visible");
+      }
+
+      return {
+        valid,
+        mobile: normalizeUaeMobile(mobileVal),
+        email: emailVal
+      };
+    }
+
+    function openSignInSheet() {
+      const c = COPY[state.lang];
+      document.getElementById("signInSheetTitle").textContent = c.signInTitle;
+      document.getElementById("signInSheetDesc").textContent = c.signInDesc;
+      document.getElementById("lblSignInId").textContent = c.lblSignInId;
+      document.getElementById("signInIdentifierInput").placeholder = c.signInPlaceholder;
+      document.getElementById("confirmSignInBtn").textContent = c.confirmSignInBtn;
+      document.getElementById("closeSignInBtn").textContent = c.closeBtn;
+      document.getElementById("signInSheet").classList.add("is-open");
+    }
+
+    function closeSignInSheet() {
+      document.getElementById("signInSheet").classList.remove("is-open");
+    }
+
+    function openSummarySheet(mobile, email) {
+      const c = COPY[state.lang];
+      document.getElementById("summarySheetTitle").textContent = c.summaryTitle;
+      document.getElementById("summarySheetDesc").textContent = c.summaryDesc;
+      document.getElementById("proceedStep2Btn").textContent = c.proceedStep2Btn;
+      document.getElementById("closeSummaryBtn").textContent = c.closeBtn;
+
+      document.getElementById("summaryBoxRows").innerHTML = `
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSummaryMobile}</span>
+          <span class="summary-v">${mobile}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSummaryEmail}</span>
+          <span class="summary-v">${email}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-k">${c.lblSummaryStage}</span>
+          <span class="summary-v" style="direction:inherit;">${c.valSummaryStage}</span>
+        </div>
+      `;
+
+      document.getElementById("summarySheet").classList.add("is-open");
+    }
+
+    function closeSummarySheet() {
+      document.getElementById("summarySheet").classList.remove("is-open");
+    }
+
+    function renderScreen() {
+      const c = COPY[state.lang];
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+
+      document.getElementById("langBtn").textContent = c.langBtn;
+      document.getElementById("stepCounterLabel").textContent = c.stepLabel;
+      document.getElementById("heroTitle").textContent = c.heroTitle;
+      document.getElementById("heroSubtitle").textContent = c.heroSubtitle;
+
+      document.getElementById("lblMobile").textContent = c.lblMobile;
+      document.getElementById("mobileInput").placeholder = c.mobilePlaceholder;
+      document.getElementById("mobileInput").style.direction = "ltr";
+      document.getElementById("mobileInput").style.textAlign = state.lang === "ar" ? "right" : "left";
+
+      document.getElementById("lblEmail").textContent = c.lblEmail;
+      document.getElementById("emailInput").placeholder = c.emailPlaceholder;
+      document.getElementById("emailInput").style.direction = "ltr";
+      document.getElementById("emailInput").style.textAlign = state.lang === "ar" ? "right" : "left";
+
+      document.getElementById("signInBtn").textContent = c.signInBtn;
+      document.getElementById("continueBtn").textContent = c.continueBtn;
+    }
+
+    // Event Listeners
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.mobile = document.getElementById("mobileInput").value;
+      state.email = document.getElementById("emailInput").value;
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      clearFieldErrors();
+      renderScreen();
+      document.getElementById("mobileInput").value = state.mobile;
+      document.getElementById("emailInput").value = state.email;
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      showToast(COPY[state.lang].backToast);
+    });
+
+    document.getElementById("mobileInput").addEventListener("input", (e) => {
+      state.mobile = e.target.value;
+      e.target.classList.remove("is-invalid");
+      document.getElementById("mobileError").classList.remove("is-visible");
+    });
+
+    document.getElementById("emailInput").addEventListener("input", (e) => {
+      state.email = e.target.value;
+      e.target.classList.remove("is-invalid");
+      document.getElementById("emailError").classList.remove("is-visible");
+    });
+
+    document.getElementById("signInBtn").addEventListener("click", openSignInSheet);
+    document.getElementById("closeSignInBtn").addEventListener("click", closeSignInSheet);
+
+    document.getElementById("confirmSignInBtn").addEventListener("click", () => {
+      closeSignInSheet();
+      showToast(COPY[state.lang].signInSuccessToast);
+    });
+
+    document.getElementById("continueBtn").addEventListener("click", () => {
+      const result = validateStep1();
+      if (!result.valid) {
+        showToast(COPY[state.lang].validationToast);
+        return;
+      }
+      state.mobile = result.mobile;
+      state.email = result.email;
+      openSummarySheet(result.mobile, result.email);
+    });
+
+    document.getElementById("proceedStep2Btn").addEventListener("click", () => {
+      closeSummarySheet();
+      showToast(COPY[state.lang].proceedStep2Toast);
+    });
+
+    document.getElementById("closeSummaryBtn").addEventListener("click", closeSummarySheet);
+
+    ["signInSheet", "summarySheet"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) {
+          if (id === "signInSheet") closeSignInSheet();
+          else closeSummarySheet();
+        }
+      });
+    });
+
+    renderScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

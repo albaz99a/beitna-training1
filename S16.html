@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — حسابي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Baytna ("بيتنا") Service Provider Account Design System
+    ========================================================================= */
+    :root {
+      --bg-outer: #DDE0E2;
+      --bg-canvas: #F3EFE4;
+      --bg-card: #F8F5EE;
+      --bg-card-hover: #F4EFE3;
+      --bg-forest: #0F3D2E;
+      --bg-forest-deep: #144E3A;
+      --bg-pill-verified: #DCEAE5;
+      --bg-pill-muted: #EAE4D4;
+      --bg-danger-soft: #F6D8D5;
+
+      --ink-title: #0F3D2E;
+      --ink-primary: #1A2421;
+      --ink-forest: #144E3A;
+      --ink-muted: #6E695F;
+      --ink-danger: #B83A35;
+      --ink-cream: #F8F5EE;
+      --ink-white: #FFFFFF;
+
+      --border-control: #8A8168;
+      --border-card: #E3DCCB;
+      --border-signout: #CFC6B4;
+      --border-divider: #E7E0CF;
+
+      --cta-amber: #EEAA2B;
+      --cta-amber-hover: #DC981A;
+
+      --frame-shadow: 0 22px 54px rgba(15, 61, 46, 0.14);
+      --card-shadow: 0 4px 14px rgba(26, 36, 33, 0.035);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================================================
+       Centered Mobile Viewport Container (max-width: 430px, min-height: 100vh)
+    ========================================================================= */
+    .account-mobile-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 460px) {
+      body {
+        padding: 18px 12px;
+        align-items: flex-start;
+      }
+
+      .account-mobile-shell {
+        min-height: 850px;
+        border-radius: 28px;
+        border: 1px solid var(--border-card);
+        box-shadow: var(--frame-shadow);
+        overflow: clip;
+      }
+    }
+
+    /* =========================================================================
+       Scrollable Account Content Area
+    ========================================================================= */
+    .account-scroll-content {
+      padding: 20px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1 1 auto;
+    }
+
+    .top-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .top-lang-pill {
+      margin-inline-end: auto;
+      background: transparent;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 7px 20px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .top-lang-pill:hover {
+      background-color: var(--bg-card);
+      border-color: var(--ink-forest);
+    }
+
+    .top-lang-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Provider Profile Header Block ("نظافة الخليج" / "معتمد")
+    ========================================================================= */
+    .profile-header-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 20px;
+      padding: 4px 2px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: start;
+      cursor: pointer;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .profile-header-btn:hover {
+      opacity: 0.94;
+    }
+
+    .profile-header-btn:active {
+      transform: scale(0.99);
+    }
+
+    .provider-monogram-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background-color: var(--bg-forest);
+      color: var(--ink-cream);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(15, 61, 46, 0.18);
+    }
+
+    .provider-identity-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .provider-company-name {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink-title);
+      line-height: 1.25;
+    }
+
+    .verified-status-pill {
+      background-color: var(--bg-pill-verified);
+      color: var(--ink-forest);
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    /* =========================================================================
+       Grouped Settings Card (#F8F5EE, 1px solid #E3DCCB, radius 20px)
+    ========================================================================= */
+    .grouped-settings-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .settings-row-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: start;
+      cursor: pointer;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      transition: background-color 0.15s ease;
+    }
+
+    .settings-row-item + .settings-row-item {
+      border-top: 1px solid var(--border-divider);
+    }
+
+    .settings-row-item:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    .settings-row-item:active {
+      background-color: #efe9da;
+    }
+
+    .settings-row-leading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .settings-row-icon {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-forest);
+      flex-shrink: 0;
+    }
+
+    .settings-row-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .inline-lang-pill {
+      background: transparent;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+    }
+
+    .inline-lang-pill:hover {
+      background-color: var(--bg-canvas);
+      border-color: var(--ink-forest);
+    }
+
+    .inline-lang-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       Sign Out Button (#F8F5EE, 1px solid #CFC6B4, radius 16px)
+    ========================================================================= */
+    .sign-out-button {
+      width: 100%;
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-signout);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .sign-out-button:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-control);
+    }
+
+    .sign-out-button:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================================================
+       Sticky Bottom Navigation Bar
+    ========================================================================= */
+    .bottom-nav-bar {
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-card);
+      padding: 10px 8px 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 25;
+    }
+
+    .bottom-nav-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      padding: 2px 4px;
+      transition: color 0.15s ease, transform 0.14s ease;
+    }
+
+    .bottom-nav-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .bottom-nav-btn:active {
+      transform: scale(0.96);
+    }
+
+    .bottom-nav-icon-box {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s ease, padding 0.16s ease, color 0.16s ease;
+    }
+
+    .bottom-nav-btn.is-active .bottom-nav-icon-box {
+      background-color: var(--bg-pill-verified);
+      border-radius: 16px;
+      padding: 6px 20px;
+      color: var(--ink-title);
+    }
+
+    .bottom-nav-text {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: inherit;
+    }
+
+    .bottom-nav-btn.is-active .bottom-nav-text {
+      color: var(--ink-title);
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       Toast Banner
+    ========================================================================= */
+    .account-toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      width: calc(100% - 36px);
+      max-width: 394px;
+      background-color: var(--bg-forest);
+      color: var(--ink-white);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(15, 61, 46, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .account-toast.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       Bottom Sheet Modal
+    ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 61, 46, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 416px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 22px 48px rgba(15, 61, 46, 0.24);
+      animation: sheetSlideUp 0.2s ease;
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-grip {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-signout);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-title);
+    }
+
+    .sheet-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 3px 11px;
+      background-color: var(--bg-pill-verified);
+      color: var(--ink-forest);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-badge.is-danger {
+      background-color: var(--bg-danger-soft);
+      color: var(--ink-danger);
+    }
+
+    .sheet-subtitle {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .sheet-info-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .sheet-kv-label {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .sheet-kv-val {
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: end;
+    }
+
+    .sheet-edit-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .sheet-text-input {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-signout);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .sheet-text-input:focus {
+      border-color: var(--ink-forest);
+    }
+
+    /* Specialization Toggle List */
+    .spec-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+    }
+
+    .spec-toggle-row + .spec-toggle-row {
+      border-top: 1px solid var(--border-divider);
+      padding-top: 10px;
+    }
+
+    .spec-name-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .spec-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .spec-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .switch-btn {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background-color: #d6cfc0;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease;
+    }
+
+    .switch-btn.is-on {
+      background-color: var(--bg-forest-deep);
+    }
+
+    .switch-knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--ink-white);
+      position: absolute;
+      top: 3px;
+      inset-inline-start: 3px;
+      transition: transform 0.18s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+    }
+
+    .switch-btn.is-on .switch-knob {
+      transform: translateX(calc(var(--switch-dir, -1) * 20px));
+    }
+
+    html[dir="ltr"] .switch-btn.is-on .switch-knob {
+      transform: translateX(20px);
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sheet-primary-btn {
+      width: 100%;
+      background-color: var(--cta-amber);
+      color: var(--ink-primary);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .sheet-primary-btn:hover {
+      background-color: var(--cta-amber-hover);
+    }
+
+    .sheet-danger-btn {
+      width: 100%;
+      background-color: var(--ink-danger);
+      color: var(--ink-white);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .sheet-danger-btn:hover {
+      opacity: 0.92;
+    }
+
+    .sheet-secondary-btn {
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-signout);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-secondary-btn:hover {
+      background-color: #ebe4d5;
+    }
+  </style>
+</head>
+<body>
+  <div class="account-mobile-shell" id="baytnaAccountScreen">
+    <main class="account-scroll-content">
+      <!-- Top Bar with English / العربية Toggle Pill on Left -->
+      <div class="top-bar-row">
+        <button type="button" class="top-lang-pill" id="topLangToggleBtn">English</button>
+      </div>
+
+      <!-- Profile Header Block: Deep Forest Monogram Square + Company Title + Verified Pill -->
+      <button type="button" class="profile-header-btn" id="profileHeaderBtn">
+        <div class="provider-monogram-avatar" aria-hidden="true">
+          <!-- Custom Calligraphic/Geometric Monogram Mark "ن" for نظافة الخليج -->
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 17.5C9 23.299 13.0294 28 18 28C22.9706 28 27 23.299 27 17.5V15.5" stroke="#F8F5EE" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="18" cy="11.5" r="2.3" fill="#F8F5EE"/>
+          </svg>
+        </div>
+        <div class="provider-identity-col">
+          <span class="provider-company-name" id="providerCompanyName">نظافة الخليج</span>
+          <span class="verified-status-pill" id="verifiedStatusPill">معتمد</span>
+        </div>
+      </button>
+
+      <!-- Grouped Settings Card -->
+      <section class="grouped-settings-card" aria-label="إعدادات الحساب">
+        <!-- 1. License & Company -->
+        <button type="button" class="settings-row-item" id="licenseRowBtn">
+          <span class="settings-row-leading">
+            <span class="settings-row-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+            </span>
+            <span class="settings-row-label" id="licenseRowLabel">الرخصة والشركة</span>
+          </span>
+        </button>
+
+        <!-- 2. Bank Account -->
+        <button type="button" class="settings-row-item" id="bankRowBtn">
+          <span class="settings-row-leading">
+            <span class="settings-row-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </span>
+            <span class="settings-row-label" id="bankRowLabel">الحساب البنكي</span>
+          </span>
+        </button>
+
+        <!-- 3. My Specializations -->
+        <button type="button" class="settings-row-item" id="specializationsRowBtn">
+          <span class="settings-row-leading">
+            <span class="settings-row-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </span>
+            <span class="settings-row-label" id="specializationsRowLabel">تخصصاتي</span>
+          </span>
+        </button>
+
+        <!-- 4. Language Row with Inline Toggle Pill -->
+        <div class="settings-row-item" id="languageRowBox" role="group" aria-label="اللغة">
+          <span class="settings-row-leading">
+            <span class="settings-row-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </span>
+            <span class="settings-row-label" id="languageRowLabel">اللغة</span>
+          </span>
+
+          <button type="button" class="inline-lang-pill" id="inlineLangToggleBtn">English</button>
+        </div>
+      </section>
+
+      <!-- Full-Width Sign Out Button -->
+      <button type="button" class="sign-out-button" id="signOutBtn">
+        <span aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </span>
+        <span id="signOutBtnLabel">تسجيل الخروج</span>
+      </button>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav class="bottom-nav-bar" id="accountBottomNav" aria-label="التنقل السفلي"></nav>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="account-toast" id="accountToast" role="status" aria-live="polite"></div>
+
+  <!-- Bottom Sheet Modal -->
+  <div class="sheet-backdrop" id="accountSheetModal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head-row">
+        <h2 class="sheet-title" id="sheetTitle"></h2>
+        <span class="sheet-badge" id="sheetBadge"></span>
+      </div>
+      <p class="sheet-subtitle" id="sheetSubtitle"></p>
+      <div id="sheetBodyContainer"></div>
+      <div class="sheet-actions" id="sheetActionsContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    const PROVIDER_ACCOUNT_DATA = {
+      company: {
+        name: { ar: "نظافة الخليج", en: "Gulf Cleaning" },
+        licenseNo: "CN-4829104",
+        emirate: { ar: "أبوظبي", en: "Abu Dhabi" },
+        status: { ar: "معتمد", en: "Verified" },
+        rating: "4.9 ★",
+        completedOrders: { ar: "184 طلباً مكتملاً", en: "184 Completed Orders" }
+      },
+      bank: {
+        bankName: { ar: "مصرف أبوظبي الإسلامي", en: "Abu Dhabi Islamic Bank" },
+        iban: "AE070500000192847561001",
+        holder: { ar: "شركة نظافة الخليج للخدمات ذ.م.م", en: "Gulf Cleaning Services LLC" },
+        status: { ar: "حساب موثّق", en: "Verified Account" }
+      },
+      specializations: [
+        {
+          id: "cleaning",
+          name: { ar: "التنظيف", en: "Cleaning" },
+          desc: { ar: "تنظيف عميق، منازل، وما بعد البناء", en: "Deep cleaning, homes & post-construction" },
+          active: true
+        },
+        {
+          id: "upholstery",
+          name: { ar: "المفروشات", en: "Upholstery & Carpets" },
+          desc: { ar: "تعقيم وتنظيف الكنب والسجاد بالبخار", en: "Steam cleaning for sofas & carpets" },
+          active: true
+        },
+        {
+          id: "maintenance",
+          name: { ar: "الصيانة", en: "Maintenance" },
+          desc: { ar: "أعمال السباكة والتكييف والإصلاحات", en: "Plumbing, AC & general repairs" },
+          active: false
+        }
+      ]
+    };
+
+    const COPY = {
+      ar: {
+        dir: "rtl",
+        docTitle: "بيتنا — حسابي",
+        langBtn: "English",
+        langToast: "تم التبديل إلى العربية (RTL).",
+        verifiedBadge: "معتمد",
+        licenseLabel: "الرخصة والشركة",
+        bankLabel: "الحساب البنكي",
+        specializationsLabel: "تخصصاتي",
+        languageLabel: "اللغة",
+        signOutLabel: "تسجيل الخروج",
+        closeBtn: "إغلاق",
+        cancelBtn: "إلغاء",
+
+        profileSheetTitle: "ملف مزود الخدمة والتحقق",
+        profileSheetSub: "بيانات المنشأة المعتمدة على منصة بيتنا لخدمات المنزل.",
+        lblCompany: "اسم الشركة",
+        lblLicense: "رقم الرخصة التجارية",
+        lblEmirate: "الإمارة",
+        lblRating: "التقييم العام",
+        lblCompleted: "سجل الإنجاز",
+
+        licenseSheetTitle: "الرخصة والشركة",
+        licenseSheetSub: "يمكنك مراجعة بيانات الرخصة التجارية وتحديث اسم الشركة المعروض.",
+        lblEditCompany: "اسم الشركة المعروض",
+        saveChangesBtn: "حفظ التعديلات",
+        licenseSavedToast: "تم تحديث بيانات الشركة بنجاح.",
+
+        bankSheetTitle: "الحساب البنكي",
+        bankSheetSub: "تُحوّل المستحقات المتاحة من فريق بيتنا إلى هذا الحساب المعتمد.",
+        lblBankName: "المصرف",
+        lblHolder: "اسم المستفيد",
+        lblIban: "رقم الآيبان (IBAN)",
+        copyIbanBtn: "نسخ رقم الآيبان",
+        ibanCopiedToast: "تم نسخ رقم الآيبان إلى الحافظة.",
+
+        specSheetTitle: "تخصصاتي",
+        specSheetSub: "فعّل أو عطّل الفئات الخدمية التي تستقبل طلباتها في بيتنا.",
+        saveSpecsBtn: "حفظ التخصصات",
+        specsSavedToast: (count) => `تم حفظ التخصصات (${count} تخصصات مفعّلة).`,
+
+        signOutSheetTitle: "تأكيد تسجيل الخروج",
+        signOutBadge: "تنبيه",
+        signOutSheetSub: "هل أنت متأكد من رغبتك في تسجيل الخروج من حساب مزود الخدمة؟",
+        confirmSignOutBtn: "تأكيد تسجيل الخروج",
+        signedOutToast: "تم تسجيل الخروج من حساب «نظافة الخليج».",
+
+        tabs: {
+          orders: { label: "الطلبات", toast: "الانتقال إلى شاشة «الطلبات» في تطبيق بيتنا." },
+          services: { label: "خدماتي", toast: "الانتقال إلى شاشة «خدماتي» في تطبيق بيتنا." },
+          wallet: { label: "رصيدي", toast: "الانتقال إلى شاشة «رصيدي» في تطبيق بيتنا." },
+          account: { label: "حسابي", toast: "أنت بالفعل في شاشة «حسابي»." }
+        }
+      },
+      en: {
+        dir: "ltr",
+        docTitle: "Baytna — My Account",
+        langBtn: "العربية",
+        langToast: "Switched to English (LTR).",
+        verifiedBadge: "Verified",
+        licenseLabel: "License & Company",
+        bankLabel: "Bank Account",
+        specializationsLabel: "My Specializations",
+        languageLabel: "Language",
+        signOutLabel: "Sign Out",
+        closeBtn: "Close",
+        cancelBtn: "Cancel",
+
+        profileSheetTitle: "Provider Profile & Verification",
+        profileSheetSub: "Verified company profile registered on the Baytna home services platform.",
+        lblCompany: "Company Name",
+        lblLicense: "Commercial License No.",
+        lblEmirate: "Emirate",
+        lblRating: "Provider Rating",
+        lblCompleted: "Fulfillment Record",
+
+        licenseSheetTitle: "License & Company",
+        licenseSheetSub: "Review your commercial license details and update your displayed company name.",
+        lblEditCompany: "Displayed Company Name",
+        saveChangesBtn: "Save Changes",
+        licenseSavedToast: "Company details updated successfully.",
+
+        bankSheetTitle: "Bank Account",
+        bankSheetSub: "Available balances are transferred by the Baytna team to this verified account.",
+        lblBankName: "Bank",
+        lblHolder: "Account Holder",
+        lblIban: "IBAN",
+        copyIbanBtn: "Copy IBAN",
+        ibanCopiedToast: "IBAN copied to clipboard.",
+
+        specSheetTitle: "My Specializations",
+        specSheetSub: "Toggle the service categories you actively accept requests for on Baytna.",
+        saveSpecsBtn: "Save Specializations",
+        specsSavedToast: (count) => `Specializations saved (${count} active).`,
+
+        signOutSheetTitle: "Confirm Sign Out",
+        signOutBadge: "Confirm",
+        signOutSheetSub: "Are you sure you want to sign out of your Baytna provider account?",
+        confirmSignOutBtn: "Sign Out",
+        signedOutToast: "Signed out from “Gulf Cleaning” account.",
+
+        tabs: {
+          orders: { label: "Orders", toast: "Navigating to “Orders” in the Baytna app." },
+          services: { label: "My Services", toast: "Navigating to “My Services” in the Baytna app." },
+          wallet: { label: "My Balance", toast: "Navigating to “My Balance” in the Baytna app." },
+          account: { label: "My Account", toast: "You are already on “My Account”." }
+        }
+      }
+    };
+
+    const state = {
+      lang: "ar"
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("accountToast");
+      el.textContent = msg;
+      el.classList.add("is-shown");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-shown");
+      }, 2700);
+    }
+
+    function getNavIcon(key) {
+      if (key === "orders") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"></circle>
+          <circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+          <circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"></circle>
+        </svg>`;
+      }
+      if (key === "services") {
+        return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+        </svg>`;
+      }
+      if (key === "wallet") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z"></path>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+          <circle cx="17" cy="13.5" r="1.2" fill="currentColor" stroke="none"></circle>
+        </svg>`;
+      }
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 21a8 8 0 0 0-16 0"></path>
+        <circle cx="12" cy="8" r="4"></circle>
+      </svg>`;
+    }
+
+    function renderBottomNav() {
+      const c = COPY[state.lang];
+      const nav = document.getElementById("accountBottomNav");
+      nav.innerHTML = "";
+
+      const keys = ["orders", "services", "wallet", "account"];
+      keys.forEach((key) => {
+        const isActive = key === "account";
+        const tab = c.tabs[key];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bottom-nav-btn" + (isActive ? " is-active" : "");
+        btn.setAttribute("aria-current", isActive ? "page" : "false");
+
+        const iconBox = document.createElement("span");
+        iconBox.className = "bottom-nav-icon-box";
+        iconBox.innerHTML = getNavIcon(key);
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "bottom-nav-text";
+        labelSpan.textContent = tab.label;
+
+        btn.appendChild(iconBox);
+        btn.appendChild(labelSpan);
+
+        btn.addEventListener("click", () => {
+          showToast(tab.toast);
+        });
+
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderAccountScreen() {
+      const c = COPY[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = c.dir;
+      document.title = c.docTitle;
+
+      document.getElementById("topLangToggleBtn").textContent = c.langBtn;
+      document.getElementById("inlineLangToggleBtn").textContent = c.langBtn;
+
+      document.getElementById("providerCompanyName").textContent = PROVIDER_ACCOUNT_DATA.company.name[state.lang];
+      document.getElementById("verifiedStatusPill").textContent = c.verifiedBadge;
+
+      document.getElementById("licenseRowLabel").textContent = c.licenseLabel;
+      document.getElementById("bankRowLabel").textContent = c.bankLabel;
+      document.getElementById("specializationsRowLabel").textContent = c.specializationsLabel;
+      document.getElementById("languageRowLabel").textContent = c.languageLabel;
+      document.getElementById("signOutBtnLabel").textContent = c.signOutLabel;
+
+      renderBottomNav();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderAccountScreen();
+      showToast(COPY[state.lang].langToast);
+    }
+
+    function openSheet() {
+      document.getElementById("accountSheetModal").classList.add("is-open");
+    }
+
+    function closeSheet() {
+      document.getElementById("accountSheetModal").classList.remove("is-open");
+    }
+
+    function openProfileSheet() {
+      const c = COPY[state.lang];
+      const comp = PROVIDER_ACCOUNT_DATA.company;
+
+      document.getElementById("sheetTitle").textContent = c.profileSheetTitle;
+      const badge = document.getElementById("sheetBadge");
+      badge.textContent = c.verifiedBadge;
+      badge.className = "sheet-badge";
+
+      document.getElementById("sheetSubtitle").textContent = c.profileSheetSub;
+      document.getElementById("sheetBodyContainer").innerHTML = `
+        <div class="sheet-info-box">
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblCompany}</span>
+            <span class="sheet-kv-val">${comp.name[state.lang]}</span>
+          </div>
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblLicense}</span>
+            <span class="sheet-kv-val">${comp.licenseNo}</span>
+          </div>
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblEmirate}</span>
+            <span class="sheet-kv-val">${comp.emirate[state.lang]}</span>
+          </div>
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblRating}</span>
+            <span class="sheet-kv-val">${comp.rating}</span>
+          </div>
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblCompleted}</span>
+            <span class="sheet-kv-val">${comp.completedOrders[state.lang]}</span>
+          </div>
+        </div>
+      `;
+
+      const actions = document.getElementById("sheetActionsContainer");
+      actions.innerHTML = "";
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "sheet-secondary-btn";
+      closeBtn.textContent = c.closeBtn;
+      closeBtn.addEventListener("click", closeSheet);
+      actions.appendChild(closeBtn);
+
+      openSheet();
+    }
+
+    function openLicenseSheet() {
+      const c = COPY[state.lang];
+      const comp = PROVIDER_ACCOUNT_DATA.company;
+
+      document.getElementById("sheetTitle").textContent = c.licenseSheetTitle;
+      const badge = document.getElementById("sheetBadge");
+      badge.textContent = c.verifiedBadge;
+      badge.className = "sheet-badge";
+
+      document.getElementById("sheetSubtitle").textContent = c.licenseSheetSub;
+      document.getElementById("sheetBodyContainer").innerHTML = `
+        <div class="sheet-info-box">
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblLicense}</span>
+            <span class="sheet-kv-val">${comp.licenseNo}</span>
+          </div>
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblEmirate}</span>
+            <span class="sheet-kv-val">${comp.emirate[state.lang]}</span>
+          </div>
+        </div>
+        <div class="sheet-edit-field">
+          <label class="sheet-field-label" for="editCompanyInput">${c.lblEditCompany}</label>
+          <input type="text" class="sheet-text-input" id="editCompanyInput" value="${comp.name[state.lang]}" />
+        </div>
+      `;
+
+      const actions = document.getElementById("sheetActionsContainer");
+      actions.innerHTML = "";
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "sheet-primary-btn";
+      saveBtn.textContent = c.saveChangesBtn;
+      saveBtn.addEventListener("click", () => {
+        const val = document.getElementById("editCompanyInput").value.trim();
+        if (val) {
+          PROVIDER_ACCOUNT_DATA.company.name[state.lang] = val;
+          renderAccountScreen();
+        }
+        closeSheet();
+        showToast(c.licenseSavedToast);
+      });
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "sheet-secondary-btn";
+      closeBtn.textContent = c.closeBtn;
+      closeBtn.addEventListener("click", closeSheet);
+
+      actions.appendChild(saveBtn);
+      actions.appendChild(closeBtn);
+      openSheet();
+    }
+
+    function openBankSheet() {
+      const c = COPY[state.lang];
+      const bank = PROVIDER_ACCOUNT_DATA.bank;
+
+      document.getElementById("sheetTitle").textContent = c.bankSheetTitle;
+      const badge = document.getElementById("sheetBadge");
+      badge.textContent = bank.status[state.lang];
+      badge.className = "sheet-badge";
+
+      document.getElementById("sheetSubtitle").textContent = c.bankSheetSub;
+      document.getElementById("sheetBodyContainer").innerHTML = `
+        <div class="sheet-info-box">
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblBankName}</span>
+            <span class="sheet-kv-val">${bank.bankName[state.lang]}</span>
+          </div>
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblHolder}</span>
+            <span class="sheet-kv-val">${bank.holder[state.lang]}</span>
+          </div>
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblIban}</span>
+            <span class="sheet-kv-val" style="direction:ltr;unicode-bidi:isolate;">${bank.iban}</span>
+          </div>
+        </div>
+      `;
+
+      const actions = document.getElementById("sheetActionsContainer");
+      actions.innerHTML = "";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "sheet-primary-btn";
+      copyBtn.textContent = c.copyIbanBtn;
+      copyBtn.addEventListener("click", () => {
+        const tempInput = document.createElement("input");
+        tempInput.value = bank.iban;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        closeSheet();
+        showToast(c.ibanCopiedToast);
+      });
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "sheet-secondary-btn";
+      closeBtn.textContent = c.closeBtn;
+      closeBtn.addEventListener("click", closeSheet);
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(closeBtn);
+      openSheet();
+    }
+
+    function openSpecializationsSheet() {
+      const c = COPY[state.lang];
+      const activeCount = PROVIDER_ACCOUNT_DATA.specializations.filter((s) => s.active).length;
+
+      document.getElementById("sheetTitle").textContent = c.specSheetTitle;
+      const badge = document.getElementById("sheetBadge");
+      badge.textContent = state.lang === "ar" ? `${activeCount} مفعّلة` : `${activeCount} Active`;
+      badge.className = "sheet-badge";
+
+      document.getElementById("sheetSubtitle").textContent = c.specSheetSub;
+
+      const box = document.createElement("div");
+      box.className = "sheet-info-box";
+
+      PROVIDER_ACCOUNT_DATA.specializations.forEach((spec) => {
+        const row = document.createElement("div");
+        row.className = "spec-toggle-row";
+
+        const col = document.createElement("div");
+        col.className = "spec-name-col";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "spec-name";
+        nameEl.textContent = spec.name[state.lang];
+
+        const subEl = document.createElement("span");
+        subEl.className = "spec-sub";
+        subEl.textContent = spec.desc[state.lang];
+
+        col.appendChild(nameEl);
+        col.appendChild(subEl);
+
+        const sw = document.createElement("button");
+        sw.type = "button";
+        sw.className = "switch-btn" + (spec.active ? " is-on" : "");
+        sw.setAttribute("role", "switch");
+        sw.setAttribute("aria-checked", String(spec.active));
+
+        const knob = document.createElement("span");
+        knob.className = "switch-knob";
+        sw.appendChild(knob);
+
+        sw.addEventListener("click", () => {
+          spec.active = !spec.active;
+          sw.classList.toggle("is-on", spec.active);
+          sw.setAttribute("aria-checked", String(spec.active));
+          const updatedCount = PROVIDER_ACCOUNT_DATA.specializations.filter((s) => s.active).length;
+          badge.textContent = state.lang === "ar" ? `${updatedCount} مفعّلة` : `${updatedCount} Active`;
+        });
+
+        row.appendChild(col);
+        row.appendChild(sw);
+        box.appendChild(row);
+      });
+
+      const bodyContainer = document.getElementById("sheetBodyContainer");
+      bodyContainer.innerHTML = "";
+      bodyContainer.appendChild(box);
+
+      const actions = document.getElementById("sheetActionsContainer");
+      actions.innerHTML = "";
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "sheet-primary-btn";
+      saveBtn.textContent = c.saveSpecsBtn;
+      saveBtn.addEventListener("click", () => {
+        const count = PROVIDER_ACCOUNT_DATA.specializations.filter((s) => s.active).length;
+        closeSheet();
+        showToast(c.specsSavedToast(count));
+      });
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "sheet-secondary-btn";
+      closeBtn.textContent = c.closeBtn;
+      closeBtn.addEventListener("click", closeSheet);
+
+      actions.appendChild(saveBtn);
+      actions.appendChild(closeBtn);
+      openSheet();
+    }
+
+    function openSignOutSheet() {
+      const c = COPY[state.lang];
+
+      document.getElementById("sheetTitle").textContent = c.signOutSheetTitle;
+      const badge = document.getElementById("sheetBadge");
+      badge.textContent = c.signOutBadge;
+      badge.className = "sheet-badge is-danger";
+
+      document.getElementById("sheetSubtitle").textContent = c.signOutSheetSub;
+      document.getElementById("sheetBodyContainer").innerHTML = `
+        <div class="sheet-info-box">
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblCompany}</span>
+            <span class="sheet-kv-val">${PROVIDER_ACCOUNT_DATA.company.name[state.lang]}</span>
+          </div>
+          <div class="sheet-kv-row">
+            <span class="sheet-kv-label">${c.lblLicense}</span>
+            <span class="sheet-kv-val">${PROVIDER_ACCOUNT_DATA.company.licenseNo}</span>
+          </div>
+        </div>
+      `;
+
+      const actions = document.getElementById("sheetActionsContainer");
+      actions.innerHTML = "";
+
+      const confirmBtn = document.createElement("button");
+      confirmBtn.type = "button";
+      confirmBtn.className = "sheet-danger-btn";
+      confirmBtn.textContent = c.confirmSignOutBtn;
+      confirmBtn.addEventListener("click", () => {
+        closeSheet();
+        showToast(c.signedOutToast);
+      });
+
+      const cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.className = "sheet-secondary-btn";
+      cancelBtn.textContent = c.cancelBtn;
+      cancelBtn.addEventListener("click", closeSheet);
+
+      actions.appendChild(confirmBtn);
+      actions.appendChild(cancelBtn);
+      openSheet();
+    }
+
+    // Event Bindings
+    document.getElementById("topLangToggleBtn").addEventListener("click", toggleLanguage);
+    document.getElementById("inlineLangToggleBtn").addEventListener("click", toggleLanguage);
+    document.getElementById("profileHeaderBtn").addEventListener("click", openProfileSheet);
+    document.getElementById("licenseRowBtn").addEventListener("click", openLicenseSheet);
+    document.getElementById("bankRowBtn").addEventListener("click", openBankSheet);
+    document.getElementById("specializationsRowBtn").addEventListener("click", openSpecializationsSheet);
+    document.getElementById("signOutBtn").addEventListener("click", openSignOutSheet);
+
+    document.getElementById("accountSheetModal").addEventListener("click", (e) => {
+      if (e.target.id === "accountSheetModal") {
+        closeSheet();
+      }
+    });
+
+    renderAccountScreen();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

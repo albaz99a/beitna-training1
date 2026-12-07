@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>متى تريد الخدمة؟ — حجز الخدمة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F6F2E7;
+      --surface-card: #FAF8F3;
+      --surface-pure: #FFFFFF;
+      --border-subtle: #E3DDD0;
+      --text-primary: #15221F;
+      --text-secondary: #6E6A60;
+      --active-bg: #E2EFEA;
+      --active-border: #3D6F66;
+      --active-text: #1B3B36;
+      --cta-bg: #EBA82B;
+      --cta-hover: #DF9B1D;
+      --cta-text: #1D1A14;
+      --segment-track: #EAE1CD;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom subtle transition for interactive cards and controls */
+    .card-transition {
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms ease, box-shadow 180ms ease;
+    }
+
+    .card-transition:active {
+      transform: scale(0.985);
+    }
+
+    /* Modal fade & scale animation */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:py-6 sm:px-4">
+  <!-- Mobile Screen Frame Container -->
+  <div id="app" class="w-full max-w-[430px] min-h-screen sm:min-h-[820px] bg-[#F6F2E7] sm:rounded-[32px] sm:shadow-[0_18px_50px_-15px_rgba(29,26,20,0.14)] sm:border sm:border-[#E3DDD0] flex flex-col justify-between px-5 pt-5 pb-6 relative overflow-x-hidden">
+    
+    <!-- Top Section: Header + Main Form Fields -->
+    <div class="space-y-6">
+      <!-- Top Navigation Bar -->
+      <header class="flex items-center justify-between pt-1">
+        <!-- Right in RTL / Left in LTR: Circular Back Button -->
+        <button
+          id="back-btn"
+          type="button"
+          aria-label="العودة"
+          class="w-11 h-11 rounded-full border border-[#D8D0BE] bg-[#FAF8F3]/70 hover:bg-[#EFE9DA] active:scale-95 flex items-center justify-center text-[#1D1A14] card-transition shrink-0"
+        >
+          <!-- Arrow icon flips automatically based on RTL/LTR -->
+          <svg id="back-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- Center Step Counter -->
+        <div id="step-label" class="text-[15px] font-medium text-[#5A564D] tabular-nums select-none">
+          الخطوة 3/5
+        </div>
+
+        <!-- Left in RTL / Right in LTR: Language Toggle Pill -->
+        <button
+          id="lang-toggle-btn"
+          type="button"
+          class="px-4 h-10 rounded-full border border-[#D8D0BE] bg-[#FAF8F3]/70 hover:bg-[#EFE9DA] active:scale-95 text-[14px] font-semibold text-[#1D1A14] card-transition shrink-0"
+        >
+          English
+        </button>
+      </header>
+
+      <!-- Main Question Heading -->
+      <div>
+        <h1 id="main-heading" class="text-[28px] sm:text-[30px] font-extrabold text-[#121D1A] leading-tight tracking-tight">
+          متى تريد الخدمة؟
+        </h1>
+      </div>
+
+      <!-- 1. Urgency Segmented Control -->
+      <section aria-label="نوع الاستعجال">
+        <div class="bg-[#EAE1CD] p-1.5 rounded-[22px] grid grid-cols-2 gap-1.5">
+          <!-- Normal Option (Active by default) -->
+          <button
+            id="urgency-normal"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="flex items-center justify-center gap-2 py-3 px-3 rounded-[17px] text-[15px] font-bold card-transition bg-[#FAF8F3] text-[#15221F] shadow-[0_2px_6px_rgba(29,26,20,0.06)]"
+          >
+            <!-- Calendar Icon -->
+            <svg class="w-4 h-4 shrink-0 text-[#15221F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2.5" ry="2.5" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span id="urgency-normal-text">عادي</span>
+          </button>
+
+          <!-- Urgent Option -->
+          <button
+            id="urgency-urgent"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="flex items-center justify-center gap-2 py-3 px-3 rounded-[17px] text-[15px] font-bold card-transition text-[#3E3A32] hover:text-[#15221F]"
+          >
+            <!-- Lightning Bolt Icon -->
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" />
+            </svg>
+            <span id="urgency-urgent-text">مستعجل</span>
+          </button>
+        </div>
+
+        <!-- Subtle Contextual Feedback Banner when "Urgent" is active -->
+        <div id="urgent-banner" class="hidden mt-2.5 px-3.5 py-2 rounded-2xl bg-[#E2EFEA]/80 border border-[#3D6F66]/30 text-[#1B3B36] text-[12.5px] font-medium flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0 text-[#3D6F66]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" />
+          </svg>
+          <span id="urgent-banner-text">تم تفعيل الأولوية القصوى — سنُسرّع في تعيين أقرب مزود خدمة متاح.</span>
+        </div>
+      </section>
+
+      <!-- 2. Date & Time Picker -->
+      <section class="space-y-3" aria-labelledby="datetime-heading">
+        <h2 id="datetime-heading" class="text-[16px] font-bold text-[#15221F]">
+          اختر اليوم والوقت
+        </h2>
+
+        <!-- 4 Day Cards Row -->
+        <div id="days-grid" class="grid grid-cols-4 gap-2.5">
+          <!-- Days rendered dynamically via JS for clean state & language switching -->
+        </div>
+
+        <!-- 2x2 Time Slots Grid -->
+        <div id="times-grid" class="grid grid-cols-2 gap-2.5 pt-0.5">
+          <!-- Time slots rendered dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- 3. Location Section -->
+      <section class="space-y-2.5" aria-labelledby="location-heading">
+        <h2 id="location-heading" class="text-[16px] font-bold text-[#15221F]">
+          أين؟
+        </h2>
+
+        <div class="bg-[#FAF8F3] border border-[#E3DDD0] rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3">
+          <!-- Pin + Address Details -->
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="text-[#265A50] shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 12 2.5a7 7 0 0 1 7 7C19 14.9 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p id="address-line-1" class="text-[14.5px] font-bold text-[#15221F] truncate">
+                بناية 12، شقة 304
+              </p>
+              <p id="address-line-2" class="text-[13px] text-[#7A756B] truncate mt-0.5">
+                المرور، أبوظبي
+              </p>
+            </div>
+          </div>
+
+          <!-- Edit Action Button -->
+          <button
+            id="edit-location-btn"
+            type="button"
+            class="text-[14px] font-bold text-[#2D6A5E] hover:text-[#1B3B36] px-2.5 py-1.5 rounded-xl hover:bg-[#E2EFEA]/60 card-transition shrink-0"
+          >
+            تعديل
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Notes for Provider -->
+      <section class="space-y-2.5" aria-labelledby="notes-heading">
+        <div class="flex items-center justify-between">
+          <label id="notes-heading" for="provider-notes" class="text-[16px] font-bold text-[#15221F]">
+            ملاحظات للمزود
+          </label>
+          <span id="notes-counter" class="text-[12px] text-[#858075] tabular-nums">0/180</span>
+        </div>
+
+        <textarea
+          id="provider-notes"
+          rows="3"
+          maxlength="180"
+          placeholder="مثال: الجرس لا يعمل، اتصل عند الوصول."
+          class="w-full bg-[#FAF8F3] border border-[#E3DDD0] focus:border-[#3D6F66] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#3D6F66]/15 rounded-[20px] p-4 text-[14px] text-[#15221F] placeholder-[#9B968B] resize-none card-transition"
+        ></textarea>
+      </section>
+    </div>
+
+    <!-- 5. Bottom CTA Button -->
+    <div class="pt-5">
+      <button
+        id="continue-btn"
+        type="button"
+        class="w-full py-4 px-6 rounded-[20px] bg-[#EBA82B] hover:bg-[#DF9B1D] active:scale-[0.99] text-[#1D1A14] font-extrabold text-[16px] shadow-[0_6px_18px_-4px_rgba(235,168,43,0.45)] card-transition"
+      >
+        متابعة إلى الدفع
+      </button>
+    </div>
+
+    <!-- Inline Toast Notification -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 max-w-[380px] w-[90%] bg-[#15221F] text-[#FAF8F3] text-[13.5px] font-medium px-4 py-3 rounded-2xl shadow-lg text-center"
+    ></div>
+
+    <!-- Location Edit Modal -->
+    <div
+      id="location-modal"
+      class="fixed inset-0 z-40 hidden items-center justify-center bg-black/35 backdrop-blur-[2px] p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-location-title"
+    >
+      <div class="modal-animate w-full max-w-[390px] bg-[#FAF8F3] border border-[#E3DDD0] rounded-[24px] p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-location-title" class="text-[18px] font-bold text-[#15221F]">
+            تعديل العنوان
+          </h3>
+          <button
+            id="close-location-modal"
+            type="button"
+            aria-label="إغلاق"
+            class="w-8 h-8 rounded-full hover:bg-[#EAE1CD] flex items-center justify-center text-[#5A564D]"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label id="modal-building-label" for="input-building" class="block text-[13px] font-semibold text-[#4A463E] mb-1">
+              المبنى والشقة
+            </label>
+            <input
+              id="input-building"
+              type="text"
+              class="w-full bg-white border border-[#DCD5C5] focus:border-[#3D6F66] focus:outline-none rounded-xl px-3.5 py-2.5 text-[14px] text-[#15221F]"
+            />
+          </div>
+
+          <div>
+            <label id="modal-area-label" for="input-area" class="block text-[13px] font-semibold text-[#4A463E] mb-1">
+              المنطقة والمدينة
+            </label>
+            <input
+              id="input-area"
+              type="text"
+              class="w-full bg-white border border-[#DCD5C5] focus:border-[#3D6F66] focus:outline-none rounded-xl px-3.5 py-2.5 text-[14px] text-[#15221F]"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-2">
+          <button
+            id="cancel-location-btn"
+            type="button"
+            class="flex-1 py-2.5 px-4 rounded-xl border border-[#D8D0BE] text-[#4A463E] font-bold text-[14px] hover:bg-[#EAE1CD]/60 card-transition"
+          >
+            إلغاء
+          </button>
+          <button
+            id="save-location-btn"
+            type="button"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-[#3D6F66] hover:bg-[#325C54] text-white font-bold text-[14px] card-transition"
+          >
+            حفظ العنوان
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking Summary Confirmation Modal -->
+    <div
+      id="summary-modal"
+      class="fixed inset-0 z-40 hidden items-center justify-center bg-black/35 backdrop-blur-[2px] p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="summary-modal-title"
+    >
+      <div class="modal-animate w-full max-w-[390px] bg-[#FAF8F3] border border-[#E3DDD0] rounded-[24px] p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-[#E3DDD0] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-[#E2EFEA] border border-[#3D6F66] text-[#1B3B36] flex items-center justify-center text-sm font-bold">✓</span>
+            <h3 id="summary-modal-title" class="text-[18px] font-bold text-[#15221F]">
+              ملخص موعد الخدمة
+            </h3>
+          </div>
+          <button
+            id="close-summary-modal"
+            type="button"
+            aria-label="إغلاق"
+            class="w-8 h-8 rounded-full hover:bg-[#EAE1CD] flex items-center justify-center text-[#5A564D]"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div id="summary-details" class="space-y-2.5 text-[14px]">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button
+            id="confirm-payment-btn"
+            type="button"
+            class="w-full py-3.5 px-5 rounded-[16px] bg-[#EBA82B] hover:bg-[#DF9B1D] text-[#1D1A14] font-extrabold text-[15px] card-transition"
+          >
+            تأكيد والانتقال للدفع
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Application State
+     * Keeps all user selections intact even when toggling between Arabic (RTL) and English (LTR).
+     */
+    const state = {
+      lang: 'ar', // 'ar' | 'en'
+      urgency: 'normal', // 'normal' | 'urgent'
+      selectedDayId: '6', // '6' | '7' | '8' | '9'
+      selectedTimeId: '10:00', // '8:00' | '10:00' | '14:00' | '16:00'
+      address: {
+        buildingAr: 'بناية 12، شقة 304',
+        areaAr: 'المرور، أبوظبي',
+        buildingEn: 'Building 12, Apt 304',
+        areaEn: 'Al Murror, Abu Dhabi'
+      },
+      notes: ''
+    };
+
+    /**
+     * Localized Content & Option Definitions
+     */
+    const i18n = {
+      ar: {
+        step: 'الخطوة 3/5',
+        langToggle: 'English',
+        heading: 'متى تريد الخدمة؟',
+        normal: 'عادي',
+        urgent: 'مستعجل',
+        urgentBanner: 'تم تفعيل الأولوية القصوى — سنُسرّع في تعيين أقرب مزود خدمة متاح.',
+        datetimeHeading: 'اختر اليوم والوقت',
+        locationHeading: 'أين؟',
+        edit: 'تعديل',
+        notesHeading: 'ملاحظات للمزود',
+        notesPlaceholder: 'مثال: الجرس لا يعمل، اتصل عند الوصول.',
+        cta: 'متابعة إلى الدفع',
+        modalLocationTitle: 'تعديل العنوان',
+        buildingLabel: 'المبنى والشقة',
+        areaLabel: 'المنطقة والمدينة',
+        cancel: 'إلغاء',
+        saveAddress: 'حفظ العنوان',
+        addressUpdated: 'تم تحديث العنوان بنجاح',
+        summaryTitle: 'ملخص موعد الخدمة',
+        summaryUrgency: 'نوع الطلب',
+        summaryDateTime: 'اليوم والوقت',
+        summaryAddress: 'العنوان',
+        summaryNotes: 'ملاحظات للمزود',
+        noNotes: 'لا توجد ملاحظات إضافية',
+        confirmPay: 'تأكيد والانتقال للدفع',
+        paymentToast: 'تم تجهيز طلبك! جاري الانتقال إلى صفحة الدفع...',
+        backToast: 'العودة إلى الخطوة السابقة (2/5)',
+        days: [
+          { id: '6', num: '6', label: 'الأحد' },
+          { id: '7', num: '7', label: 'الاثنين' },
+          { id: '8', num: '8', label: 'الثلاثاء' },
+          { id: '9', num: '9', label: 'الأربعاء' }
+        ],
+        times: [
+          { id: '8:00', label: '8:00 ص' },
+          { id: '10:00', label: '10:00 ص' },
+          { id: '14:00', label: '2:00 م' },
+          { id: '16:00', label: '4:00 م' }
+        ]
+      },
+      en: {
+        step: 'Step 3/5',
+        langToggle: 'العربية',
+        heading: 'When do you need the service?',
+        normal: 'Normal',
+        urgent: 'Urgent',
+        urgentBanner: 'Priority mode enabled — we will assign the nearest available provider quickly.',
+        datetimeHeading: 'Choose day and time',
+        locationHeading: 'Where?',
+        edit: 'Edit',
+        notesHeading: 'Notes for provider',
+        notesPlaceholder: 'Example: Doorbell is not working, call upon arrival.',
+        cta: 'Continue to Payment',
+        modalLocationTitle: 'Edit Address',
+        buildingLabel: 'Building & Apartment',
+        areaLabel: 'Area & City',
+        cancel: 'Cancel',
+        saveAddress: 'Save Address',
+        addressUpdated: 'Address updated successfully',
+        summaryTitle: 'Booking Summary',
+        summaryUrgency: 'Service Type',
+        summaryDateTime: 'Day & Time',
+        summaryAddress: 'Location',
+        summaryNotes: 'Provider Notes',
+        noNotes: 'No additional notes',
+        confirmPay: 'Confirm & Proceed to Payment',
+        paymentToast: 'Booking details ready! Redirecting to payment...',
+        backToast: 'Returning to Step 2/5',
+        days: [
+          { id: '6', num: '6', label: 'Sun' },
+          { id: '7', num: '7', label: 'Mon' },
+          { id: '8', num: '8', label: 'Tue' },
+          { id: '9', num: '9', label: 'Wed' }
+        ],
+        times: [
+          { id: '8:00', label: '8:00 AM' },
+          { id: '10:00', label: '10:00 AM' },
+          { id: '14:00', label: '2:00 PM' },
+          { id: '16:00', label: '4:00 PM' }
+        ]
+      }
+    };
+
+    /**
+     * Helper to display a non-blocking toast message
+     */
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2600);
+    }
+
+    /**
+     * Render Days Cards
+     */
+    function renderDays() {
+      const t = i18n[state.lang];
+      const container = document.getElementById('days-grid');
+      container.innerHTML = '';
+
+      t.days.forEach((day) => {
+        const isSelected = day.id === state.selectedDayId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.className = [
+          'py-3 px-2 rounded-[18px] border flex flex-col items-center justify-center gap-0.5 card-transition select-none',
+          isSelected
+            ? 'bg-[#E2EFEA] border-[#3D6F66] text-[#1B3B36] shadow-[0_2px_8px_rgba(61,111,102,0.12)]'
+            : 'bg-[#FAF8F3] border-[#E3DDD0] text-[#15221F] hover:border-[#C8BFA9]'
+        ].join(' ');
+
+        const numEl = document.createElement('span');
+        numEl.className = 'text-[17px] font-bold leading-snug tabular-nums';
+        numEl.textContent = day.num;
+
+        const labelEl = document.createElement('span');
+        labelEl.className = isSelected
+          ? 'text-[13px] font-semibold text-[#1B3B36]'
+          : 'text-[13px] font-medium text-[#6E6A60]';
+        labelEl.textContent = day.label;
+
+        btn.appendChild(numEl);
+        btn.appendChild(labelEl);
+
+        btn.addEventListener('click', () => {
+          state.selectedDayId = day.id;
+          renderDays();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * Render Time Slot Cards
+     */
+    function renderTimes() {
+      const t = i18n[state.lang];
+      const container = document.getElementById('times-grid');
+      container.innerHTML = '';
+
+      t.times.forEach((slot) => {
+        const isSelected = slot.id === state.selectedTimeId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.className = [
+          'py-3.5 px-4 rounded-[18px] border text-[15px] font-bold tabular-nums flex items-center justify-center card-transition select-none',
+          isSelected
+            ? 'bg-[#E2EFEA] border-[#3D6F66] text-[#1B3B36] shadow-[0_2px_8px_rgba(61,111,102,0.12)]'
+            : 'bg-[#FAF8F3] border-[#E3DDD0] text-[#15221F] hover:border-[#C8BFA9]'
+        ].join(' ');
+
+        btn.textContent = slot.label;
+
+        btn.addEventListener('click', () => {
+          state.selectedTimeId = slot.id;
+          renderTimes();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * Render Urgency Segmented Control
+     */
+    function renderUrgency() {
+      const t = i18n[state.lang];
+      const normalBtn = document.getElementById('urgency-normal');
+      const urgentBtn = document.getElementById('urgency-urgent');
+      const urgentBanner = document.getElementById('urgent-banner');
+
+      document.getElementById('urgency-normal-text').textContent = t.normal;
+      document.getElementById('urgency-urgent-text').textContent = t.urgent;
+      document.getElementById('urgent-banner-text').textContent = t.urgentBanner;
+
+      const activeClasses = ['bg-[#FAF8F3]', 'text-[#15221F]', 'shadow-[0_2px_6px_rgba(29,26,20,0.06)]'];
+      const inactiveClasses = ['text-[#3E3A32]', 'hover:text-[#15221F]'];
+
+      if (state.urgency === 'normal') {
+        normalBtn.classList.add(...activeClasses);
+        normalBtn.classList.remove(...inactiveClasses);
+        normalBtn.setAttribute('aria-selected', 'true');
+
+        urgentBtn.classList.remove(...activeClasses);
+        urgentBtn.classList.add(...inactiveClasses);
+        urgentBtn.setAttribute('aria-selected', 'false');
+
+        urgentBanner.classList.add('hidden');
+      } else {
+        urgentBtn.classList.add(...activeClasses);
+        urgentBtn.classList.remove(...inactiveClasses);
+        urgentBtn.setAttribute('aria-selected', 'true');
+
+        normalBtn.classList.remove(...activeClasses);
+        normalBtn.classList.add(...inactiveClasses);
+        normalBtn.setAttribute('aria-selected', 'false');
+
+        urgentBanner.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Render Location Card Text
+     */
+    function renderLocation() {
+      const t = i18n[state.lang];
+      const line1 = document.getElementById('address-line-1');
+      const line2 = document.getElementById('address-line-2');
+      const editBtn = document.getElementById('edit-location-btn');
+
+      if (state.lang === 'ar') {
+        line1.textContent = state.address.buildingAr;
+        line2.textContent = state.address.areaAr;
+      } else {
+        line1.textContent = state.address.buildingEn;
+        line2.textContent = state.address.areaEn;
+      }
+
+      editBtn.textContent = t.edit;
+    }
+
+    /**
+     * Render Full UI according to current state & language
+     */
+    function renderAll() {
+      const isAr = state.lang === 'ar';
+      const t = i18n[state.lang];
+
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      // Back arrow points toward flow direction
+      const backIcon = document.getElementById('back-icon');
+      backIcon.innerHTML = isAr
+        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />'
+        : '<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />';
+
+      document.getElementById('step-label').textContent = t.step;
+      document.getElementById('lang-toggle-btn').textContent = t.langToggle;
+      document.getElementById('main-heading').textContent = t.heading;
+      document.getElementById('datetime-heading').textContent = t.datetimeHeading;
+      document.getElementById('location-heading').textContent = t.locationHeading;
+      document.getElementById('notes-heading').textContent = t.notesHeading;
+
+      const notesInput = document.getElementById('provider-notes');
+      notesInput.placeholder = t.notesPlaceholder;
+      notesInput.value = state.notes;
+      document.getElementById('notes-counter').textContent = `${state.notes.length}/180`;
+
+      document.getElementById('continue-btn').textContent = t.cta;
+
+      // Location modal labels
+      document.getElementById('modal-location-title').textContent = t.modalLocationTitle;
+      document.getElementById('modal-building-label').textContent = t.buildingLabel;
+      document.getElementById('modal-area-label').textContent = t.areaLabel;
+      document.getElementById('cancel-location-btn').textContent = t.cancel;
+      document.getElementById('save-location-btn').textContent = t.saveAddress;
+
+      // Summary modal labels
+      document.getElementById('summary-modal-title').textContent = t.summaryTitle;
+      document.getElementById('confirm-payment-btn').textContent = t.confirmPay;
+
+      renderUrgency();
+      renderDays();
+      renderTimes();
+      renderLocation();
+    }
+
+    /**
+     * Event Listeners Setup
+     */
+    document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      renderAll();
+    });
+
+    document.getElementById('back-btn').addEventListener('click', () => {
+      showToast(i18n[state.lang].backToast);
+    });
+
+    document.getElementById('urgency-normal').addEventListener('click', () => {
+      state.urgency = 'normal';
+      renderUrgency();
+    });
+
+    document.getElementById('urgency-urgent').addEventListener('click', () => {
+      state.urgency = 'urgent';
+      renderUrgency();
+    });
+
+    document.getElementById('provider-notes').addEventListener('input', (e) => {
+      state.notes = e.target.value;
+      document.getElementById('notes-counter').textContent = `${state.notes.length}/180`;
+    });
+
+    // Location Edit Modal Logic
+    const locationModal = document.getElementById('location-modal');
+    const inputBuilding = document.getElementById('input-building');
+    const inputArea = document.getElementById('input-area');
+
+    function openLocationModal() {
+      if (state.lang === 'ar') {
+        inputBuilding.value = state.address.buildingAr;
+        inputArea.value = state.address.areaAr;
+      } else {
+        inputBuilding.value = state.address.buildingEn;
+        inputArea.value = state.address.areaEn;
+      }
+      locationModal.classList.remove('hidden');
+      locationModal.classList.add('flex');
+      inputBuilding.focus();
+    }
+
+    function closeLocationModal() {
+      locationModal.classList.add('hidden');
+      locationModal.classList.remove('flex');
+    }
+
+    document.getElementById('edit-location-btn').addEventListener('click', openLocationModal);
+    document.getElementById('close-location-modal').addEventListener('click', closeLocationModal);
+    document.getElementById('cancel-location-btn').addEventListener('click', closeLocationModal);
+
+    document.getElementById('save-location-btn').addEventListener('click', () => {
+      const bVal = inputBuilding.value.trim();
+      const aVal = inputArea.value.trim();
+      if (bVal) {
+        if (state.lang === 'ar') {
+          state.address.buildingAr = bVal;
+          state.address.buildingEn = bVal;
+        } else {
+          state.address.buildingEn = bVal;
+          state.address.buildingAr = bVal;
+        }
+      }
+      if (aVal) {
+        if (state.lang === 'ar') {
+          state.address.areaAr = aVal;
+          state.address.areaEn = aVal;
+        } else {
+          state.address.areaEn = aVal;
+          state.address.areaAr = aVal;
+        }
+      }
+      renderLocation();
+      closeLocationModal();
+      showToast(i18n[state.lang].addressUpdated);
+    });
+
+    // Summary Modal Logic on CTA Click
+    const summaryModal = document.getElementById('summary-modal');
+
+    function openSummaryModal() {
+      const t = i18n[state.lang];
+      const dayObj = t.days.find((d) => d.id === state.selectedDayId) || t.days[0];
+      const timeObj = t.times.find((tm) => tm.id === state.selectedTimeId) || t.times[1];
+      const urgencyText = state.urgency === 'urgent' ? t.urgent : t.normal;
+      const buildingText = state.lang === 'ar' ? state.address.buildingAr : state.address.buildingEn;
+      const areaText = state.lang === 'ar' ? state.address.areaAr : state.address.areaEn;
+      const notesText = state.notes.trim() ? state.notes.trim() : t.noNotes;
+
+      const detailsContainer = document.getElementById('summary-details');
+      detailsContainer.innerHTML = `
+        <div class="flex items-center justify-between py-1.5 border-b border-[#EFEAE0]">
+          <span class="text-[#6E6A60]">${t.summaryUrgency}</span>
+          <span class="font-bold ${state.urgency === 'urgent' ? 'text-[#2D6A5E]' : 'text-[#15221F]'}">${urgencyText}</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-[#EFEAE0]">
+          <span class="text-[#6E6A60]">${t.summaryDateTime}</span>
+          <span class="font-bold text-[#15221F] tabular-nums">${dayObj.label} ${dayObj.num} • ${timeObj.label}</span>
+        </div>
+        <div class="py-1.5 border-b border-[#EFEAE0]">
+          <span class="block text-[#6E6A60] mb-0.5">${t.summaryAddress}</span>
+          <span class="font-bold text-[#15221F] block">${buildingText}</span>
+          <span class="text-[13px] text-[#6E6A60] block">${areaText}</span>
+        </div>
+        <div class="py-1.5">
+          <span class="block text-[#6E6A60] mb-0.5">${t.summaryNotes}</span>
+          <span class="text-[#15221F] font-medium break-words">${notesText}</span>
+        </div>
+      `;
+
+      summaryModal.classList.remove('hidden');
+      summaryModal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      summaryModal.classList.add('hidden');
+      summaryModal.classList.remove('flex');
+    }
+
+    document.getElementById('continue-btn').addEventListener('click', openSummaryModal);
+    document.getElementById('close-summary-modal').addEventListener('click', closeSummaryModal);
+
+    document.getElementById('confirm-payment-btn').addEventListener('click', () => {
+      closeSummaryModal();
+      showToast(i18n[state.lang].paymentToast);
+    });
+
+    // Close modals when clicking backdrop
+    [locationModal, summaryModal].forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
