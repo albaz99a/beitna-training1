@@ -1,0 +1,270 @@
+{
+  "app": "Beitna Mobile App",
+  "version": "2.0.0",
+  "total_screens": 51,
+  "entry": "index.html -> P1.html",
+  "role_selector": "p2.html",
+  "groups": {
+    "AAA": [
+      "AAA/A1.html",
+      "AAA/A2.html",
+      "AAA/A3.html",
+      "AAA/A4.html",
+      "AAA/A5.html",
+      "AAA/A6.html",
+      "AAA/A7.html",
+      "AAA/A8.html",
+      "AAA/A9.html",
+      "AAA/A10.html",
+      "AAA/A11.html",
+      "AAA/A12.html",
+      "AAA/A13.html",
+      "AAA/A14.html"
+    ],
+    "CCC": [
+      "CCC/C1.html",
+      "CCC/C2.html",
+      "CCC/C3.html",
+      "CCC/C4.html",
+      "CCC/C5.html",
+      "CCC/C6.html",
+      "CCC/C7.html",
+      "CCC/C8.html",
+      "CCC/C9.html",
+      "CCC/C10.html",
+      "CCC/C11.html",
+      "CCC/C12.html",
+      "CCC/C13.html",
+      "CCC/C14.html",
+      "CCC/C15.html",
+      "CCC/C16.html",
+      "CCC/C17.html",
+      "CCC/C18.html",
+      "CCC/C19.html"
+    ],
+    "SSS": [
+      "SSS/S1.html",
+      "SSS/S2.html",
+      "SSS/S3.html",
+      "SSS/S4.html",
+      "SSS/S5.html",
+      "SSS/S6.html",
+      "SSS/S7.html",
+      "SSS/S8.html",
+      "SSS/S9.html",
+      "SSS/S10.html",
+      "SSS/S11.html",
+      "SSS/S12.html",
+      "SSS/S13.html",
+      "SSS/S14.html",
+      "SSS/S15.html",
+      "SSS/S16.html"
+    ]
+  },
+  "screens": [
+    {
+      "route": "P1.html",
+      "title": "بيتنا — شاشة التطبيق التفاعلية"
+    },
+    {
+      "route": "p2.html",
+      "title": "مرحباً بك في بيتنا — اختيار الدور"
+    },
+    {
+      "route": "AAA/A1.html",
+      "title": "بيتنا — دخول الأدمن"
+    },
+    {
+      "route": "AAA/A2.html",
+      "title": "بيتنا — نظرة عامة"
+    },
+    {
+      "route": "AAA/A3.html",
+      "title": "بيتنا — الطلبات"
+    },
+    {
+      "route": "AAA/A4.html",
+      "title": "بيتنا — المزودون"
+    },
+    {
+      "route": "AAA/A5.html",
+      "title": "واحة الإمارات — مراجعة الرخصة | بيتنا"
+    },
+    {
+      "route": "AAA/A6.html",
+      "title": "بيتنا — أوراق الإتمام"
+    },
+    {
+      "route": "AAA/A7.html",
+      "title": "بيتنا — ورقة الإتمام"
+    },
+    {
+      "route": "AAA/A8.html",
+      "title": "بيتنا — التحويلات"
+    },
+    {
+      "route": "AAA/A9.html",
+      "title": "بيتنا — تحويل نظافة الخليج"
+    },
+    {
+      "route": "AAA/A10.html",
+      "title": "بيتنا — طلبات الضمان"
+    },
+    {
+      "route": "AAA/A11.html",
+      "title": "بيتنا — الكتالوج"
+    },
+    {
+      "route": "AAA/A12.html",
+      "title": "بيتنا — الإعدادات"
+    },
+    {
+      "route": "AAA/A13.html",
+      "title": "بيتنا — التنبيهات"
+    },
+    {
+      "route": "AAA/A14.html",
+      "title": "بيتنا — المزيد"
+    },
+    {
+      "route": "CCC/C1.html",
+      "title": "بيتنا — أنشئ حسابك"
+    },
+    {
+      "route": "CCC/C2.html",
+      "title": "بيتنا — أهلاً بعودتك"
+    },
+    {
+      "route": "CCC/C3.html",
+      "title": "بيتنا — كيف تريد حجز الخدمة؟"
+    },
+    {
+      "route": "CCC/C4.html",
+      "title": "الخطوة 1/5 — ماذا تحتاج؟"
+    },
+    {
+      "route": "CCC/C5.html",
+      "title": "الخطوة 2/5 — اختر مزودك"
+    },
+    {
+      "route": "CCC/C6.html",
+      "title": "لا يوجد مزودون متاحون الآن — بيتنا"
+    },
+    {
+      "route": "CCC/C7.html",
+      "title": "متى تريد الخدمة؟ — حجز الخدمة"
+    },
+    {
+      "route": "CCC/C8.html",
+      "title": "الدفع - الخطوة 4/5"
+    },
+    {
+      "route": "CCC/C9.html",
+      "title": "لم تتم عملية الدفع - شاشة تفاعلية"
+    },
+    {
+      "route": "CCC/C10.html",
+      "title": "تأكيد الحجز - Booking Confirmation"
+    },
+    {
+      "route": "CCC/C11.html",
+      "title": "حجوزاتي | My Bookings"
+    },
+    {
+      "route": "CCC/C12.html",
+      "title": "تنظيف عميق - متابعة الحجز"
+    },
+    {
+      "route": "CCC/C13.html",
+      "title": "إلغاء الحجز - Cancel Booking"
+    },
+    {
+      "route": "CCC/C14.html",
+      "title": "ورقة إتمام الخدمة | Service Completion Form"
+    },
+    {
+      "route": "CCC/C15.html",
+      "title": "تأكيد اكتمال الخدمة | Service Confirmation"
+    },
+    {
+      "route": "CCC/C16.html",
+      "title": "كيف كانت تجربتك؟ — Interactive Feedback Screen"
+    },
+    {
+      "route": "CCC/C17.html",
+      "title": "طلب ضمان — Warranty Request"
+    },
+    {
+      "route": "CCC/C18.html",
+      "title": "حسابي — My Account"
+    },
+    {
+      "route": "CCC/C19.html",
+      "title": "الإشعارات — Notifications"
+    },
+    {
+      "route": "SSS/S1.html",
+      "title": "بيتنا — ابدأ كمزود خدمة"
+    },
+    {
+      "route": "SSS/S2.html",
+      "title": "بيتنا — دخول المزود"
+    },
+    {
+      "route": "SSS/S3.html",
+      "title": "بيتنا — بيانات الشركة"
+    },
+    {
+      "route": "SSS/S4.html",
+      "title": "بيتنا — الرخصة التجارية"
+    },
+    {
+      "route": "SSS/S5.html",
+      "title": "بيتنا — الحساب البنكي"
+    },
+    {
+      "route": "SSS/S6.html",
+      "title": "بيتنا — تخصصاتك"
+    },
+    {
+      "route": "SSS/S7.html",
+      "title": "بيتنا — الاتفاقية (الخطوة 6/6)"
+    },
+    {
+      "route": "SSS/S8.html",
+      "title": "بيتنا — طلبك قيد المراجعة"
+    },
+    {
+      "route": "SSS/S9.html",
+      "title": "بيتنا — لم يُعتمد طلبك بعد"
+    },
+    {
+      "route": "SSS/S10.html",
+      "title": "بيتنا — الطلبات"
+    },
+    {
+      "route": "SSS/S11.html",
+      "title": "بيتنا — طلب مستعجل"
+    },
+    {
+      "route": "SSS/S12.html",
+      "title": "بيتنا — تنظيف عميق (طلب BT-20418)"
+    },
+    {
+      "route": "SSS/S13.html",
+      "title": "بيتنا — خدماتي وأسعاري"
+    },
+    {
+      "route": "SSS/S14.html",
+      "title": "بيتنا — رصيدي"
+    },
+    {
+      "route": "SSS/S15.html",
+      "title": "بيتنا — الإشعارات"
+    },
+    {
+      "route": "SSS/S16.html",
+      "title": "بيتنا — حسابي"
+    }
+  ]
+}

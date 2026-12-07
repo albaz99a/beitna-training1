@@ -1,0 +1,21 @@
+{
+  "name": "بيتنا - Beitna Home Services",
+  "short_name": "بيتنا",
+  "description": "تطبيق بيتنا لخدمات المنازل وحجز المزودين وإدارة الطلبات",
+  "start_url": "./P1.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

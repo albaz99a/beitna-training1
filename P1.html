@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بيتنا — شاشة التطبيق التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Design Tokens & Theme Variables */
+    :root {
+      --bg-outer: #e7e2d8;
+      --bg-page: #f7f4ed;
+      --bg-card: #fdfbf7;
+      --bg-pill: #f2ede2;
+      --green-dark: #0f3d2e;
+      --green-mid: #17523e;
+      --green-soft: #e4efe9;
+      --amber: #e59a24;
+      --amber-hover: #cf8514;
+      --text-main: #1b221e;
+      --text-muted: #68706a;
+      --border-soft: #e2dcd0;
+      --shadow-device: 0 24px 60px rgba(15, 35, 25, 0.16);
+      --shadow-card: 0 6px 20px rgba(15, 61, 46, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 12px;
+    }
+
+    /* Mobile Preview Frame */
+    .preview-shell {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-height: 880px;
+      background-color: var(--bg-page);
+      border-radius: 34px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      box-shadow: var(--shadow-device);
+      border: 6px solid #1d2622;
+      padding-bottom: 30px;
+      scroll-behavior: smooth;
+    }
+
+    /* Hide scrollbar cleanly while keeping scroll functional */
+    .phone-frame::-webkit-scrollbar {
+      width: 5px;
+    }
+    .phone-frame::-webkit-scrollbar-thumb {
+      background: rgba(15, 61, 46, 0.18);
+      border-radius: 999px;
+    }
+
+    /* Top Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(155deg, var(--green-dark) 0%, var(--green-mid) 100%);
+      color: #ffffff;
+      padding: 22px 20px 28px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      overflow: hidden;
+    }
+
+    /* Subtle Geometric Star/Dot Pattern */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.13;
+      background-image:
+        radial-gradient(circle at 18px 18px, #ffffff 1.6px, transparent 1.7px),
+        radial-gradient(circle at 46px 46px, transparent 5px, rgba(255, 255, 255, 0.35) 5.8px, transparent 6.6px);
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .lang-btn:active {
+      transform: scale(0.96);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.32;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    /* Sections */
+    .section {
+      padding: 20px 18px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Emirates 2-Column Grid */
+    .emirates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .emirate-btn {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .emirate-btn:hover {
+      border-color: var(--green-mid);
+      transform: translateY(-1px);
+    }
+
+    .emirate-btn.active {
+      background-color: var(--green-soft);
+      border-color: var(--green-dark);
+      color: var(--green-dark);
+      box-shadow: 0 3px 10px rgba(15, 61, 46, 0.08);
+    }
+
+    /* Categories Accordion */
+    .categories-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .category-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .category-card.open {
+      border-color: rgba(15, 61, 46, 0.28);
+    }
+
+    .category-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: start;
+    }
+
+    .category-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--bg-pill);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .cat-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .cat-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .chevron {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: transform 0.24s ease;
+      padding: 0 4px;
+    }
+
+    .category-card.open .chevron {
+      transform: rotate(180deg);
+      color: var(--green-dark);
+    }
+
+    .category-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .category-card.open .category-body {
+      display: block;
+      padding-top: 12px;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .services-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .service-chip {
+      background-color: var(--bg-pill);
+      color: var(--text-main);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .service-chip:hover {
+      border-color: var(--green-mid);
+    }
+
+    .service-chip.selected {
+      background-color: var(--green-dark);
+      color: #ffffff;
+    }
+
+    /* Bottom CTA & Live Selection Bar */
+    .footer-cta {
+      padding: 22px 18px 6px;
+    }
+
+    .live-selection-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--green-soft);
+      border: 1px solid rgba(15, 61, 46, 0.2);
+      color: var(--green-dark);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .live-selection-bar.visible {
+      display: flex;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--green-dark);
+      text-decoration: underline;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cta-btn {
+      width: 100%;
+      background-color: var(--amber);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(229, 154, 36, 0.28);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--amber-hover);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.99);
+    }
+
+    .footer-note {
+      margin-top: 11px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    /* In-App Bottom Sheet / Summary Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 20, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-card);
+      border-radius: 24px;
+      padding: 22px 20px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      animation: sheetUp 0.24s ease;
+    }
+
+    @keyframes sheetUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-soft);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .sheet-emirate {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      background-color: var(--bg-pill);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-services-box {
+      max-height: 180px;
+      overflow-y: auto;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .sheet-empty {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .sheet-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sheet-tag {
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .sheet-btn-secondary {
+      flex: 1;
+      background-color: var(--bg-pill);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-btn-primary {
+      flex: 1.4;
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .next-step-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: #fff6e5;
+      border: 1px solid rgba(229, 154, 36, 0.45);
+      color: #7c4d03;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .next-step-banner.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-shell">
+    <main class="phone-frame" id="phoneFrame" aria-label="Baytna Mobile App Preview">
+      <!-- 1. Top Green Hero Section -->
+      <header class="hero">
+        <div class="hero-top">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">🏠</div>
+            <span class="brand-name" id="brandName">بيتنا</span>
+          </div>
+          <button type="button" class="lang-btn" id="langToggle">English</button>
+        </div>
+        <div class="hero-content">
+          <h1 class="hero-title" id="heroTitle">كل ما تحتاجه بيتك، بين يديك</h1>
+          <p class="hero-subtitle" id="heroSubtitle">اختر إمارتك وتصفّح كل خدماتنا في مكان واحد.</p>
+        </div>
+      </header>
+
+      <!-- 2. Emirate Selection Section -->
+      <section class="section" aria-labelledby="emirateLabel">
+        <div class="section-header">
+          <h2 class="section-title" id="emirateLabel">اختر إمارتك</h2>
+        </div>
+        <div class="emirates-grid" id="emiratesGrid"></div>
+      </section>
+
+      <!-- 3. Services Accordion Section -->
+      <section class="section" aria-labelledby="servicesLabel">
+        <div class="section-header">
+          <h2 class="section-title" id="servicesLabel">خدماتنا</h2>
+          <span class="section-meta" id="servicesCount">39 خدمة في 7 فئات</span>
+        </div>
+        <div class="categories-list" id="categoriesList"></div>
+      </section>
+
+      <!-- 4. Bottom CTA & Note -->
+      <footer class="footer-cta">
+        <div class="live-selection-bar" id="liveSelectionBar">
+          <span id="liveSelectionText"></span>
+          <button type="button" class="clear-btn" id="clearSelectionBtn">مسح الكل</button>
+        </div>
+        <button type="button" class="cta-btn" id="continueBtn">متابعة</button>
+        <p class="footer-note" id="footerNote">كل مزود يحدد سعره بنفسه، ويظهر لك قبل الدفع.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Interactive Summary & Next-Step Sheet -->
+  <div class="sheet-backdrop" id="summarySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="sheetTitle">ملخص طلبك</h3>
+      <div class="sheet-emirate" id="sheetEmirate"></div>
+      <div class="sheet-services-box" id="sheetServicesBox"></div>
+      <div class="sheet-actions">
+        <button type="button" class="sheet-btn-secondary" id="closeSheetBtn">تعديل</button>
+        <button type="button" class="sheet-btn-primary" id="proceedNextBtn">الانتقال للخطوة التالية</button>
+      </div>
+      <div class="next-step-banner" id="nextStepBanner"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Localized UI & Service Catalog Data for Baytna (AR / EN)
+     */
+    const APP_DATA = {
+      ar: {
+        dir: "rtl",
+        brand: "بيتنا",
+        langBtn: "English",
+        heroTitle: "كل ما تحتاجه بيتك، بين يديك",
+        heroSubtitle: "اختر إمارتك وتصفّح كل خدماتنا في مكان واحد.",
+        emirateLabel: "اختر إمارتك",
+        servicesLabel: "خدماتنا",
+        servicesCount: "39 خدمة في 7 فئات",
+        continueBtn: "متابعة",
+        footerNote: "كل مزود يحدد سعره بنفسه، ويظهر لك قبل الدفع.",
+        clearBtn: "مسح الكل",
+        liveSelection: (emirate, count) => `${emirate} • ${count} خدمة محددة`,
+        sheetTitle: "ملخص اختياراتك",
+        sheetEmiratePrefix: "الإمارة المختارة: ",
+        sheetEmpty: "لم تختر خدمة محددة بعد. يمكنك اختيار خدمة أو المتابعة مباشرة.",
+        closeSheetBtn: "تعديل",
+        proceedNextBtn: "الانتقال للخطوة التالية",
+        nextStepMsg: (emirate, count) =>
+          `تم حفظ اختيارك (${emirate} — ${count} خدمة). جاهز للانتقال إلى شاشة اختيار الدور أو المزودين.`,
+        emirates: [
+          { id: "dubai", label: "دبي" },
+          { id: "abudhabi", label: "أبوظبي" },
+          { id: "sharjah", label: "الشارقة" },
+          { id: "ajman", label: "عجمان" },
+          { id: "uaq", label: "أم القيوين" },
+          { id: "rak", label: "رأس الخيمة" },
+          { id: "fujairah", label: "الفجيرة" }
+        ],
+        categories: [
+          {
+            id: "cleaning",
+            icon: "✨",
+            name: "التنظيف",
+            countLabel: "7 خدمات",
+            items: [
+              "تنظيف عادي بالساعة",
+              "تنظيف عميق",
+              "تنظيف ما بعد البناء",
+              "تنظيف قبل الانتقال أو بعده",
+              "تنظيف المطابخ والحمامات",
+              "تنظيف النوافذ",
+              "تنظيف الواجهات"
+            ]
+          },
+          {
+            id: "furniture",
+            icon: "🛋️",
+            name: "المفروشات",
+            countLabel: "5 خدمات",
+            items: [
+              "تنظيف الكنب والمجالس",
+              "تنظيف السجاد والموكيت",
+              "تنظيف المراتب",
+              "تنظيف الستائر",
+              "تنجيد وإصلاح المفروشات"
+            ]
+          },
+          {
+            id: "clothes",
+            icon: "👕",
+            name: "الملابس",
+            countLabel: "4 خدمات",
+            items: [
+              "غسيل وكوي يومي",
+              "تنظيف جاف (Dry Clean)",
+              "العناية بالفساتين والبدلات",
+              "استلام وتوصيل للمنزل"
+            ]
+          },
+          {
+            id: "cars",
+            icon: "🚗",
+            name: "السيارات",
+            countLabel: "3 خدمات",
+            items: [
+              "غسيل خارجي وداخلي",
+              "تلميع وتعقيم المقصورة",
+              "غسيل متنقل أمام المنزل"
+            ]
+          },
+          {
+            id: "pest",
+            icon: "🪲",
+            name: "مكافحة الحشرات",
+            countLabel: "5 خدمات",
+            items: [
+              "مكافحة النمل والصراصير",
+              "مكافحة القوارض",
+              "مكافحة بق الفراش",
+              "رش وقائي للمنازل",
+              "مكافحة حشرات الحدائق"
+            ]
+          },
+          {
+            id: "maintenance",
+            icon: "🔧",
+            name: "الصيانة",
+            countLabel: "9 خدمات",
+            items: [
+              "أعمال السباكة",
+              "أعمال الكهرباء",
+              "صيانة التكييف",
+              "تركيب الأثاث والستائر",
+              "إصلاح الأجهزة المنزلية",
+              "أعمال النجارة",
+              "صيانة الأقفال والأبواب",
+              "فحص شامل للمنزل",
+              "صيانة طارئة"
+            ]
+          },
+          {
+            id: "renovation",
+            icon: "🖌️",
+            name: "التجديد",
+            countLabel: "5 خدمات",
+            items: [
+              "الدهانات والديكور",
+              "تركيب الأرضيات والباركيه",
+              "تجديد المطابخ والحمامات",
+              "أعمال الجبس والأسقف",
+              "إعادة تصميم المساحات"
+            ]
+          }
+        ]
+      },
+      en: {
+        dir: "ltr",
+        brand: "Baytna",
+        langBtn: "العربية",
+        heroTitle: "Everything your home needs, in your hands",
+        heroSubtitle: "Choose your emirate and browse all our services in one place.",
+        emirateLabel: "Choose Your Emirate",
+        servicesLabel: "Our Services",
+        servicesCount: "39 services in 7 categories",
+        continueBtn: "Continue",
+        footerNote: "Each provider sets their own price, shown to you before payment.",
+        clearBtn: "Clear all",
+        liveSelection: (emirate, count) => `${emirate} • ${count} selected`,
+        sheetTitle: "Your Selection Summary",
+        sheetEmiratePrefix: "Selected Emirate: ",
+        sheetEmpty: "No specific service selected yet. You can pick a service or continue.",
+        closeSheetBtn: "Edit",
+        proceedNextBtn: "Proceed to Next Step",
+        nextStepMsg: (emirate, count) =>
+          `Saved selection (${emirate} — ${count} service(s)). Ready to continue to role selection or providers.`,
+        emirates: [
+          { id: "dubai", label: "Dubai" },
+          { id: "abudhabi", label: "Abu Dhabi" },
+          { id: "sharjah", label: "Sharjah" },
+          { id: "ajman", label: "Ajman" },
+          { id: "uaq", label: "Umm Al Quwain" },
+          { id: "rak", label: "Ras Al Khaimah" },
+          { id: "fujairah", label: "Fujairah" }
+        ],
+        categories: [
+          {
+            id: "cleaning",
+            icon: "✨",
+            name: "Cleaning",
+            countLabel: "7 services",
+            items: [
+              "Hourly Cleaning",
+              "Deep Cleaning",
+              "Post-Construction Cleaning",
+              "Move-In / Move-Out Cleaning",
+              "Kitchen & Bathroom Cleaning",
+              "Window Cleaning",
+              "Facade Cleaning"
+            ]
+          },
+          {
+            id: "furniture",
+            icon: "🛋️",
+            name: "Furniture",
+            countLabel: "5 services",
+            items: [
+              "Sofa & Majlis Cleaning",
+              "Carpet & Rug Cleaning",
+              "Mattress Cleaning",
+              "Curtain Cleaning",
+              "Upholstery & Repair"
+            ]
+          },
+          {
+            id: "clothes",
+            icon: "👕",
+            name: "Laundry",
+            countLabel: "4 services",
+            items: [
+              "Daily Wash & Iron",
+              "Dry Clean",
+              "Dresses & Suits Care",
+              "Doorstep Pickup & Delivery"
+            ]
+          },
+          {
+            id: "cars",
+            icon: "🚗",
+            name: "Cars",
+            countLabel: "3 services",
+            items: [
+              "Interior & Exterior Wash",
+              "Polishing & Cabin Sanitization",
+              "Mobile Car Wash"
+            ]
+          },
+          {
+            id: "pest",
+            icon: "🪲",
+            name: "Pest Control",
+            countLabel: "5 services",
+            items: [
+              "Ants & Cockroaches",
+              "Rodent Control",
+              "Bed Bugs Treatment",
+              "Preventive Home Spray",
+              "Garden Pest Control"
+            ]
+          },
+          {
+            id: "maintenance",
+            icon: "🔧",
+            name: "Maintenance",
+            countLabel: "9 services",
+            items: [
+              "Plumbing",
+              "Electrical Work",
+              "AC Maintenance",
+              "Furniture & Curtains Assembly",
+              "Appliance Repair",
+              "Carpentry",
+              "Locks & Doors",
+              "Full Home Inspection",
+              "Emergency Maintenance"
+            ]
+          },
+          {
+            id: "renovation",
+            icon: "🖌️",
+            name: "Renovation",
+            countLabel: "5 services",
+            items: [
+              "Painting & Decor",
+              "Flooring & Parquet",
+              "Kitchen & Bath Remodeling",
+              "Gypsum & Ceilings",
+              "Space Redesign"
+            ]
+          }
+        ]
+      }
+    };
+
+    /* Interactive App State */
+    const state = {
+      lang: "ar",
+      emirateId: "dubai",
+      openCategories: new Set(["cleaning"]),
+      selectedServices: new Set()
+    };
+
+    function getCurrentEmirateLabel(langData) {
+      return langData.emirates.find((e) => e.id === state.emirateId)?.label || "";
+    }
+
+    function getSelectedServiceNames(langData) {
+      const names = [];
+      langData.categories.forEach((cat) => {
+        cat.items.forEach((item, idx) => {
+          if (state.selectedServices.has(`${cat.id}:${idx}`)) {
+            names.push(item);
+          }
+        });
+      });
+      return names;
+    }
+
+    function renderApp() {
+      const t = APP_DATA[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = t.dir;
+
+      // Update static localized labels
+      document.getElementById("brandName").textContent = t.brand;
+      document.getElementById("langToggle").textContent = t.langBtn;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+      document.getElementById("emirateLabel").textContent = t.emirateLabel;
+      document.getElementById("servicesLabel").textContent = t.servicesLabel;
+      document.getElementById("servicesCount").textContent = t.servicesCount;
+      document.getElementById("continueBtn").textContent = t.continueBtn;
+      document.getElementById("footerNote").textContent = t.footerNote;
+      document.getElementById("clearSelectionBtn").textContent = t.clearBtn;
+
+      // Render Emirates Grid
+      const emiratesGrid = document.getElementById("emiratesGrid");
+      emiratesGrid.innerHTML = "";
+      t.emirates.forEach((em) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "emirate-btn" + (state.emirateId === em.id ? " active" : "");
+        btn.textContent = em.label;
+        btn.setAttribute("aria-pressed", state.emirateId === em.id ? "true" : "false");
+        btn.addEventListener("click", () => {
+          state.emirateId = em.id;
+          renderApp();
+        });
+        emiratesGrid.appendChild(btn);
+      });
+
+      // Render Accordion Categories & Service Chips
+      const categoriesList = document.getElementById("categoriesList");
+      categoriesList.innerHTML = "";
+
+      t.categories.forEach((cat) => {
+        const isOpen = state.openCategories.has(cat.id);
+        const card = document.createElement("div");
+        card.className = "category-card" + (isOpen ? " open" : "");
+
+        const headerBtn = document.createElement("button");
+        headerBtn.type = "button";
+        headerBtn.className = "category-header";
+        headerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        headerBtn.innerHTML = `
+          <div class="category-left">
+            <div class="cat-icon" aria-hidden="true">${cat.icon}</div>
+            <div>
+              <span class="cat-name">${cat.name}</span>
+              <span class="cat-count">${cat.countLabel}</span>
+            </div>
+          </div>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        `;
+
+        headerBtn.addEventListener("click", () => {
+          if (state.openCategories.has(cat.id)) {
+            state.openCategories.delete(cat.id);
+          } else {
+            state.openCategories.add(cat.id);
+          }
+          renderApp();
+        });
+
+        const body = document.createElement("div");
+        body.className = "category-body";
+
+        const chipsWrap = document.createElement("div");
+        chipsWrap.className = "services-chips";
+
+        cat.items.forEach((serviceName, index) => {
+          const key = `${cat.id}:${index}`;
+          const isSelected = state.selectedServices.has(key);
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "service-chip" + (isSelected ? " selected" : "");
+          chip.textContent = serviceName;
+          chip.setAttribute("aria-pressed", isSelected ? "true" : "false");
+
+          chip.addEventListener("click", () => {
+            if (state.selectedServices.has(key)) {
+              state.selectedServices.delete(key);
+            } else {
+              state.selectedServices.add(key);
+            }
+            renderApp();
+          });
+
+          chipsWrap.appendChild(chip);
+        });
+
+        body.appendChild(chipsWrap);
+        card.appendChild(headerBtn);
+        card.appendChild(body);
+        categoriesList.appendChild(card);
+      });
+
+      // Update Live Selection Bar
+      const selectionBar = document.getElementById("liveSelectionBar");
+      const selectionText = document.getElementById("liveSelectionText");
+      const selectedCount = state.selectedServices.size;
+      const emirateName = getCurrentEmirateLabel(t);
+
+      if (selectedCount > 0) {
+        selectionText.textContent = t.liveSelection(emirateName, selectedCount);
+        selectionBar.classList.add("visible");
+      } else {
+        selectionBar.classList.remove("visible");
+      }
+    }
+
+    function openSummarySheet() {
+      const t = APP_DATA[state.lang];
+      const emirateName = getCurrentEmirateLabel(t);
+      const chosenNames = getSelectedServiceNames(t);
+
+      document.getElementById("sheetTitle").textContent = t.sheetTitle;
+      document.getElementById("sheetEmirate").textContent = `${t.sheetEmiratePrefix}${emirateName}`;
+      document.getElementById("closeSheetBtn").textContent = t.closeSheetBtn;
+      document.getElementById("proceedNextBtn").textContent = t.proceedNextBtn;
+
+      const servicesBox = document.getElementById("sheetServicesBox");
+      if (chosenNames.length > 0) {
+        servicesBox.innerHTML = `<div class="sheet-tags">${chosenNames
+          .map((name) => `<span class="sheet-tag">${name}</span>`)
+          .join("")}</div>`;
+      } else {
+        servicesBox.innerHTML = `<span class="sheet-empty">${t.sheetEmpty}</span>`;
+      }
+
+      const banner = document.getElementById("nextStepBanner");
+      banner.classList.remove("show");
+      banner.textContent = "";
+
+      document.getElementById("summarySheet").classList.add("open");
+    }
+
+    function closeSummarySheet() {
+      document.getElementById("summarySheet").classList.remove("open");
+    }
+
+    // Event Bindings
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderApp();
+    });
+
+    document.getElementById("clearSelectionBtn").addEventListener("click", () => {
+      state.selectedServices.clear();
+      renderApp();
+    });
+
+    document.getElementById("continueBtn").addEventListener("click", openSummarySheet);
+    document.getElementById("closeSheetBtn").addEventListener("click", closeSummarySheet);
+
+    document.getElementById("summarySheet").addEventListener("click", (e) => {
+      if (e.target.id === "summarySheet") {
+        closeSummarySheet();
+      }
+    });
+
+    document.getElementById("proceedNextBtn").addEventListener("click", () => {
+      const t = APP_DATA[state.lang];
+      const emirateName = getCurrentEmirateLabel(t);
+      const count = state.selectedServices.size;
+      const banner = document.getElementById("nextStepBanner");
+      banner.textContent = t.nextStepMsg(emirateName, count);
+      banner.classList.add("show");
+    });
+
+    // Initial Render
+    renderApp();
+  </script>
+
+<script id="beitna-mobile-bridge">
+(function() {
+  const ROUTES = {
+    "P1": "P1.html",
+    "P1.HTML": "P1.html",
+    "P2": "p2.html",
+    "P2.HTML": "p2.html",
+    "p2.html": "p2.html"
+  };
+
+  for (let i = 1; i <= 14; i++) {
+    ROUTES[`AAA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`AA/A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}.html`] = `AAA/A${i}.html`;
+    ROUTES[`A${i}`] = `AAA/A${i}.html`;
+  }
+  for (let i = 1; i <= 19; i++) {
+    ROUTES[`CCC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`CC/C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}.html`] = `CCC/C${i}.html`;
+    ROUTES[`C${i}`] = `CCC/C${i}.html`;
+  }
+  for (let i = 1; i <= 16; i++) {
+    ROUTES[`SSS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`SS/S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}.html`] = `SSS/S${i}.html`;
+    ROUTES[`S${i}`] = `SSS/S${i}.html`;
+  }
+
+  function detectBasePrefix() {
+    const p = window.location.pathname.replace(/\/g, "/");
+    if (/\/(AAA|CCC|SSS)\/[^/]+$/i.test(p)) {
+      return "../";
+    }
+    return "./";
+  }
+
+  function normalizeTarget(raw) {
+    if (!raw) return "P1.html";
+    let clean = String(raw).trim().replace(/^(\./|\.\./)+/, "").replace(/^\/+/, "");
+    clean = clean
+      .replace(/^CC\//i, "CCC/")
+      .replace(/^AA\//i, "AAA/")
+      .replace(/^SS\//i, "SSS/");
+    if (clean.toLowerCase() === "p2.html") return "p2.html";
+    if (clean.toLowerCase() === "p1.html") return "P1.html";
+    if (ROUTES[clean]) return ROUTES[clean];
+    if (ROUTES[clean.toUpperCase()]) return ROUTES[clean.toUpperCase()];
+    return clean;
+  }
+
+  function beitnaGo(target) {
+    const resolved = normalizeTarget(target);
+    const prefix = detectBasePrefix();
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack[stack.length - 1] !== resolved) {
+        stack.push(resolved);
+        if (stack.length > 80) stack.shift();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+      }
+      localStorage.setItem("beitna_last_page", resolved);
+    } catch (e) {}
+    window.location.href = prefix + resolved;
+  }
+
+  function beitnaBack() {
+    try {
+      const stack = JSON.parse(sessionStorage.getItem("beitna_nav_stack") || "[]");
+      if (stack.length > 1) {
+        stack.pop();
+        const prev = stack.pop();
+        sessionStorage.setItem("beitna_nav_stack", JSON.stringify(stack));
+        beitnaGo(prev);
+        return;
+      }
+    } catch (e) {}
+    beitnaGo("p2.html");
+  }
+
+  // Expose unified navigation & app state API
+  window.beitnaGo = beitnaGo;
+  window.goTo = beitnaGo;
+  window.beitnaBack = beitnaBack;
+  window.beitnaAppState = {
+    get: function(key, fallback) {
+      try {
+        const val = localStorage.getItem("beitna_state_" + key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value) {
+      try {
+        localStorage.setItem("beitna_state_" + key, JSON.stringify(value));
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener("click", function(ev) {
+    const a = ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    ev.preventDefault();
+    beitnaGo(href);
+  }, true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      const swPath = detectBasePrefix() + "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function() {});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
